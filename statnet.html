@@ -357,6 +357,10 @@ body{font-family:'Inter',Arial,sans-serif;background:#f0f4f3;color:#1a2e1a;min-h
 .vid-card-sub{font-size:11px;color:#6b8caa;}
 .vid-card-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;}
 .vid-tag{font-size:10px;padding:3px 8px;border-radius:5px;font-weight:500;background:#f0fae6;color:#35630F;}
+.pyq-slot{display:flex;flex-direction:column;gap:2px;padding:7px 10px;margin:6px 0 0;background:#f6fbef;border-left:3px solid #8BC24A;border-radius:6px;}
+.pyq-slot-time{font-size:11px;font-weight:700;color:#35630F;}
+.pyq-slot-info{font-size:11.5px;color:#1a2e3a;line-height:1.4;}
+.pyq-slot-info b{font-weight:700;}
 .vid-fs-btn{position:absolute;top:7px;right:7px;background:rgba(0,0,0,0.65);color:#fff;border:none;padding:5px 9px;border-radius:5px;cursor:pointer;font-size:11px;}
 .vid-fs-btn:hover{background:rgba(139,194,74,0.85);}
 .books-hero{background:linear-gradient(135deg,#1e3a5f,#2d5a8a);border-radius:14px;padding:22px 26px;margin-bottom:24px;display:flex;align-items:center;gap:18px;}
@@ -580,6 +584,7 @@ body:not(.sn-in) #sn-userbar{display:none!important;}
         <button class="filter-btn" onclick="filterVideos(event,'u8')">Unit VIII</button>
         <button class="filter-btn" onclick="filterVideos(event,'u9')">Unit IX</button>
         <button class="filter-btn" onclick="filterVideos(event,'u10')">Unit X</button>
+        <button class="filter-btn" onclick="filterVideos(event,'pyq')">🏃 PYQ Marathon</button>
       </div>
     </div>
     <div id="videos-grid"></div>
@@ -5820,6 +5825,36 @@ const VIDEOS_DATA = [
 
 {unit:'u10',num:11,title:'Unit X — Final Revision & PYQ Session',desc:'Complete Unit X revision covering Indian Statistical System, MoSPI, NSC, NSO, Census, NSS, Indian statisticians, R programming, data structures, programming concepts, graphics, research methodology, formula sheet, important R commands and previous year NET/JRF questions.',videoId:'psYbmoM7mxk',source:'youtube',tags:['Unit X','Revision']},
 ];
+// ══ PYQ MARATHON (8–18 Dec 2026) — one video per day. Add the link later in videoId (source:'youtube' or 'drive') ══
+const PYQ_MARATHON_DATA = [
+{day:1,date:'8 December 2026',videoId:'',source:'youtube',slots:[
+  {time:'6:30 PM – 7:30 PM',faculty:'Aishwarya Shibu',topic:'Full Syllabus-Based PYQs'},
+  {time:'7:30 PM – 8:30 PM',faculty:'Muhammed Anas K',topic:'Unit 1'}]},
+{day:2,date:'9 December 2026',videoId:'',source:'youtube',slots:[
+  {time:'9:00 PM – 10:00 PM',faculty:'Aswani Pavithran',topic:'Unit 2'}]},
+{day:3,date:'10 December 2026',videoId:'',source:'youtube',slots:[
+  {time:'6:30 PM – 7:30 PM',faculty:'Aishwarya Shibu',topic:'Full Syllabus-Based PYQs'},
+  {time:'7:30 PM – 8:30 PM',faculty:'Muhammed Anas K',topic:'Unit 3'}]},
+{day:4,date:'11 December 2026',videoId:'',source:'youtube',slots:[
+  {time:'9:00 PM – 10:00 PM',faculty:'Aswani Pavithran',topic:'Unit 2'}]},
+{day:5,date:'12 December 2026',videoId:'',source:'youtube',slots:[
+  {time:'10:00 AM – 11:00 AM',faculty:'Aishwarya Shibu',topic:'Full Syllabus-Based PYQs'},
+  {time:'7:30 PM – 8:30 PM',faculty:'Muhammed Anas K',topic:'Unit 4'}]},
+{day:6,date:'13 December 2026',videoId:'',source:'youtube',slots:[
+  {time:'10:00 AM – 11:00 AM',faculty:'Aswani Pavithran',topic:'Unit 6'}]},
+{day:7,date:'14 December 2026',videoId:'',source:'youtube',slots:[
+  {time:'6:30 PM – 7:30 PM',faculty:'Aishwarya Shibu',topic:'Full Syllabus-Based PYQs'},
+  {time:'7:30 PM – 8:30 PM',faculty:'Muhammed Anas K',topic:'Unit 5'}]},
+{day:8,date:'15 December 2026',videoId:'',source:'youtube',slots:[
+  {time:'9:00 PM – 10:00 PM',faculty:'Aswani Pavithran',topic:'Unit 7'}]},
+{day:9,date:'16 December 2026',videoId:'',source:'youtube',slots:[
+  {time:'6:30 PM – 7:30 PM',faculty:'Aishwarya Shibu',topic:'Full Syllabus-Based PYQs'},
+  {time:'7:30 PM – 8:30 PM',faculty:'Muhammed Anas K',topic:'Unit 10'}]},
+{day:10,date:'17 December 2026',videoId:'',source:'youtube',slots:[
+  {time:'9:00 PM – 10:00 PM',faculty:'Aswani Pavithran',topic:'Unit 8'}]},
+{day:11,date:'18 December 2026',videoId:'',source:'youtube',slots:[
+  {time:'9:00 PM – 10:00 PM',faculty:'Aswani Pavithran',topic:'Unit 9'}]}
+];
 const BOOKS_DATA = [
   {unit:'v1',emoji:'📘',color:'#1f5f3a',spine:'#12351f',title:'Volume 1 — Probability, Real Analysis & Matrix Algebra',sub:'Units I–II · Full Exam-Oriented Book',desc:'Theory, worked problems, chapter-end MCQs and solved previous-year questions (ISS, GATE, JAM, CSIR) for Units I and II. About 485 pages.',tags:['Volume 1','Units I–II','PYQ Solved'],link:'https://drive.google.com/file/d/14PAM0caUe7xrwmKalBZYXoMNUjgGRi7y/view?usp=sharing'},
   {unit:'v2',emoji:'📗',color:'#2d6a2d',spine:'#1a4a1a',title:'Volume 2 — Sampling, Design of Experiments & Estimation',sub:'Units III–IV · Full Exam-Oriented Book',desc:'Sampling schemes, DOE, ANOVA, factorial experiments, point and interval estimation, with practice sets and solved previous-year questions.',tags:['Volume 2','Units III–IV','PYQ Solved'],link:'https://drive.google.com/file/d/1NpEfvreM67UT-4d4IFYfTZKrY5UzEPp3/view?usp=drive_link'},
@@ -5949,6 +5984,36 @@ function renderVideos(){
     });
     html+=`</div></div>`;
   });
+  // ── PYQ Marathon section (shown under 'All' and under its own filter) ──
+  if(videoUnitFilter==='all'||videoUnitFilter==='pyq'){
+    const totalSlots=PYQ_MARATHON_DATA.reduce((n,d)=>n+d.slots.length,0);
+    html+=`<div class="vid-unit-section" data-unit="pyq">
+      <div class="vid-unit-header">
+        <span class="vid-unit-badge">PYQ</span>
+        <span class="vid-unit-title">PYQ Marathon — 8 to 18 December 2026</span>
+        <span class="vid-unit-count">${PYQ_MARATHON_DATA.length} days · ${totalSlots} sessions</span>
+      </div>
+      <div class="vid-grid">`;
+    PYQ_MARATHON_DATA.forEach(d=>{
+      const hasVid=d.videoId.trim()!=='';
+      const player=hasVid
+        ? (d.source==='youtube'
+            ? `<iframe src="https://www.youtube.com/embed/${d.videoId}" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe><button class="vid-fs-btn" onclick="openVidFS(this)">⛶</button>`
+            : `<iframe src="https://drive.google.com/file/d/${d.videoId}/preview" allow="autoplay" loading="lazy"></iframe><button class="vid-fs-btn" onclick="openVidFS(this)">⛶</button>`)
+        : `<div class="vid-player-placeholder"><div class="vid-play-icon">🎬</div><span class="vid-coming-text">Video Coming Soon</span></div>`;
+      const slotsHtml=d.slots.map(sl=>`<div class="pyq-slot"><span class="pyq-slot-time">🕒 ${sl.time}</span><span class="pyq-slot-info"><b>${sl.faculty}</b> — ${sl.topic}</span></div>`).join('');
+      const tags=['PYQ Marathon'].concat(d.slots.map(sl=>sl.topic));
+      html+=`<div class="vid-card">
+        <div class="vid-player-wrap">${player}</div>
+        <div class="vid-card-body">
+          <div class="vid-card-title">Day ${d.day} — ${d.date}</div>
+          <div class="vid-card-sub">${slotsHtml}</div>
+          <div class="vid-card-tags">${tags.map(t=>`<span class="vid-tag">${t}</span>`).join('')}</div>
+        </div>
+      </div>`;
+    });
+    html+=`</div></div>`;
+  }
   document.getElementById('videos-grid').innerHTML=html;
 }
 function openVidFS(btn){const el=btn.closest('.vid-player-wrap');(el.requestFullscreen||el.webkitRequestFullscreen||el.msRequestFullscreen||function(){}).call(el);}
