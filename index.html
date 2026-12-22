@@ -1,207 +1,193 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>STATUP — Streamline Your Analysis, Elevate Your Decision</title>
-  <meta name="description" content="STATUP — learning & analytics support: statistics, data analysis, projects, workshops, test series and software training." />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <meta name="description" content="STATUP — learning &amp; analytics support: statistics, data analysis, projects, workshops, test series and software training.">
+  <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="icon" type="image/png" href="favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-
-  <style>
-    .home-hero{padding:56px 0 40px;}
-    .home-hero-inner{display:grid;grid-template-columns:1.15fr 0.85fr;gap:40px;align-items:center;}
-    .home-hero h1{font-size:44px;letter-spacing:-0.02em;}
-    .home-hero h1 .accent{color:var(--brand-dark);position:relative;white-space:nowrap;}
-    .home-hero h1 .accent::after{content:'';position:absolute;left:0;right:0;bottom:6px;height:10px;background:var(--brand-light);opacity:.35;z-index:-1;border-radius:3px;}
-    .focus-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);}
-    .focus-panel .panel-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:14px;}
-    .chart-row{display:flex;align-items:flex-end;gap:10px;height:96px;margin:8px 0 6px;}
-    .chart-row .bar{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--brand-light),var(--brand));position:relative;}
-    .chart-row .bar span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-family:var(--font-mono);font-size:11px;color:var(--muted);}
-    .chart-caption{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:4px;}
-    .focus-list{list-style:none;padding:0;margin:18px 0 0 0;display:grid;gap:10px;}
-    .focus-list li{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;color:var(--ink);font-weight:500;}
-    .focus-list li::before{content:'';width:7px;height:7px;border-radius:2px;background:var(--brand-light);margin-top:7px;flex:none;}
-
-    .spark-wrap{display:flex;justify-content:center;padding:6px 0 36px;}
-
-    .services-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;}
-    .fc-index{font-family:var(--font-mono);font-size:12px;color:var(--brand-dark);margin-bottom:10px;}
-    .fc-title{font-family:var(--font-display);font-size:18px;font-weight:600;margin:0 0 8px 0;}
-
-    .home-cta{background:var(--forest);border-radius:20px;padding:34px 32px;margin:36px 0 8px;position:relative;overflow:hidden;}
-    .home-cta::before{content:'';position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(139,194,74,0.22),transparent 70%);}
-    .home-cta-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;position:relative;z-index:1;}
-    .home-cta h3{color:#fff;margin:0 0 6px 0;font-size:22px;}
-    .home-cta p{color:#BFD4B8;margin:0;max-width:520px;}
-
-    @media (max-width:960px){
-      .home-hero-inner{grid-template-columns:1fr;}
-      .home-hero h1{font-size:34px;}
-    }
-  </style>
+  <link rel="stylesheet" href="icons.css">
+  <link rel="icon" href="images/favicon.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#0F5132">
 </head>
 <body>
-  <header class="site-header">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="images/logo.png" width="522" height="197" alt="STATUP: Streamline Your Analysis, Elevate Your Decision" class="logo-img"></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="mainNav"><i class="ic ic-menu" aria-hidden="true"></i></button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="index.html" class="nav-link active" aria-current=page>Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="services.html" class="nav-link">Services</a>
+      <details class="nav-courses">
+        <summary>Courses <i class="ic ic-chevron-down" aria-hidden="true"></i></summary>
+        <div class="nav-menu">
+          <a href="statnet.html"><i class="ic ic-chart-column" aria-hidden="true"></i>UGC NET Statistics</a>
+          <a href="ugcnet-economics.html"><i class="ic ic-chart-line" aria-hidden="true"></i>UGC NET Economics</a>
+          <a href="ugcnet-commerce.html"><i class="ic ic-calculator" aria-hidden="true"></i>UGC NET Commerce</a>
+          <a href="ugcnet-english.html"><i class="ic ic-book-open" aria-hidden="true"></i>UGC NET English</a>
+          <a href="ugcnet-masscomm.html"><i class="ic ic-radio-tower" aria-hidden="true"></i>UGC NET Mass Communication &amp; Journalism</a>
+          <a href="ugcnet-history.html"><i class="ic ic-landmark" aria-hidden="true"></i>UGC NET History</a>
+          <a href="ugcnet-management.html"><i class="ic ic-building-2" aria-hidden="true"></i>UGC NET Management</a>
+          <a href="paper1.html"><i class="ic ic-timer" aria-hidden="true"></i>UGC NET Paper 1 Full Course</a>
+          <a href="kset-statistics.html"><i class="ic ic-clipboard-list" aria-hidden="true"></i>Kerala SET Statistics</a>
+        </div>
+      </details>
+      <a href="feedback.html" class="nav-link">Feedback</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="register.html" class="nav-link cta">Register</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="home-hero">
     <div class="wrap">
-      <a class="logo" href="index.html">
-        <img src="images/logo.png" alt="STATUP logo" class="logo-img" onerror="this.style.display='none'">
-        <div class="logo-text">
-          <strong>STATUP</strong>
-          <small>Streamline Your Analysis, Elevate Your Decision</small>
+      <div class="home-hero-copy">
+        <p class="kicker">Statistics, research and software training</p>
+        <h1>Streamline your analysis. Elevate your decision.</h1>
+        <p class="lead">STATUP provides clear, practical learning and trusted analytical support — from UGC NET preparation to research projects and software training.</p>
+        <div class="hero-ctas"><a class="btn primary" href="register.html">Register</a><a class="btn ghost" href="services.html#ugc-full">UGC Test Series</a></div>
+        <div class="hero-contact">
+          <a class="contact-pill" href="mailto:statup.data@gmail.com"><i class="ic ic-mail" aria-hidden="true"></i>statup.data@gmail.com</a>
+          <a class="contact-pill" href="https://wa.me/919385362051" target="_blank" rel="noopener"><i class="ic ic-message-circle" aria-hidden="true"></i>WhatsApp</a>
         </div>
-      </a>
-
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
-
-      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <a href="index.html" class="nav-link active">Home</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="services.html" class="nav-link">Services</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-        <a href="register.html" class="nav-link cta">Register</a>
-      </nav>
+      </div>
+      <div class="field" id="field"><img src="images/3d/statistics.webp" width="1600" height="1280" alt="3D bars forming a normal distribution"></div>
+      <p class="field-note">A live normal distribution. Move across it to shift the mean.</p>
     </div>
-  </header>
+  </section>
 
-  <main class="main">
-    <!-- Hero -->
-    <section class="wrap home-hero">
-      <div class="home-hero-inner">
-        <div>
-          <div class="eyebrow">Statistics · Research · Software Training</div>
-          <h1>Streamline your analysis.<br><span class="accent">Elevate your decision.</span></h1>
-          <p class="lead" style="margin-top:16px;">
-            STATUP provides clear, practical learning and trusted analytical support — from UGC NET preparation to research projects and software training.
-          </p>
-
-          <div class="hero-ctas">
-            <a class="btn primary" href="services.html#ugc-full">UGC Test Series</a>
-            <a class="btn ghost" href="register.html">Register</a>
-          </div>
-
-          <div style="margin-top:6px;">
-            <a class="contact-pill" href="mailto:statup.data@gmail.com">✉ statup.data@gmail.com</a>
-            <a class="contact-pill" href="https://wa.me/919385362051" target="_blank" rel="noopener">💬 WhatsApp</a>
-          </div>
-        </div>
-
-        <div class="focus-panel">
-          <div class="panel-eyebrow">Where students land, on average</div>
-          <div class="chart-row" aria-hidden="true">
-            <div class="bar" style="height:34%"><span>Before</span></div>
-            <div class="bar" style="height:48%"></div>
-            <div class="bar" style="height:62%"></div>
-            <div class="bar" style="height:80%"></div>
-            <div class="bar" style="height:95%"><span>After</span></div>
-          </div>
-          <div class="chart-caption"><span>Diagnostic</span><span>4–6 weeks with STATUP</span></div>
-
-          <ul class="focus-list">
-            <li>UGC NET test series &amp; study materials</li>
-            <li>Workshops &amp; masterclasses</li>
-            <li>Software training (SPSS, R, Python)</li>
-            <li>Project &amp; dissertation support</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <div class="wrap spark-wrap">
-      <div class="spark-divider" aria-hidden="true">
-        <span style="height:6px"></span><span style="height:10px"></span><span style="height:15px"></span>
-        <span style="height:9px"></span><span style="height:18px"></span><span style="height:12px"></span>
-        <span style="height:7px"></span>
-      </div>
-    </div>
-
-    <!-- Services -->
-    <section class="wrap" style="padding:0 20px 8px;">
-      <div class="services-head">
-        <h2 style="margin:0;">Our services — at a glance</h2>
-        <a class="link" href="services.html">View all services →</a>
-      </div>
-      <div class="grid cards-4" style="margin-top:18px;">
-        <article class="feature-card">
-          <div class="fc-index">01</div>
-          <h4 class="fc-title">UGC Test Series</h4>
-          <p class="muted" style="margin:0 0 10px 0;">Mock tests, PYQs &amp; solutions to improve speed and accuracy.</p>
-          <a class="link" href="services.html#ugc-full">Learn more →</a>
-        </article>
-
-        <article class="feature-card">
-          <div class="fc-index">02</div>
-          <h4 class="fc-title">Workshops</h4>
-          <p class="muted" style="margin:0 0 10px 0;">Short practical sessions — free &amp; paid options.</p>
-          <a class="link" href="services.html#workshops-full">Learn more →</a>
-        </article>
-
-        <article class="feature-card">
-          <div class="fc-index">03</div>
-          <h4 class="fc-title">Software Training</h4>
-          <p class="muted" style="margin:0 0 10px 0;">SPSS, R, Python, Excel, Jamovi &amp; JASP.</p>
-          <a class="link" href="services.html#software-full">Learn more →</a>
-        </article>
-
-        <article class="feature-card">
-          <div class="fc-index">04</div>
-          <h4 class="fc-title">Project Support</h4>
-          <p class="muted" style="margin:0 0 10px 0;">Proposal, analysis, interpretation and report writing.</p>
-          <a class="link" href="services.html#misc-full">Learn more →</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="wrap">
-      <div class="home-cta">
-        <div class="home-cta-inner">
-          <div>
-            <h3>Want a consultation?</h3>
-            <p>Book a short free call to discuss your project or preparation plan.</p>
-          </div>
-          <a class="btn on-dark" href="contact.html">Contact Us</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-grid">
+  <section class="batch" aria-labelledby="batchTitle">
+    <div class="wrap">
       <div>
-        <a class="logo" href="index.html">
-          <img src="images/logo-white.png" alt="STATUP logo" class="logo-img" style="height:30px" onerror="this.style.display='none'">
-          <div class="logo-text"><strong>STATUP</strong><small></small></div>
-        </a>
-        <p class="muted" style="margin-top:10px;max-width:320px;">Streamline Your Analysis, Elevate Your Decision.</p>
+        <h2 id="batchTitle">2027 batch live classes</h2>
+        <p>Unit-wise classes for UGC NET Paper 1, Statistics, Economics, Commerce, English, Mass Communication &amp; Journalism, History and Management.</p>
+        <dl>
+          <dt>In every unit</dt><dd>3 content classes, then 5 MCQ discussion classes</dd>
+          <dt>Class dates</dt><dd>1 February to 1 June 2027, Monday to Friday</dd>
+          <dt>Access</dt><dd>Until the June 2027 UGC NET exam</dd>
+        </dl>
+        <div class="btn-row"><a class="btn on-dark" href="https://forms.gle/zMZjfLmoVphTmtia6" target="_blank" rel="noopener">Register</a><a class="btn ghost-dark" href="statnet.html">Open Statistics course</a></div>
       </div>
+      <div class="stage"><img src="images/3d/batch.webp" width="1600" height="1280" alt="" loading=lazy></div>
+    </div>
+  </section>
 
-      <div>
-        <h4>Quick Links</h4>
-        <p><a href="about.html">About</a></p>
-        <p><a href="services.html">Services</a></p>
-        <p><a href="register.html">Register</a></p>
-        <p><a href="contact.html">Contact</a></p>
-      </div>
-
-      <div>
-        <h4>Contact</h4>
-        <p>Statup, Calicut, Kerala, India</p>
-        <p><a href="mailto:statup.data@gmail.com">statup.data@gmail.com</a></p>
-        <p><a href="https://wa.me/919385362051">+91 93853 62051</a></p>
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section-head"><h2>Our services — at a glance</h2><a class="link" href="services.html">View all services</a></div>
+      <div class="svc-grid">
+      <article class="svc w7 flag">
+        <div class="stage"><img src="images/3d/statistics.webp" width="1600" height="1280" alt="" loading=lazy></div>
+        <div class="svc-body"><h3>UGC NET Statistics <span class="tag-new">2027 batch</span></h3>
+        <p>Full syllabus coaching for UGC NET Statistics — 10 units, 5000+ MCQs, unit-wise practice sets and mock tests.</p>
+        <div class="btn-row"><a class="btn on-dark small" href="https://forms.gle/zMZjfLmoVphTmtia6" target="_blank" rel="noopener">Register</a><a class="btn ghost-dark small" href="services.html#ugc-statistics">Details</a></div></div>
+      </article>
+      <article class="svc w5">
+        <div class="stage"><img src="images/3d/paper1.webp" width="1600" height="1280" alt="" loading=lazy></div>
+        <div class="svc-body"><h3>UGC NET Paper 1 Full Course <span class="tag-new">₹999</span></h3>
+        <p>Full syllabus video classes and MCQ discussions, with notes, previous year papers and timed mock tests. Access until the June 2027 UGC NET exam.</p>
+        <div class="btn-row"><a class="btn primary small" href="https://forms.gle/24V4jSL3A9AoYHmU9" target="_blank" rel="noopener">Register</a><a class="btn ghost small" href="services.html#paper1-crash">Details</a></div></div>
+      </article>
+      <article class="svc w5">
+        <div class="stage"><img src="images/3d/subjects.webp" width="1600" height="1280" alt="" loading=lazy></div>
+        <div class="svc-body"><h3>UGC NET Subject Coaching</h3>
+        <p>Economics, Commerce, English, Mass Communication &amp; Journalism, History and Management — Paper 1 + Paper 2.</p>
+        <div class="btn-row"><a class="btn primary small" href="https://forms.gle/zMZjfLmoVphTmtia6" target="_blank" rel="noopener">Register</a><a class="btn ghost small" href="services.html#ugcnet-subjects">Details</a></div></div>
+      </article>
+      <article class="svc w7">
+        <div class="stage"><img src="images/3d/testseries.webp" width="1600" height="1280" alt="" loading=lazy></div>
+        <div class="svc-body"><h3>UGC Test Series</h3>
+        <p>Mock tests, past year questions, explanations tailored for UGC NET Paper 2 (Population Studies).</p>
+        <div class="btn-row"><a class="btn primary small" href="services.html#ugc-full">Register</a><a class="btn ghost small" href="ugcmaterials.html">Details</a></div></div>
+      </article>
+      <article class="svc w4">
+        <div class="stage"><img src="images/3d/kset.webp" width="1600" height="1280" alt="" loading=lazy></div>
+        <div class="svc-body"><h3>Kerala SET Statistics</h3>
+        <p>Paper I (General Knowledge &amp; Teaching Aptitude) and Paper II Statistics — syllabus, strategy and full Statistics materials.</p>
+        <div class="btn-row"><a class="btn primary small" href="https://forms.gle/zMZjfLmoVphTmtia6" target="_blank" rel="noopener">Register</a><a class="btn ghost small" href="services.html#kset-statistics">Details</a></div></div>
+      </article>
+      <article class="svc w4">
+        <div class="stage"><img src="images/3d/workshops.webp" width="1600" height="1280" alt="" loading=lazy></div>
+        <div class="svc-body"><h3>Workshops &amp; Masterclasses</h3>
+        <p>Hands-on short courses — research methods, SPSS, Python for analysis, and visualization.</p>
+        <div class="btn-row"><a class="btn primary small" href="services.html#workshops-full">Register</a><a class="btn ghost small" href="workshops.html">Details</a></div></div>
+      </article>
+      <article class="svc w4">
+        <div class="stage"><img src="images/3d/software.webp" width="1600" height="1280" alt="" loading=lazy></div>
+        <div class="svc-body"><h3>Software Training</h3>
+        <p>SPSS, R, Python, Excel, Jamovi &amp; JASP: practical projects, example datasets and code files.</p>
+        <div class="btn-row"><a class="btn primary small" href="services.html#software-full">Enroll</a><a class="btn ghost small" href="software.html">Curriculum</a></div></div>
+      </article>
+      <article class="svc w12">
+        <div class="stage"><img src="images/3d/projects.webp" width="1600" height="1280" alt="" loading=lazy></div>
+        <div class="svc-body"><h3>Project &amp; Dissertation Support</h3>
+        <p>End-to-end mentoring: topic selection, sampling, analysis, interpretation and report writing.</p>
+        <div class="btn-row"><a class="btn primary small" href="services.html#misc-full">Request Support</a></div></div>
+      </article>
       </div>
     </div>
+  </section>
 
-    <div class="wrap copyright">
-      <small>© <span id="year"></span> STATUP. All rights reserved.</small>
+  <section class="wrap land" style="padding-bottom:clamp(56px,7vw,104px)" aria-labelledby="fbTitle">
+    <div>
+      <h2 id="fbTitle">Student feedback</h2>
+      <div data-feedback="2" class="fb-stack"></div>
+      <div class="btn-row"><a class="btn primary" href="feedback.html">Write feedback</a><a class="btn ghost" href="feedback.html#all">Read all feedback</a></div>
     </div>
-  </footer>
+    <ul class="focus-list">
+      <li><i class="ic ic-list-checks" aria-hidden="true"></i>UGC NET test series &amp; study materials</li>
+      <li><i class="ic ic-presentation" aria-hidden="true"></i>Workshops &amp; masterclasses</li>
+      <li><i class="ic ic-laptop" aria-hidden="true"></i>Software training (SPSS, R, Python)</li>
+      <li><i class="ic ic-file-text" aria-hidden="true"></i>Project &amp; dissertation support</li>
+    </ul>
+  </section>
 
-  <script src="script.js"></script>
+  <section class="wrap">
+    <div class="call">
+      <div><h2>Want a consultation?</h2><p>Book a short free call to discuss your project or preparation plan.</p></div>
+      <a class="btn on-dark" href="contact.html">Contact Us</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="logo" href="index.html"><img src="images/logo-white.png" width="522" height="197" alt="STATUP" class="logo-img"></a>
+      <p class="muted">Streamline Your Analysis, Elevate Your Decision.</p>
+    </div>
+    <div>
+      <h4>Quick links</h4>
+      <p><a href="index.html">Home</a></p>
+      <p><a href="about.html">About</a></p>
+      <p><a href="services.html">Services</a></p>
+      <p><a href="register.html">Register</a></p>
+      <p><a href="feedback.html">Feedback</a></p>
+      <p><a href="contact.html">Contact</a></p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Statup, Calicut, Kerala, India</p>
+      <p><a href="mailto:statup.data@gmail.com">statup.data@gmail.com</a></p>
+      <p><a href="https://wa.me/919385362051" target="_blank" rel="noopener">+91 93853 62051</a></p>
+    </div>
+    <div>
+      <h4>Social</h4>
+      <p><a href="https://chat.whatsapp.com/Ku1Aeu6RmLUBNmsoy2dYRy" target="_blank" rel="noopener">WhatsApp Group</a></p>
+      <p><a href="https://whatsapp.com/channel/0029VbBAltU29755yuDpou1U/102" target="_blank" rel="noopener">WhatsApp Channel</a></p>
+      <p><a href="https://www.instagram.com/statupdata" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+  </div>
+  <div class="wrap copyright"><small>© <span id="year"></span> STATUP. All rights reserved.</small></div>
+</footer>
+
+<script src="script.js"></script>
+<script src="js/hero3d.js" defer></script>
+<script src="js/feedback.js"></script>
 </body>
 </html>

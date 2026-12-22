@@ -1,127 +1,113 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>UGC NET Test Series — Materials | STATUP</title>
-  <meta name="description" content="UGC NET Paper 2 (Population Studies) — PYQs, Mock Tests, Important Questions, Books & PDFs." />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <meta name="description" content="UGC NET Paper 2 (Population Studies) — PYQs, Mock Tests, Important Questions, Books &amp; PDFs.">
+  <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23101F14'/%3E%3Crect x='12' y='3' width='9' height='18' rx='4' fill='%238BC24A'/%3E%3C/svg%3E">
-  <style>
-    .ugc-hero{padding:40px 0 6px;}
-    .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0 6px;}
-    .search{flex:1;min-width:240px;display:flex;gap:8px;align-items:center;}
-    .search input{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line);font-family:var(--font-body);font-size:14px;background:#fff;}
-    .search input:focus{outline:none;border-color:var(--brand);}
-    .filters{display:flex;gap:8px;flex-wrap:wrap;}
-    .filter-btn{padding:9px 15px;border-radius:999px;background:#fff;border:1.5px solid var(--line);cursor:pointer;font-weight:700;font-size:13px;color:var(--ink);font-family:var(--font-body);}
-    .filter-btn.active{background:var(--ink);border-color:var(--ink);color:#fff;}
-    .counts{margin-top:12px;color:var(--muted);font-size:13.5px;font-family:var(--font-mono);}
-    .ugc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:14px;}
-    .ugc-grid .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:none;display:flex;flex-direction:column;justify-content:space-between;min-height:150px;transition:box-shadow .18s ease,transform .18s ease;}
-    .ugc-grid .card:hover{box-shadow:var(--shadow-sm);transform:translateY(-2px);}
-    .ugc-grid .card h3{margin:0 0 6px 0;font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--ink);}
-    .ugc-grid .card .small{color:var(--muted);font-size:12.5px;margin-bottom:6px;display:block;}
-    .ugc-grid .card .muted{color:var(--muted);font-size:13px;}
-    .ugc-grid .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
-    .ugc-grid .tag{background:var(--paper);border:1px solid var(--line);padding:5px 9px;border-radius:999px;font-size:11.5px;color:var(--brand-dark);font-weight:600;}
-    .card-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
-    .card-actions .btn{padding:9px 13px;font-size:12.5px;}
-    .modal-backdrop{position:fixed;inset:0;background:rgba(16,31,20,0.55);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px;}
-    .modal{background:#fff;max-width:620px;width:100%;border-radius:16px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,0.3);}
-    .modal h3{margin:0 0 8px 0;font-family:var(--font-display);}
-    .modal .meta{margin-bottom:10px;color:var(--muted);font-size:13px;}
-    @media (max-width:700px){ .controls{flex-direction:column;align-items:stretch;} }
-  </style>
+  <link rel="stylesheet" href="icons.css">
+  <link rel="icon" href="images/favicon.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#0F5132">
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="logo" href="index.html">
-        <img src="images/logo.png" alt="STATUP logo" class="logo-img" onerror="this.style.display='none'">
-        <div class="logo-text"><strong>STATUP</strong><small>Streamline Your Analysis, Elevate Your Decision</small></div>
-      </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
-      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="services.html" class="nav-link">Services</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-        <a href="register.html" class="nav-link cta">Register</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="main">
-    <div class="wrap">
-      <section class="ugc-hero">
-        <div class="eyebrow">UGC NET · Paper 2</div>
-        <h1 class="page-title">Population Studies — Materials</h1>
-        <p class="lead">A centralised hub for past year questions, mocks, important questions and public resources. Use search and filters to find what you need quickly.</p>
-
-        <div class="controls">
-          <div class="search">
-            <input id="searchInput" placeholder="Search by title, year, tag (e.g., '2019', 'sampling', 'demography')">
-            <button class="btn ghost small" id="clearSearch">Clear</button>
-          </div>
-          <div class="filters" role="toolbar" aria-label="Filter categories">
-            <button class="filter-btn active" data-cat="all">All</button>
-            <button class="filter-btn" data-cat="pyq">PYQ</button>
-            <button class="filter-btn" data-cat="mock">Mock Tests</button>
-            <button class="filter-btn" data-cat="imp">Important Qns</button>
-            <button class="filter-btn" data-cat="book">Books / PDFs</button>
-          </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="images/logo.png" width="522" height="197" alt="STATUP: Streamline Your Analysis, Elevate Your Decision" class="logo-img"></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="mainNav"><i class="ic ic-menu" aria-hidden="true"></i></button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="services.html" class="nav-link">Services</a>
+      <details class="nav-courses">
+        <summary>Courses <i class="ic ic-chevron-down" aria-hidden="true"></i></summary>
+        <div class="nav-menu">
+          <a href="statnet.html"><i class="ic ic-chart-column" aria-hidden="true"></i>UGC NET Statistics</a>
+          <a href="ugcnet-economics.html"><i class="ic ic-chart-line" aria-hidden="true"></i>UGC NET Economics</a>
+          <a href="ugcnet-commerce.html"><i class="ic ic-calculator" aria-hidden="true"></i>UGC NET Commerce</a>
+          <a href="ugcnet-english.html"><i class="ic ic-book-open" aria-hidden="true"></i>UGC NET English</a>
+          <a href="ugcnet-masscomm.html"><i class="ic ic-radio-tower" aria-hidden="true"></i>UGC NET Mass Communication &amp; Journalism</a>
+          <a href="ugcnet-history.html"><i class="ic ic-landmark" aria-hidden="true"></i>UGC NET History</a>
+          <a href="ugcnet-management.html"><i class="ic ic-building-2" aria-hidden="true"></i>UGC NET Management</a>
+          <a href="paper1.html"><i class="ic ic-timer" aria-hidden="true"></i>UGC NET Paper 1 Full Course</a>
+          <a href="kset-statistics.html"><i class="ic ic-clipboard-list" aria-hidden="true"></i>Kerala SET Statistics</a>
         </div>
-        <div class="counts" id="counts">Loading items…</div>
-      </section>
+      </details>
+      <a href="feedback.html" class="nav-link">Feedback</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="register.html" class="nav-link cta">Register</a>
+    </nav>
+  </div>
+</header>
 
-      <section>
-        <div id="listGrid" class="ugc-grid" aria-live="polite"></div>
-      </section>
+<main id="main">
+  <section class="page-top split"><div class="wrap">
+    <div>
+      <p class="label">UGC NET Paper 2</p>
+      <h1 class="page-title">Population Studies — Materials</h1>
+      <p class="lead">A centralised hub for past year questions, mocks, important questions and public resources. Use search and filters to find what you need quickly.</p>
+      <div class="search"><input id="searchInput" placeholder="Search by title or year (e.g., '2019', 'mock')" aria-label="Search materials"><button class="btn ghost small" id="clearSearch">Clear</button></div>
     </div>
-  </main>
-
-  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="modal" role="document">
-      <button id="modalClose" class="btn ghost small" style="float:right">Close</button>
+    <div class="stage"><img src="images/3d/testseries.webp" width="1600" height="1280" alt=""></div>
+  </div></section>
+  <section class="section" style="padding-top:36px"><div class="wrap">
+    <div class="filters" role="toolbar" aria-label="Filter categories">
+      <button class="filter-btn active" data-cat="all">All</button>
+      <button class="filter-btn" data-cat="pyq">PYQ</button>
+      <button class="filter-btn" data-cat="mock">Mock Tests</button>
+      <button class="filter-btn" data-cat="imp">Important Qns</button>
+      <button class="filter-btn" data-cat="book">Books / PDFs</button>
+    </div>
+    <p class="counts" id="counts">Loading items…</p>
+    <div id="listGrid" class="item-grid" aria-live="polite" style="margin-top:20px"></div>
+  </div></section>
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button id="modalClose" class="close-btn" style="float:right" aria-label="Close"><i class="ic ic-x" aria-hidden="true"></i></button>
       <h3 id="modalTitle"></h3>
-      <div class="meta" id="modalMeta"></div>
-      <p id="modalDesc" class="muted"></p>
-      <div id="modalLinks" style="margin-top:12px"></div>
+      <p class="small-meta" id="modalMeta"></p>
+      <p id="modalDesc"></p>
+      <div id="modalLinks"></div>
     </div>
   </div>
+</main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div>
-        <a class="logo" href="index.html">
-          <img src="images/logo-white.png" alt="STATUP logo" class="logo-img" style="height:30px" onerror="this.style.display='none'">
-          <div class="logo-text"><strong>STATUP</strong><small></small></div>
-        </a>
-        <p class="muted" style="margin-top:10px;max-width:320px;">Streamline Your Analysis, Elevate Your Decision.</p>
-      </div>
-      <div>
-        <h4>Quick Links</h4>
-        <p><a href="index.html">Home</a></p>
-        <p><a href="services.html">Services</a></p>
-        <p><a href="register.html">Register</a></p>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <p>Statup, Calicut, Kerala, India</p>
-        <p><a href="mailto:statup.data@gmail.com">statup.data@gmail.com</a></p>
-        <p><a href="https://wa.me/919385362051">+91 93853 62051</a></p>
-      </div>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="logo" href="index.html"><img src="images/logo-white.png" width="522" height="197" alt="STATUP" class="logo-img"></a>
+      <p class="muted">Streamline Your Analysis, Elevate Your Decision.</p>
     </div>
-    <div class="wrap copyright">
-      <small>© <span id="year"></span> STATUP — Streamline Your Analysis, Elevate Your Decision.</small>
+    <div>
+      <h4>Quick links</h4>
+      <p><a href="index.html">Home</a></p>
+      <p><a href="about.html">About</a></p>
+      <p><a href="services.html">Services</a></p>
+      <p><a href="register.html">Register</a></p>
+      <p><a href="feedback.html">Feedback</a></p>
+      <p><a href="contact.html">Contact</a></p>
     </div>
-  </footer>
+    <div>
+      <h4>Contact</h4>
+      <p>Statup, Calicut, Kerala, India</p>
+      <p><a href="mailto:statup.data@gmail.com">statup.data@gmail.com</a></p>
+      <p><a href="https://wa.me/919385362051" target="_blank" rel="noopener">+91 93853 62051</a></p>
+    </div>
+    <div>
+      <h4>Social</h4>
+      <p><a href="https://chat.whatsapp.com/Ku1Aeu6RmLUBNmsoy2dYRy" target="_blank" rel="noopener">WhatsApp Group</a></p>
+      <p><a href="https://whatsapp.com/channel/0029VbBAltU29755yuDpou1U/102" target="_blank" rel="noopener">WhatsApp Channel</a></p>
+      <p><a href="https://www.instagram.com/statupdata" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+  </div>
+  <div class="wrap copyright"><small>© <span id="year"></span> STATUP. All rights reserved.</small></div>
+</footer>
 
-  <script src="script.js"></script>
-  <script>
+<script src="script.js"></script>
+<script>
     /*************************************************************************
      * Replace or extend the arrays below with your real links.
      * Each item: { id, title, year, tags:[], type:'pyq'|'mock'|'imp'|'book', link, extra (optional), desc (optional) }
@@ -194,9 +180,6 @@
 { id: 'imp-19', title: 'Important Questions Set 19(NEW)', year: null, tags:['imp','repeated'], type: 'imp', link: 'https://forms.gle/8TfeXgpK6KbBLSxK6', desc: 'Most Important Questions (learn by repetition). Important/related questions for practice.' },
 
       // --- Books & Public Materials
-      
-      { id: 'book-1', title: 'Population Studies — Intro', year: 2017, tags:['book','pdf'], type: 'book', link: 'pdfmaterial-detail.html#book-1', desc:'A public-domain book covering basic demographic methods.' },
-      { id: 'book-2', title: 'Population Studies — Intro', year: 2017, tags:['book','pdf','video'], type: 'video', link: 'videos.html#book-1', desc:'A public-domain book covering basic demographic methods.' },
     
     ];
 
@@ -204,6 +187,7 @@
      * DO NOT CHANGE BELOW unless you know JS.
      * This will render the UI, filter, search and do modal operations.
      *************************************************************************/
+    const TYPE_NAME = {pyq:'Past year paper', mock:'Mock test', imp:'Important questions', book:'Book / PDF'};
     const listGrid = document.getElementById('listGrid');
     const countsEl = document.getElementById('counts');
     const searchInput = document.getElementById('searchInput');
@@ -257,7 +241,7 @@
     function renderCards(list) {
       listGrid.innerHTML = '';
       if (!list.length) {
-        listGrid.innerHTML = '<div class="muted">No items found.</div>';
+        listGrid.innerHTML = '<p class="small-meta">' + (activeCategory === 'book' && !query ? 'Books and PDFs will be added here.' : 'No items match. Try another word or press Clear.') + '</p>';
         countsEl.textContent = `0 items`;
         return;
       }
@@ -272,7 +256,7 @@
 
         const small = document.createElement('div');
         small.className = 'small';
-        small.textContent = (item.year ? item.year + ' · ' : '') + (item.tags ? item.tags.join(', ') : '');
+        small.textContent = (item.year ? item.year + ' · ' : '') + (TYPE_NAME[item.type] || '');
 
         const desc = document.createElement('p');
         desc.className = 'muted';
@@ -290,8 +274,7 @@
         c.appendChild(h);
         c.appendChild(small);
         if (item.desc) c.appendChild(desc);
-        c.appendChild(tags);
-        c.appendChild(createActionButtons(item));
+                c.appendChild(createActionButtons(item));
 
         listGrid.appendChild(c);
       });

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Student feedback — STATUP</title>
+  <meta name="description" content="Read what STATUP students say, or write your own feedback and add a photo.">
+  <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="icons.css">
+  <link rel="icon" href="images/favicon.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#0F5132">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="images/logo.png" width="522" height="197" alt="STATUP: Streamline Your Analysis, Elevate Your Decision" class="logo-img"></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="mainNav"><i class="ic ic-menu" aria-hidden="true"></i></button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="services.html" class="nav-link">Services</a>
+      <details class="nav-courses">
+        <summary>Courses <i class="ic ic-chevron-down" aria-hidden="true"></i></summary>
+        <div class="nav-menu">
+          <a href="statnet.html"><i class="ic ic-chart-column" aria-hidden="true"></i>UGC NET Statistics</a>
+          <a href="ugcnet-economics.html"><i class="ic ic-chart-line" aria-hidden="true"></i>UGC NET Economics</a>
+          <a href="ugcnet-commerce.html"><i class="ic ic-calculator" aria-hidden="true"></i>UGC NET Commerce</a>
+          <a href="ugcnet-english.html"><i class="ic ic-book-open" aria-hidden="true"></i>UGC NET English</a>
+          <a href="ugcnet-masscomm.html"><i class="ic ic-radio-tower" aria-hidden="true"></i>UGC NET Mass Communication &amp; Journalism</a>
+          <a href="ugcnet-history.html"><i class="ic ic-landmark" aria-hidden="true"></i>UGC NET History</a>
+          <a href="ugcnet-management.html"><i class="ic ic-building-2" aria-hidden="true"></i>UGC NET Management</a>
+          <a href="paper1.html"><i class="ic ic-timer" aria-hidden="true"></i>UGC NET Paper 1 Full Course</a>
+          <a href="kset-statistics.html"><i class="ic ic-clipboard-list" aria-hidden="true"></i>Kerala SET Statistics</a>
+        </div>
+      </details>
+      <a href="feedback.html" class="nav-link active" aria-current=page>Feedback</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="register.html" class="nav-link cta">Register</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-top"><div class="wrap">
+    <h1 class="page-title">Student feedback</h1>
+    <p class="lead">Tell other students how your course, workshop or project went. You can add a photo.</p>
+  </div></section>
+  <section class="section"><div class="wrap fb-page">
+    <div>
+      <form class="fb-form" id="fbForm" novalidate hidden>
+        <h2>Write your feedback</h2>
+        <label for="fbName">Your name</label><input id="fbName" maxlength="60" autocomplete="name">
+        <label for="fbCourse">What did you do with STATUP?</label><select id="fbCourse"><option value="">Choose one</option><option data-key="statistics">UGC NET Statistics</option><option data-key="paper1">UGC NET Paper 1</option><option data-key="economics">UGC NET Economics</option><option data-key="commerce">UGC NET Commerce</option><option data-key="english">UGC NET English</option><option data-key="masscomm">UGC NET Mass Communication &amp; Journalism</option><option data-key="history">UGC NET History</option><option data-key="management">UGC NET Management</option><option data-key="kset">Kerala SET Statistics</option><option>UGC Test Series</option><option>Workshop</option><option>Software training</option><option>Project or dissertation support</option><option>Tuition or tutorial</option></select>
+        <div class="fb-id" id="fbLogged" hidden><p class="fb-me"><i class="ic ic-circle-check" aria-hidden="true"></i><span id="fbMe"></span></p><p class="small">Your feedback shows on the website at once.</p></div>
+        <div class="fb-id" id="fbLogin" hidden>
+          <p>Course students: add your login and your feedback shows on the website at once. Without it, STATUP checks your feedback first.</p>
+          <label for="fbRoll">Student ID or roll number</label><input id="fbRoll" autocapitalize="characters" autocomplete="off" spellcheck="false">
+          <label for="fbPass">Password</label><input id="fbPass" type="password" autocomplete="off">
+        </div>
+        <label for="fbText">Your feedback <span class="fb-count" id="fbCount">0 / 600</span></label><textarea id="fbText" maxlength="600"></textarea>
+        <span class="lab">Your photo (not required)</span>
+        <div class="fb-photo"><img id="fbPrev" alt="Your photo" hidden><input type="file" id="fbFile" accept="image/*"><label for="fbFile" class="btn ghost small" id="fbPick"><i class="ic ic-camera" aria-hidden="true"></i>Choose photo</label><button type="button" class="btn ghost small" id="fbDrop" hidden>Remove</button></div>
+        <label class="fb-ok"><input type="checkbox" id="fbOk"><span>STATUP may show my name, photo and feedback on this website. I can ask STATUP to remove them at any time.</span></label>
+        <input class="fb-web" id="fbWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn primary" id="fbGo">Send feedback</button>
+        <p class="fb-msg bad" id="fbMsg" role="alert" hidden></p>
+      </form>
+      <div class="fb-form fb-done" id="fbDone" hidden><i class="ic ic-circle-check" aria-hidden="true"></i><h2 style="margin-top:14px">Thank you</h2><p id="fbDoneText" role="status"></p></div>
+      <div class="fb-form" id="fbOff"><h2>Send your feedback on WhatsApp</h2><p>Send your name, your course, a few lines and a photo if you like.</p><div class="btn-row"><a class="btn primary" href="https://wa.me/919385362051?text=My%20feedback%20about%20STATUP%3A%20" target="_blank" rel="noopener"><i class="ic ic-message-circle" aria-hidden="true"></i>Open WhatsApp</a></div></div>
+    </div>
+    <div id="all"><h2 style="font-size:27px;margin:0 0 8px">All feedback</h2><div data-feedback="all"></div></div>
+  </div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="logo" href="index.html"><img src="images/logo-white.png" width="522" height="197" alt="STATUP" class="logo-img"></a>
+      <p class="muted">Streamline Your Analysis, Elevate Your Decision.</p>
+    </div>
+    <div>
+      <h4>Quick links</h4>
+      <p><a href="index.html">Home</a></p>
+      <p><a href="about.html">About</a></p>
+      <p><a href="services.html">Services</a></p>
+      <p><a href="register.html">Register</a></p>
+      <p><a href="feedback.html">Feedback</a></p>
+      <p><a href="contact.html">Contact</a></p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Statup, Calicut, Kerala, India</p>
+      <p><a href="mailto:statup.data@gmail.com">statup.data@gmail.com</a></p>
+      <p><a href="https://wa.me/919385362051" target="_blank" rel="noopener">+91 93853 62051</a></p>
+    </div>
+    <div>
+      <h4>Social</h4>
+      <p><a href="https://chat.whatsapp.com/Ku1Aeu6RmLUBNmsoy2dYRy" target="_blank" rel="noopener">WhatsApp Group</a></p>
+      <p><a href="https://whatsapp.com/channel/0029VbBAltU29755yuDpou1U/102" target="_blank" rel="noopener">WhatsApp Channel</a></p>
+      <p><a href="https://www.instagram.com/statupdata" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+  </div>
+  <div class="wrap copyright"><small>© <span id="year"></span> STATUP. All rights reserved.</small></div>
+</footer>
+
+<script src="script.js"></script>
+<script src="students.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/feedback.js"></script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id), say=t=>{ $('fbMsg').textContent=t; $('fbMsg').hidden=!t; };
+  if(!FEEDBACK.on) return;
+  $('fbOff').hidden=true; $('fbForm').hidden=false;
+  let me=null, photo='';
+  const key=()=>($('fbCourse').selectedOptions[0]||{dataset:{}}).dataset.key||'';
+  const view=()=>{ const k=key(), mine=me&&me.course===k; $('fbLogged').hidden=!mine; $('fbLogin').hidden=!k||mine; };
+  $('fbCourse').onchange=view;
+  $('fbText').oninput=()=>{ $('fbCount').textContent=$('fbText').value.length+' / 600'; };
+  // already logged in to a course in this tab
+  STATUP_AUTH.student([...document.querySelectorAll('#fbCourse [data-key]')].map(o=>o.dataset.key)).then(w=>{
+    if(!w) return; me=w;
+    document.querySelector('#fbCourse [data-key="'+w.course+'"]').selected=true;
+    $('fbMe').textContent='Logged in as '+w.roll; if(w.name!=='Student'&&!$('fbName').value) $('fbName').value=w.name; view();
+  }).catch(()=>{});
+  const drop=()=>{ photo=''; $('fbFile').value=''; $('fbPrev').hidden=$('fbDrop').hidden=true; $('fbPick').lastChild.textContent='Choose photo'; };
+  $('fbDrop').onclick=drop;
+  $('fbFile').onchange=async()=>{
+    const f=$('fbFile').files[0]; if(!f) return; say('');
+    try{ photo=await FEEDBACK.shrink(f); $('fbPrev').src=photo; $('fbPrev').hidden=$('fbDrop').hidden=false; $('fbPick').lastChild.textContent='Change photo'; }
+    catch(e){ drop(); say('This photo did not open. Choose a JPG or PNG photo.'); }
+  };
+  $('fbForm').onsubmit=async e=>{
+    e.preventDefault(); const name=$('fbName').value.trim(), text=$('fbText').value.trim(), k=key(), go=$('fbGo');
+    const stop=(el,t)=>{ say(t); $(el).focus(); };
+    if(name.length<2) return stop('fbName','Write your name.');
+    if(!$('fbCourse').value) return stop('fbCourse','Choose your course or service.');
+    if(text.length<10) return stop('fbText','Write at least one sentence.');
+    if(!$('fbOk').checked) return stop('fbOk','Tick the box to allow STATUP to show your feedback.');
+    say(''); go.disabled=true; go.textContent='Sending…';
+    try{
+      let who=me&&me.course===k?me:null;
+      const roll=$('fbRoll').value.trim(), pass=$('fbPass').value.trim();
+      if(!who&&k&&(roll||pass)){
+        who=await STATUP_AUTH.student([k],roll||'-',pass);
+        if(!who) throw new Error('login');
+      }
+      const r=await FEEDBACK.send({name,text,photo,consent:true,course:$('fbCourse').value,web:$('fbWeb').value,key:who?k:'',code:who?who.code:'',proof:who?who.proof:''});
+      if(!r.ok) throw new Error(r.why||'error');
+      $('fbForm').hidden=true; $('fbDone').hidden=false;
+      $('fbDoneText').textContent=r.live?'Your feedback is on the website now.':'Your feedback will show on the website after STATUP checks it.';
+      $('fbDone').scrollIntoView({block:'center'});
+      if(r.live) FEEDBACK.show(true);
+    }catch(x){
+      say(x.message==='login'?'The student ID or password is not right for this course. Correct it, or leave both empty.':x.message==='busy'?'Too many messages today. Please try again tomorrow.':x.message==='photo'?'The photo could not be used. Remove it or choose another one.':'Your feedback was not sent. Check your internet and try again.');
+    }
+    go.disabled=false; go.textContent='Send feedback';
+  };
+})();
+</script>
+</body>
+</html>
