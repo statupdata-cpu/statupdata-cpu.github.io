@@ -4,14 +4,14 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>UGC NET Statistics — Study Materials | STATUP</title>
-<link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="icons.css">
 <link rel="stylesheet" href="course.css">
-  <link rel="icon" href="images/favicon.png" sizes="96x96" type="image/png">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="icon" href="favicon.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#0F5132">
-<link rel="stylesheet" href="katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css';"/>
+<link rel="stylesheet" href="katex.min.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css';"/>
 <script>
 // If the self-hosted /katex files (katex.min.js / auto-render.min.js) are
 // missing or fail to load for any reason, fall back to loading KaTeX from
@@ -36,14 +36,14 @@ function statupKatexFallback(){
   else { statupLoadScript('https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js',afterKatex); }
 }
 </script>
-<script defer src="katex/katex.min.js" onerror="statupKatexFallback();"></script>
-<script defer src="katex/auto-render.min.js" onload="katexReady=true;" onerror="statupKatexFallback();"></script>
+<script defer src="katex.min.js" onerror="statupKatexFallback();"></script>
+<script defer src="auto-render.min.js" onload="katexReady=true;" onerror="statupKatexFallback();"></script>
 </head>
 <body class="course">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="index.html"><img src="images/logo.png" width="522" height="197" alt="STATUP: Streamline Your Analysis, Elevate Your Decision" class="logo-img"></a>
+    <a class="logo" href="index.html"><img src="logo.png" width="522" height="197" alt="STATUP: Streamline Your Analysis, Elevate Your Decision" class="logo-img"></a>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="mainNav"><i class="ic ic-menu" aria-hidden="true"></i></button>
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
       <a href="index.html" class="nav-link">Home</a>
@@ -70,7 +70,7 @@ function statupKatexFallback(){
   </div>
 </header>
 <div class="hero"><div class="hero-inner"><div>
-    <div class="badge"><i class="ic ic-library"></i> UGC NET Statistics Coaching</div>
+    <div class="badge"><i class="ic ic-library"></i> UGC NET Statistics: Paper 1 + Paper 2</div>
     <h1>Study Materials — <span>All 10 Units</span></h1>
     <p>Each set contains 50–100 MCQs with detailed step-by-step explanations. Complete coverage of the UGC NET Statistics syllabus plus Paper 1 — notes, videos, books and mock tests, all in one place.</p>
     <p class="access-line"><i class="ic ic-calendar-days"></i> Access until the June 2027 UGC NET exam</p>
@@ -79,10 +79,10 @@ function statupKatexFallback(){
       <div class="stat-item"><span class="stat-num">60+</span><span class="stat-label">Question Sets</span></div>
       <div class="stat-item"><span class="stat-num" id="st-videos">120</span><span class="stat-label">Video Lectures</span></div>
       <div class="stat-item"><span class="stat-num">300+</span><span class="stat-label">Note Sets</span></div>
-      <div class="stat-item"><span class="stat-num">75%</span><span class="stat-label">Success Rate</span></div>
+      <div class="stat-item"><span class="stat-num">15,600+</span><span class="stat-label">Practice MCQs</span></div>
     </div>
     </div>
-<div class="stage"><img src="images/3d/statistics.webp" width="1600" height="1280" alt=""></div></div></div>
+<div class="stage"><img src="3d-statistics.webp" width="1600" height="1280" alt=""></div></div></div>
 <div class="wrap" id="main">
 <!-- SITE LOGIN GATE (added) -->
 <div class="mock-login-screen" id="sn-login-screen">
@@ -166,10 +166,12 @@ function statupKatexFallback(){
 <!-- TAB 3: VIDEOS (embedded in-platform preview — YouTube or Drive, viewed on our site) -->
 <div class="tab-pane" id="tab-videos">
   <div class="vid-switch" role="tablist" aria-label="Choose videos">
-    <button class="vs-btn active" id="vs-new" onclick="videoView('new')"><i class="ic ic-radio"></i><span><b>2027 batch</b><small>Live classes and MCQ discussions</small></span></button>
+    <button class="vs-btn active" id="vs-new" onclick="videoView('new')"><i class="ic ic-radio"></i><span><b>Paper 2: 2027 batch</b><small>Statistics classes and MCQ discussions</small></span></button>
+    <button class="vs-btn" id="vs-p1" onclick="videoView('p1')"><i class="ic ic-radio"></i><span><b>Paper 1: 2027 batch</b><small>Full syllabus classes and MCQ discussions</small></span></button>
     <button class="vs-btn" id="vs-old" onclick="videoView('old')"><i class="ic ic-video"></i><span><b>Recorded lectures</b><small id="vs-old-count"></small></span></button>
   </div>
   <div id="batch-view"></div>
+  <div id="batch-view-p1" hidden></div>
     <div id="old-videos" hidden>
     <div class="vid-hero">
       <span class="vid-hero-icon"><i class="ic ic-clapperboard"></i></span>
@@ -372,8 +374,8 @@ function statupKatexFallback(){
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <a class="logo" href="index.html"><img src="images/logo-white.png" width="522" height="197" alt="STATUP" class="logo-img"></a>
-      <p class="muted">UGC NET Statistics Coaching · 75% Success Rate · 2+ Years Experience</p>
+      <a class="logo" href="index.html"><img src="logo-white.png" width="522" height="197" alt="STATUP" class="logo-img"></a>
+      <p class="muted">UGC NET Statistics Coaching · 2+ Years Experience</p>
     </div>
     <div>
       <h4>Quick links</h4>
@@ -401,9 +403,10 @@ function statupKatexFallback(){
 </footer>
 <script src="script.js"></script>
 <script src="students.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/batch.js"></script>
-<script src="batch-2027/statistics.js"></script>
+<script src="auth.js"></script>
+<script src="batch.js"></script>
+<script src="batch-2027-statistics.js"></script>
+<script src="batch-2027-paper1.js"></script>
 <script>
 // ══ UNIT-WISE SETS DATA — ALL LINKS PRESERVED, NO VIDEO FIELDS (removed per request) ══
 const UNITS=[
@@ -5615,12 +5618,13 @@ function renderVideos(){
   const c=document.getElementById('vs-old-count'); if(c) c.textContent=lectures+' lectures and '+marathon+' PYQ Marathon videos';
 })();
 function videoView(v){
-  const isNew=v==='new';
-  document.getElementById('batch-view').hidden=!isNew; document.getElementById('old-videos').hidden=isNew;
-  document.getElementById('vs-new').classList.toggle('active',isNew); document.getElementById('vs-old').classList.toggle('active',!isNew);
+  for(const [k,id] of [['new','batch-view'],['p1','batch-view-p1'],['old','old-videos']]){
+    document.getElementById(id).hidden=k!==v; document.getElementById('vs-'+k).classList.toggle('active',k===v);
+  }
 }
 renderBatch(document.getElementById('batch-view'),BATCH_2027);
-document.getElementById('tt-2027').innerHTML=batchTimetable(BATCH_2027);
+renderBatch(document.getElementById('batch-view-p1'),BATCH_2027_PAPER1);   // the same Paper 1 classes as on paper1.html
+document.getElementById('tt-2027').innerHTML='<h3 class="tt-h">Paper 2: Statistics</h3>'+batchTimetable(BATCH_2027)+'<h3 class="tt-h">Paper 1</h3>'+batchTimetable(BATCH_2027_PAPER1);
 
 // ── Books (NEW: unit filter wired to data-unit + filterBooks) ──
 let booksUnitFilter='all';

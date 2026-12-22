@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>UGC NET Management — Paper 1 &amp; Paper 2 Coaching | STATUP</title>
 <meta name="description" content="STATUP UGC NET Management coaching (Subject Code 17): official syllabus, exam strategy, Paper 2 notes and question sets, and UGC NET Paper 1 notes, previous year papers and mock tests."/>
-<link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="icons.css">
 <link rel="stylesheet" href="course.css">
-  <link rel="icon" href="images/favicon.png" sizes="96x96" type="image/png">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="icon" href="favicon.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#0F5132">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css"/>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
@@ -20,7 +20,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="index.html"><img src="images/logo.png" width="522" height="197" alt="STATUP: Streamline Your Analysis, Elevate Your Decision" class="logo-img"></a>
+    <a class="logo" href="index.html"><img src="logo.png" width="522" height="197" alt="STATUP: Streamline Your Analysis, Elevate Your Decision" class="logo-img"></a>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="mainNav"><i class="ic ic-menu" aria-hidden="true"></i></button>
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
       <a href="index.html" class="nav-link">Home</a>
@@ -60,7 +60,7 @@
       <div class="pc-stat"><span class="pc-stat-num" id="st-qs">—</span><span class="pc-stat-label">Paper 1 PYQ Questions</span></div>
     </div>
     </div>
-<div class="stage"><img src="images/3d/subjects.webp" width="1600" height="1280" alt=""></div></div></div>
+<div class="stage"><img src="3d-subjects.webp" width="1600" height="1280" alt=""></div></div></div>
 
 <div class="pc-wrap" id="main">
 
@@ -129,8 +129,15 @@
       <div id="syl-units"></div>
     </div>
 
-    <!-- VIDEOS: 2027 BATCH (classes are listed in batch-2027/management.js) -->
-    <div class="pc-pane" id="tab-videos"><div id="batch-view"></div></div>
+    <!-- VIDEOS: 2027 BATCH (classes are listed in batch-2027-management.js and batch-2027-paper1.js) -->
+    <div class="pc-pane" id="tab-videos">
+      <div class="vid-switch two" aria-label="Choose videos">
+        <button class="vs-btn active" id="vs-new" onclick="videoView('new')"><i class="ic ic-radio"></i><span><b>Paper 2: 2027 batch</b><small>Subject classes and MCQ discussions</small></span></button>
+        <button class="vs-btn" id="vs-p1" onclick="videoView('p1')"><i class="ic ic-radio"></i><span><b>Paper 1: 2027 batch</b><small>Full syllabus classes and MCQ discussions</small></span></button>
+      </div>
+      <div id="batch-view"></div>
+      <div id="batch-view-p1" hidden></div>
+    </div>
 
     <!-- PAPER 2: NOTES -->
     <div class="pc-pane" id="tab-p2notes">
@@ -251,7 +258,7 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <a class="logo" href="index.html"><img src="images/logo-white.png" width="522" height="197" alt="STATUP" class="logo-img"></a>
+      <a class="logo" href="index.html"><img src="logo-white.png" width="522" height="197" alt="STATUP" class="logo-img"></a>
       <p class="muted">Streamline Your Analysis, Elevate Your Decision.</p>
     </div>
     <div>
@@ -281,9 +288,10 @@
 
 <script src="script.js"></script>
 <script src="students.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/batch.js"></script>
-<script src="batch-2027/management.js"></script>
+<script src="auth.js"></script>
+<script src="batch.js"></script>
+<script src="batch-2027-management.js"></script>
+<script src="batch-2027-paper1.js"></script>
 <script>
 
 // ════════════════════════════════════════════════════════════════════
@@ -467,6 +475,12 @@ function doLogout(){
   document.getElementById('login-error').style.display='none';
   window.scrollTo({top:0});
 }
+// Videos tab: Paper 2 or Paper 1 classes
+function videoView(v){
+  for(const [k,id] of [['new','batch-view'],['p1','batch-view-p1']]){
+    document.getElementById(id).hidden=k!==v; document.getElementById('vs-'+k).classList.toggle('active',k===v);
+  }
+}
 let built=false;
 function openCourse(){
   document.getElementById('login-error').style.display='none';
@@ -474,7 +488,7 @@ function openCourse(){
   document.getElementById('course-screen').style.display='block'; document.body.classList.add('in-course');
   document.getElementById('welcome-name').textContent='Welcome, '+currentStudent.name+'!';
   document.getElementById('welcome-roll').textContent='Roll Number: '+currentStudent.roll+' · UGC NET '+P2_SUBJECT;
-  if(!built){ renderBatch(document.getElementById('batch-view'),BATCH_2027); buildP2(); buildNotes(); buildPYQ(); buildMockList(); built=true; }
+  if(!built){ renderBatch(document.getElementById('batch-view'),BATCH_2027); renderBatch(document.getElementById('batch-view-p1'),BATCH_2027_PAPER1); buildP2(); buildNotes(); buildPYQ(); buildMockList(); built=true; }
   backToList();
 }
 document.addEventListener('keydown',e=>{

@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Add a student login | STATUP</title>
   <meta name="description" content="For STATUP staff.">
-  <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="icons.css">
-  <link rel="icon" href="images/favicon.png" sizes="96x96" type="image/png">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="icon" href="favicon.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#0F5132">
   <meta name="robots" content="noindex,nofollow">
   <style>
@@ -29,7 +29,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="index.html"><img src="images/logo.png" width="522" height="197" alt="STATUP: Streamline Your Analysis, Elevate Your Decision" class="logo-img"></a>
+    <a class="logo" href="index.html"><img src="logo.png" width="522" height="197" alt="STATUP: Streamline Your Analysis, Elevate Your Decision" class="logo-img"></a>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="mainNav"><i class="ic ic-menu" aria-hidden="true"></i></button>
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
       <a href="index.html" class="nav-link">Home</a>
@@ -63,7 +63,7 @@
   </div></section>
   <section class="section"><div class="wrap add-grid">
     <form id="f" class="add-form" autocomplete="off">
-      <label for="course">Course</label><select id="course"><option value="statistics">UGC NET Statistics</option><option value="economics">UGC NET Economics</option><option value="commerce">UGC NET Commerce</option><option value="english">UGC NET English</option><option value="masscomm">UGC NET Mass Communication &amp; Journalism</option><option value="history">UGC NET History</option><option value="management">UGC NET Management</option><option value="paper1">UGC NET Paper 1</option><option value="kset">Kerala SET Statistics</option><option value="owner">Owner login (opens every course)</option></select>
+      <label for="course">Course</label><select id="course"><option value="statistics">UGC NET Statistics</option><option value="economics">UGC NET Economics</option><option value="commerce">UGC NET Commerce</option><option value="english">UGC NET English</option><option value="masscomm">UGC NET Mass Communication &amp; Journalism</option><option value="history">UGC NET History</option><option value="management">UGC NET Management</option><option value="paper1">UGC NET Paper 1</option><option value="kset">Kerala SET Statistics</option><option value="owner">Owner login (opens every course)</option><option value="guest">Common login (opens every course)</option></select>
       <div id="bRow"><label for="batch">Batch</label><select id="batch"><option value="2027 BATCH">2027 batch</option><option value="OLD BATCH">Old batch</option></select></div>
       <label for="roll">Student ID</label><input id="roll" required autocapitalize="characters" spellcheck="false">
       <label for="name">Student name</label><input id="name" required>
@@ -89,6 +89,8 @@
         <p class="small-meta">Find the line code of that student in your private Excel list. Search for that code in students.js and delete its line.</p>
         <h2 style="font-size:26px;margin-top:32px">To change your owner password</h2>
         <p class="small-meta">Choose "Owner login" as the course. In students.js, replace the line inside <strong>owner</strong> with the new line.</p>
+        <h2 style="font-size:26px;margin-top:32px">To change or remove the common login</h2>
+        <p class="small-meta">In students.js, delete the line inside <strong>guest</strong>. To make a new one, choose "Common login" as the course and paste the new line there.</p>
         <p class="small-meta">Nothing you type here is sent or saved anywhere.</p>
       </div>
     </div>
@@ -98,7 +100,7 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <a class="logo" href="index.html"><img src="images/logo-white.png" width="522" height="197" alt="STATUP" class="logo-img"></a>
+      <a class="logo" href="index.html"><img src="logo-white.png" width="522" height="197" alt="STATUP" class="logo-img"></a>
       <p class="muted">Streamline Your Analysis, Elevate Your Decision.</p>
     </div>
     <div>
@@ -127,21 +129,21 @@
 </footer>
 
 <script src="script.js"></script>
-<script src="js/auth.js"></script>
+<script src="auth.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const PAGES={statistics:'statnet.html',economics:'ugcnet-economics.html',commerce:'ugcnet-commerce.html',english:'ugcnet-english.html',masscomm:'ugcnet-masscomm.html',history:'ugcnet-history.html',management:'ugcnet-management.html',paper1:'paper1.html',kset:'kset-statistics.html',owner:''};
+const PAGES={statistics:'statnet.html',economics:'ugcnet-economics.html',commerce:'ugcnet-commerce.html',english:'ugcnet-english.html',masscomm:'ugcnet-masscomm.html',history:'ugcnet-history.html',management:'ugcnet-management.html',paper1:'paper1.html',kset:'kset-statistics.html',owner:'',guest:''};
 $('mk').onclick=()=>{ const A='abcdefghjkmnpqrstuvwxyz23456789', b=crypto.getRandomValues(new Uint32Array(8)); $('pass').value=[...b].map(x=>A[x%A.length]).join('').replace(/(.{4})/,'$1-'); };
-const PRE={statistics:'STAT27',economics:'ECO27',commerce:'COM27',english:'ENG27',masscomm:'MCJ27',history:'HIS27',management:'MGT27',paper1:'PAP27',kset:'SET27',owner:''};
-function hint(){ const c=$('course').value, own=c==='owner'; $('bRow').hidden=own; $('roll').placeholder=own?'Your new owner ID':PRE[c]+(c==='statistics'||c==='paper1'?'101':'041'); }
+const PRE={statistics:'STAT27',economics:'ECO27',commerce:'COM27',english:'ENG27',masscomm:'MCJ27',history:'HIS27',management:'MGT27',paper1:'PAP27',kset:'SET27',owner:'',guest:''};
+function hint(){ const c=$('course').value, own=c==='owner'||c==='guest'; $('bRow').hidden=own; $('roll').placeholder=c==='guest'?'GUEST':own?'Your new owner ID':PRE[c]+(c==='statistics'||c==='paper1'?'101':'041'); }
 $('course').onchange=hint; hint();
 $('f').onsubmit=async e=>{
   e.preventDefault(); const go=$('go'), c=$('course').value, roll=$('roll').value.trim().toUpperCase(), name=$('name').value.trim(), pass=$('pass').value.trim(), title=$('course').selectedOptions[0].text;
   $('err').hidden=true; go.disabled=true; go.textContent='Working…';
   try{
-    const r=await STATUP_AUTH.line(roll,pass,name,c==='owner');
+    const r=await STATUP_AUTH.line(roll,pass,name,c==='owner',c==='guest');
     $('line').value=r.text; $('code').textContent=r.code;
-    $('where').textContent=c==='owner'?'owner: {':'ADD NEW '+title.toUpperCase()+' '+$('batch').value+' STUDENTS HERE';
+    $('where').textContent=c==='guest'?'guest: {':c==='owner'?'owner: {':'ADD NEW '+title.toUpperCase()+' '+$('batch').value+' STUDENTS HERE';
     $('msg').value='Hello '+name+',\nYour STATUP login for '+title+':\nID (Roll Number): '+roll+'\nPassword: '+pass+'\nOpen: '+new URL(PAGES[c]||'index.html','https://statupdata-cpu.github.io/').href;
     $('out').hidden=false; $('help').style.marginTop='48px';
   }catch(x){ $('err').textContent='This did not work. Open the page with https:// at the start and try again.'; $('err').hidden=false; }

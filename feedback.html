@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Student feedback — STATUP</title>
   <meta name="description" content="Read what STATUP students say, or write your own feedback and add a photo.">
-  <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="icons.css">
-  <link rel="icon" href="images/favicon.png" sizes="96x96" type="image/png">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="icon" href="favicon.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#0F5132">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="index.html"><img src="images/logo.png" width="522" height="197" alt="STATUP: Streamline Your Analysis, Elevate Your Decision" class="logo-img"></a>
+    <a class="logo" href="index.html"><img src="logo.png" width="522" height="197" alt="STATUP: Streamline Your Analysis, Elevate Your Decision" class="logo-img"></a>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="mainNav"><i class="ic ic-menu" aria-hidden="true"></i></button>
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
       <a href="index.html" class="nav-link">Home</a>
@@ -78,7 +78,7 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <a class="logo" href="index.html"><img src="images/logo-white.png" width="522" height="197" alt="STATUP" class="logo-img"></a>
+      <a class="logo" href="index.html"><img src="logo-white.png" width="522" height="197" alt="STATUP" class="logo-img"></a>
       <p class="muted">Streamline Your Analysis, Elevate Your Decision.</p>
     </div>
     <div>
@@ -108,8 +108,8 @@
 
 <script src="script.js"></script>
 <script src="students.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/feedback.js"></script>
+<script src="auth.js"></script>
+<script src="feedback.js"></script>
 <script>
 (function(){
   const $=id=>document.getElementById(id), say=t=>{ $('fbMsg').textContent=t; $('fbMsg').hidden=!t; };

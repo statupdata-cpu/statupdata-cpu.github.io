@@ -1,14 +1,15 @@
 # STATUP website
 
-The site is plain HTML, CSS and JavaScript. GitHub Pages publishes it from this repository.
+The site is plain HTML, CSS and JavaScript. GitHub Pages publishes it from this repository. All files stay in one place, without folders.
 
 ## Where to change things
 
 | What you want to do | File |
 |---|---|
-| Add a 2027 live class, date, teacher, meeting link or recording | `batch-2027/` (one file per subject, and `paper1.js` for Paper 1) |
+| Add a 2027 live class, date, teacher, meeting link or recording | `batch-2027-….js` files (one per subject; `batch-2027-paper1.js` is for Paper 1 and shows on every NET course page) |
 | Add or remove a student login | `students.js`, sorted by course and batch (make extra lines on `add-student.html`) |
-| Turn on student feedback | `js/feedback.js`, paste the web app address in `FEEDBACK_URL` (steps are in the separate feedback script file) |
+| Turn on student feedback | `feedback.js`, paste the web app address in `FEEDBACK_URL` (steps are in the separate feedback script file) |
+| Remove or change the common login | `students.js`: delete the line inside `guest`, or change `COMMON_LOGIN_UNTIL` |
 | Change the last day of access for Paper 1 and all NET courses | `students.js`, `NET_ACCESS_UNTIL` near the top |
 | Add an old-style recorded lecture, note, set, book or PYQ for Statistics | `statnet.html` (lists near the bottom) |
 | Add Paper 2 notes, question sets or PYQ for another subject | `ugcnet-<subject>.html` (`P2_UNITS` and `P2_PYQS`) |
