@@ -14,7 +14,7 @@ const HR_MAIL = 'hr.statup@gmail.com';
 
 // Google Sheet link (it ends with /exec). It turns on student performance on all devices,
 // the Feedback page, and notifications from your sheet. The steps are in the file "STATUP website script".
-const SHEET_URL = '';
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxmPrhDibfyiX2Eki1yHomdEQPi73MciIvXW7xEEPaDG447lyy8z14VieqJzoVKDdLX8A/exec';
 
 // ───── nothing to change below ─────
 document.addEventListener('DOMContentLoaded', function () {
