@@ -226,7 +226,7 @@
   .tr-top{padding:20px}.tr-score b{font-size:42px}.tr-top dl{gap:10px 24px}
   .tr-box,.tr-q{padding:18px 16px}
   .tr-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.tr-row i{grid-column:1/-1;grid-row:2}
-  .tr-q li{flex-wrap:wrap}.tr-q li em{margin-left:40px;flex-basis:100%}
+  .tr-q li{flex-wrap:wrap}.tr-q li em{margin-left:40px;flex-basis:calc(100% - 40px)}
   .pf-tiles>div{padding:15px 16px}.pf-tiles dd{font-size:24px}
   .ts-soon{flex-direction:column;padding:20px}
   .pf-table{width:max-content;min-width:100%}.pf-table td:nth-child(2){max-width:190px}
@@ -234,3 +234,7 @@
 
 .btn-bell{position:relative}
 .btn-bell .nt-count{margin-left:2px}
+/* Paper 2 question sets: button that opens the unit in the Test Series */
+.p2-mcq{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px 18px;margin-bottom:12px;border-radius:14px;background:var(--sage)}
+.p2-mcq span{font-weight:600}
+#ts-root,#perf-root,#news-root{scroll-margin-top:18px}

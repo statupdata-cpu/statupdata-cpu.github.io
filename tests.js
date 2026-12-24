@@ -1,6 +1,6 @@
 // STATUP Test Series: PYQ papers, unit-wise, topic-wise, mock and surprise tests, in exam mode or practice mode.
 // The questions are in the qb_...js files. They load only when a test needs them.
-const PAPER1_QB = [], MASTER_QB = [], STAT_PYQ = [];
+const PAPER1_QB = [], MASTER_QB = [], STAT_PYQ = [], PAPER2_QB = [];
 const TESTS = (function () {
   const $ = s => document.querySelector(s), D = TEST_DATA;
   const E = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -13,9 +13,11 @@ const TESTS = (function () {
   const P1U = D.p1.units.map(u => u.id), STU = D.st.units.map(u => u.id);
   const P1ALL = P1U.concat('p1_ga').map(u => 'qb_' + u + '.js'), PYQ = ['qb_pyq_stat1.js', 'qb_pyq_stat2.js'];
   const bank = {};                                                  // unit → questions, built once
+  const S2 = {}; Object.entries(D.p2).forEach(([k, s]) => { S2[s.code] = s; });   // Paper 2 of the six subjects: 'ec' is Economics, 'co' is Commerce and so on
   const byUnit = (list, u) => list.filter(q => q.unit === u);
   const p1unit = u => bank[u] || (bank[u] = byUnit(PAPER1_QB, u).sort((a, b) => order(a.paper) - order(b.paper) || a.no - b.no));
   const stunit = u => bank[u] || (bank[u] = byUnit(MASTER_QB, u));
+  const p2unit = u => bank[u] || (bank[u] = byUnit(PAPER2_QB, u));
   const pyqunit = u => bank['pyq' + u] || (bank['pyq' + u] = byUnit(STAT_PYQ, u));
   const place = {}; D.p1.papers.forEach((p, i) => { place[p[0]] = i; }); const order = k => place[k];
 
@@ -28,13 +30,15 @@ const TESTS = (function () {
     return o;
   }
   const count = (n, size) => { const k = Math.ceil(n / size); return k > 1 && n % size && n % size < 5 ? k - 1 : k; };
-  const KEEP = { p1_u3: 1, p1_u7: 1 }, P1SET = 15, STSET = 30, PQSET = 20, TSET = 20;
-  const topicOf = {}, unitOf = {}; [D.p1, D.st].forEach(p => p.units.forEach(u => { unitOf[u.id] = u; u.topics.forEach(t => { topicOf[t[0]] = { name: t[1], unit: u.id, n: t[2], pyq: t[3] }; }); }));
+  const KEEP = { p1_u3: 1, p1_u7: 1 }, P1SET = 15, STSET = 30, PQSET = 20, TSET = 20, P2SET = 20, P2MOCKS = 2;
+  const topicOf = {}, unitOf = {}; [D.st, ...Object.values(D.p2), D.p1].forEach(p => p.units.forEach(u => { unitOf[u.id] = u; u.topics.forEach(t => { topicOf[t[0]] = { name: t[1], unit: u.id, n: t[2], pyq: t[3] }; }); }));
+  const ORDER = Object.keys(unitOf);
   const p1sets = u => unitOf[u].keep ? unitOf[u].keep[0].length : count(unitOf[u].n, P1SET);
 
   // ───── every test has an id, so the result can be saved: paper:kind:what:number ─────
   function def(id) {
     const [p, k, x, n] = id.split(':'), i = +n, st = p === 'st';
+    if (S2[p]) return def2(id, S2[p], k, x, i);
     if (k === 'paper') { const q = (st ? D.st : D.p1).papers.find(y => y[0] === x); return { id, kind: 'pyq', name: (st ? '' : 'Paper 1 · ') + q[1], min: st ? 120 : 60, files: st ? [PYQ[q[4] - 1]] : P1ALL, get: () => (st ? STAT_PYQ : PAPER1_QB).filter(y => y.paper === x).sort((a, b) => a.no - b.no) }; }
     if (k === 'unit') { const u = unitOf[x], nm = (st ? '' : 'Paper 1 · ') + 'Unit ' + u.num + ' · Set ' + i; return { id, kind: 'unit', name: nm, sub: u.title, files: ['qb_' + x + '.js'], per: st ? 60 : 72, get: () => sets(st ? stunit(x) : p1unit(x), st ? STSET : P1SET, KEEP[x])[i - 1] }; }
     if (k === 'upyq') { const u = unitOf[x]; return { id, kind: 'unit', name: 'Unit ' + u.num + ' · PYQ Set ' + i, sub: u.title, files: PYQ, per: 72, get: () => sets(pyqunit(x), PQSET)[i - 1] }; }
@@ -43,6 +47,15 @@ const TESTS = (function () {
       ? { id, kind: 'mock', name: 'Full Mock ' + i, sub: 'All 10 units', min: 120, files: STU.map(u => 'qb_' + u + '.js'), get: () => [].concat(...STU.map(u => stunit(u).slice((i - 1) * 10, i * 10))) }
       : { id, kind: 'mock', name: 'Paper 1 · Full Mock ' + i, sub: 'All 10 units', min: 60, files: P1ALL, get: () => [].concat(...['p1_u7', 'p1_u1', 'p1_u2', 'p1_u4', 'p1_u5', 'p1_u6', 'p1_u8', 'p1_u9', 'p1_u10', 'p1_u3'].map(u => KEEP[u] ? p1unit(u).filter(q => q.paper === fives(u)[i - 1]) : p1unit(u).slice((i - 1) * 5, i * 5))) };
     if (k === 'surprise') return { id, kind: 'surprise', name: (st ? '' : 'Paper 1 · ') + 'Surprise Test · ' + x + ' questions', per: 72, files: st ? STU.map(u => 'qb_' + u + '.js') : P1ALL, get: () => shuffle((st ? MASTER_QB : PAPER1_QB).filter(q => !/data|passage|p1-quote|p1-blk/.test(q.q.slice(0, 400)))).slice(0, +x) };
+  }
+  // Paper 2 of a subject: 20 questions in each unit, 5 in each topic
+  function def2(id, s, k, x, i) {
+    const files = ['qb_' + s.code + '.js'];
+    if (k === 'unit') { const u = unitOf[x]; return { id, kind: 'unit', name: 'Paper 2 · Unit ' + u.num + ' · Set ' + i, sub: u.title, files, per: 72, get: () => sets(p2unit(x), P2SET)[i - 1] }; }
+    if (k === 'topic') { const t = topicOf[x]; return { id, kind: 'topic', name: t.name + ' · Set ' + i, sub: 'Unit ' + unitOf[t.unit].num, files, per: 72, get: () => sets(p2unit(t.unit).filter(q => q.t === x), TSET)[i - 1] }; }
+    // the questions of every topic are shared between the full mocks, so no question comes twice
+    if (k === 'mock') return { id, kind: 'mock', name: 'Paper 2 · Full Mock ' + i, sub: 'All 10 units', min: 120, files, get: () => [].concat(...s.units.map(u => p2unit(u.id).filter((_, j) => j % P2MOCKS === i - 1).slice(0, 10))) };
+    if (k === 'surprise') return { id, kind: 'surprise', name: 'Paper 2 · Surprise Test · ' + x + ' questions', per: 72, files, get: () => shuffle([].concat(...s.units.map(u => p2unit(u.id)))).slice(0, +x) };
   }
   // papers that have all five questions of a passage or table unit
   const fives = u => bank['f' + u] || (bank['f' + u] = D.p1.papers.map(p => p[0]).filter(k => p1unit(u).filter(q => q.paper === k).length === 5));
@@ -67,27 +80,29 @@ const TESTS = (function () {
 
   function list() {
     stop(); run = null; document.body.classList.remove('ts-exam');
-    const two = cfg.st, st = view.paper === 'st', d = st ? D.st : D.p1; if (!view.unit || !d.units.some(u => u.id === view.unit)) view.unit = d.units[0].id;
+    const st = view.paper === 'st', p2 = view.paper === 'p2', d = p2 ? D.p2[cfg.sub] : st ? D.st : D.p1, pre = p2 ? d.code : st ? 'st' : 'p1'; if (!view.unit || !d.units.some(u => u.id === view.unit)) view.unit = d.units[0].id;
     let h = `<div class="ts-head"><h2>Test Series</h2><p>Every answer has an explanation. Your score, strong topics and weak topics are kept in <button type="button" class="ts-link" data-go="perf">My Performance</button>.</p></div>`;
-    h += `<div class="ts-switch" role="group" aria-label="Paper">${two ? `<button type="button" data-paper="st" class="${st ? 'on' : ''}">${cfg.kset ? 'Paper II: Statistics' : 'Paper 2: Statistics'}</button>` : cfg.soon ? `<button type="button" data-paper="soon" class="${view.paper === 'soon' ? 'on' : ''}">Paper 2: ${E(cfg.soon)}</button>` : ''}<button type="button" data-paper="p1" class="${view.paper === 'p1' ? 'on' : ''}">${cfg.kset ? 'Paper I practice (UGC NET Paper 1 questions)' : 'Paper 1'}</button></div>`;
-    if (view.paper === 'soon') { h += `<div class="ts-soon"><i class="ic ic-hourglass"></i><div><b>Paper 2 tests are coming soon</b><p>PYQ papers, unit-wise, topic-wise and mock tests of ${E(cfg.soon)} will open here. Paper 1 tests are ready now.</p><button type="button" class="ts-btn" data-paper="p1">Open Paper 1 tests</button></div></div>`; root.innerHTML = h; return; }
+    h += `<div class="ts-switch" role="group" aria-label="Paper">${cfg.st ? `<button type="button" data-paper="st" class="${st ? 'on' : ''}">${cfg.kset ? 'Paper II: Statistics' : 'Paper 2: Statistics'}</button>` : cfg.sub ? `<button type="button" data-paper="p2" class="${p2 ? 'on' : ''}">Paper 2: ${E(D.p2[cfg.sub].name)}</button>` : ''}<button type="button" data-paper="p1" class="${view.paper === 'p1' ? 'on' : ''}">${cfg.kset ? 'Paper I practice (UGC NET Paper 1 questions)' : 'Paper 1'}</button></div>`;
     h += `<div class="ts-mode" role="radiogroup" aria-label="Test mode"><label><input type="radio" name="ts-mode" value="exam" ${view.mode === 'exam' ? 'checked' : ''}><span><b>Exam mode</b> With timer. Answers after you submit.</span></label><label><input type="radio" name="ts-mode" value="practice" ${view.mode === 'practice' ? 'checked' : ''}><span><b>Normal practice</b> No timer. The answer shows after each question.</span></label></div>`;
     h += `<div class="ts-kinds" role="group" aria-label="Test type">${KINDS.map(k => `<button type="button" data-kind="${k[0]}" class="${view.kind === k[0] ? 'on' : ''}"><i class="ic ${k[2]}"></i> ${k[1]}</button>`).join('')}</div><div class="ts-body">`;
     const pick = `<label class="ts-pick">Choose a unit <select data-unit>${d.units.map(u => `<option value="${u.id}" ${u.id === view.unit ? 'selected' : ''}>Unit ${u.num}: ${E(u.title)}</option>`).join('')}</select></label>`, U = unitOf[view.unit], per = st ? 60 : 72;
-    if (view.kind === 'pyq') {
+    if (p2) h += `<p class="ts-note">${d.units.reduce((a, u) => a + u.n, 0)} practice questions at UGC NET level, written for STATUP. They are not previous year questions.</p>`;
+    if (p2 && view.kind === 'pyq') {
+      h += `<div class="ts-soon"><i class="ic ic-hourglass"></i><div><b>Paper 2 PYQ tests are coming soon</b><p>They will be made from the original UGC NET ${E(d.name)} papers. Unit-wise, topic-wise and mock tests are ready now.</p><button type="button" class="ts-btn" data-kind="unit">Open unit-wise tests</button></div></div>`;
+    } else if (view.kind === 'pyq') {
       const g = []; d.papers.forEach(p => { let x = g.find(y => y[0] === p[2]); if (!x) g.push(x = [p[2], []]); x[1].push(p); });
       h += g.map(([t, a]) => `<h3>${st ? E(t) : E(t) + ' session'}</h3>${st && t !== 'UGC NET' ? '<p class="ts-note">These papers also have some questions outside the UGC NET syllabus, such as numerical analysis and computers.</p>' : ''}<div class="ts-grid">${a.map(p => card((st ? 'st' : 'p1') + ':paper:' + p[0], E(p[1]), p[3], st ? 120 : 60)).join('')}</div>`).join('');
     } else if (view.kind === 'mock') {
-      const n = st ? STMOCKS : P1MOCKS;
-      h += `<h3>Full syllabus mock tests</h3><p class="ts-note">${st ? '100 questions, 10 from each unit.' : '50 questions, 5 from each unit, made only from previous year questions.'}</p><div class="ts-grid small">${Array.from({ length: n }, (_, i) => card((st ? 'st' : 'p1') + ':mock:all:' + (i + 1), 'Mock ' + (i + 1), st ? 100 : 50, st ? 120 : 60)).join('')}</div>`;
+      const n = p2 ? P2MOCKS : st ? STMOCKS : P1MOCKS, big = st || p2;
+      h += `<h3>Full syllabus mock tests</h3><p class="ts-note">${big ? '100 questions, 10 from each unit.' : '50 questions, 5 from each unit, made only from previous year questions.'}</p><div class="ts-grid small">${Array.from({ length: n }, (_, i) => card(pre + ':mock:all:' + (i + 1), 'Mock ' + (i + 1), big ? 100 : 50, big ? 120 : 60)).join('')}</div>`;
     } else if (view.kind === 'unit') {
       h += pick;
       if (st && U.pyq >= 5) h += `<h3>Previous year questions</h3><div class="ts-grid small">${sizes(U.pyq, PQSET).map((n, i) => card('st:upyq:' + U.id + ':' + (i + 1), 'PYQ Set ' + (i + 1), n, mins(n, 72))).join('')}</div>`;
-      h += `<h3>${st ? 'Practice questions' : 'Previous year questions'}</h3><div class="ts-grid small">${(U.keep ? U.keep[0] : sizes(U.n, st ? STSET : P1SET)).map((n, i) => card((st ? 'st' : 'p1') + ':unit:' + U.id + ':' + (i + 1), 'Set ' + (i + 1), n, mins(n, per))).join('')}</div>`;
+      h += `<h3>${st || p2 ? 'Practice questions' : 'Previous year questions'}</h3><div class="ts-grid small">${(U.keep ? U.keep[0] : sizes(U.n, p2 ? P2SET : st ? STSET : P1SET)).map((n, i) => card(pre + ':unit:' + U.id + ':' + (i + 1), 'Set ' + (i + 1), n, mins(n, per))).join('')}</div>`;
     } else if (view.kind === 'topic') {
-      h += pick + (U.topics.length ? U.topics.map(t => { const n = t[2] + t[3]; return `<section class="ts-topic"><h3>${E(t[1])}</h3><p class="ts-note">${n} questions${st && t[3] ? ', ' + t[3] + ' from previous year papers' : ''}</p><div class="ts-chips">${(U.keep ? U.keep[1] : sizes(n, TSET)).map((m, i) => { const id = (st ? 'st' : 'p1') + ':topic:' + t[0] + ':' + (i + 1), b = past(id); return `<button type="button" data-test="${id}">Set ${i + 1}${b !== null ? ` <em>${b}%</em>` : ''}</button>`; }).join('')}</div></section>`; }).join('') : '<p class="ts-note">No topic tests for this unit yet.</p>');
+      h += pick + (U.topics.length ? U.topics.map(t => { const n = t[2] + t[3]; return `<section class="ts-topic"><h3>${E(t[1])}</h3><p class="ts-note">${n} questions${st && t[3] ? ', ' + t[3] + ' from previous year papers' : ''}</p><div class="ts-chips">${(U.keep ? U.keep[1] : sizes(n, TSET)).map((m, i) => { const id = pre + ':topic:' + t[0] + ':' + (i + 1), b = past(id); return `<button type="button" data-test="${id}">Set ${i + 1}${b !== null ? ` <em>${b}%</em>` : ''}</button>`; }).join('')}</div></section>`; }).join('') : '<p class="ts-note">No topic tests for this unit yet.</p>');
     } else {
-      h += `<h3>Surprise tests</h3><p class="ts-note">New random questions every time.</p><div class="ts-grid small">${(st ? [5, 10, 20, 30, 50] : [10, 20, 50]).map(n => card((st ? 'st' : 'p1') + ':surprise:' + n, n + ' questions', 0, mins(n, 72), 'all units')).join('')}</div>`;
+      h += `<h3>Surprise tests</h3><p class="ts-note">New random questions every time.</p><div class="ts-grid small">${(st ? [5, 10, 20, 30, 50] : [10, 20, 50]).map(n => card(pre + ':surprise:' + n, n + ' questions', 0, mins(n, 72), 'all units')).join('')}</div>`;
     }
     root.innerHTML = h + '</div><p class="ts-wait" hidden></p>';
   }
@@ -142,7 +157,7 @@ ${shown ? `<div class="tx-exp ${good(q, a) ? 'ok' : 'no'}"><b>${good(q, a) ? 'Co
     const pr = r.mode === 'practice', res = { c: 0, w: 0, s: 0, u: {}, t: {} };
     r.qs.forEach((q, i) => {
       const k = q.bonus || good(q, r.ans[i]) ? 0 : r.ans[i] === null ? 2 : 1; res[['c', 'w', 's'][k]]++;
-      if (/^(?:p1_)?u\d+$/.test(q.unit)) { (res.u[q.unit] = res.u[q.unit] || [0, 0, 0])[k]++; if (q.t && topicOf[q.t]) (res.t[q.t] = res.t[q.t] || [0, 0, 0])[k]++; }
+      if (unitOf[q.unit]) { (res.u[q.unit] = res.u[q.unit] || [0, 0, 0])[k]++; if (q.t && topicOf[q.t]) (res.t[q.t] = res.t[q.t] || [0, 0, 0])[k]++; }
     });
     const n = r.qs.length, sec = Math.round(pr ? r.used.reduce((a, b) => a + b, 0) : r.min * 60 - r.left);
     if (window.PERF && res.c + res.w) PERF.test({ id: r.id, name: r.d.name, kind: r.d.kind, mode: r.mode, n: pr ? res.c + res.w : n, c: res.c, w: res.w, s: res.s, sec, u: res.u, t: res.t });
@@ -151,7 +166,7 @@ ${shown ? `<div class="tx-exp ${good(q, a) ? 'ok' : 'no'}"><b>${good(q, a) ? 'Co
   }
   const pct = a => Math.round(a[0] / (a[0] + a[1] + a[2]) * 100);
   function result() {
-    const r = run, x = r.res, n = r.qs.length, U = Object.entries(x.u).sort((a, b) => STU.concat(P1U).indexOf(a[0]) - STU.concat(P1U).indexOf(b[0])), T = Object.entries(x.t).sort((a, b) => pct(a[1]) - pct(b[1]));
+    const r = run, x = r.res, n = r.qs.length, U = Object.entries(x.u).sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0])), T = Object.entries(x.t).sort((a, b) => pct(a[1]) - pct(b[1]));
     const bar = (name, a) => `<div class="tr-row"><span>${E(name)}</span><i><b style="width:${pct(a)}%"></b></i><em>${a[0]} of ${a[0] + a[1] + a[2]}</em></div>`;
     root.innerHTML = `<div class="ts-head"><h2>Your result</h2><p>${E(r.d.name)}${r.mode === 'practice' ? ' · Normal practice' : ''}</p></div>
 <div class="tr-top"><div class="tr-score"><b>${x.c * 2}<small> / ${n * 2}</small></b><span>${Math.round(x.c / n * 100)}% marks</span></div><dl><div><dt>Correct</dt><dd>${x.c}</dd></div><div><dt>Wrong</dt><dd>${x.w}</dd></div><div><dt>Not answered</dt><dd>${x.s}</dd></div><div><dt>Time used</dt><dd>${mmss(r.sec)}</dd></div></dl></div>
@@ -195,14 +210,15 @@ ${T.length > 1 ? `<section class="tr-box"><h3>Topic-wise result, weakest first</
   addEventListener('beforeunload', e => { if (run && !run.done) { e.preventDefault(); e.returnValue = ''; } });
 
   return {
-    // el: where the tests show. o.st: Statistics tests. o.soon: name of a Paper 2 that has no tests yet. o.go(name): opens another tab
-    init(el, o) { root = el; cfg = o; view.paper = o.st ? 'st' : 'p1'; run = null; if (!el._on) { el._on = true; el.addEventListener('click', click); el.addEventListener('change', e => { if (e.target.name === 'ts-mode') { view.mode = e.target.value; list(); } else if (e.target.matches('[data-unit]')) { view.unit = e.target.value; list(); } }); } list(); },
-    open(kind, unit) { if (run && !run.done) return; view.kind = kind; if (unit) { view.paper = /^p1/.test(unit) ? 'p1' : 'st'; view.unit = unit; } list(); },
+    // el: where the tests show. o.st: Statistics tests. o.sub: course with Paper 2 tests of its own, for example 'economics'. o.go(name): opens another tab
+    init(el, o) { root = el; cfg = o; view.paper = o.st ? 'st' : o.sub ? 'p2' : 'p1'; view.kind = o.sub ? 'unit' : 'pyq'; view.unit = null; run = null; if (!el._on) { el._on = true; el.addEventListener('click', click); el.addEventListener('change', e => { if (e.target.name === 'ts-mode') { view.mode = e.target.value; list(); } else if (e.target.matches('[data-unit]')) { view.unit = e.target.value; list(); } }); } list(); },
+    open(kind, unit) { if (run && !run.done) return; view.kind = kind; if (unit) { view.paper = /^p1/.test(unit) ? 'p1' : /^u\d/.test(unit) ? 'st' : 'p2'; view.unit = unit; } list(); },
     close() { stop(); run = null; document.body.classList.remove('ts-exam'); if (root) root.innerHTML = ''; },
     refresh(keep) { if (!run || run.done && !keep) list(); },   // keep: leave an open result on the screen
     quit() { if (run) list(); },
     running: () => !!run && !run.done,
-    topic: t => topicOf[t], unit: u => unitOf[u], units: p => D[p].units,
+    topic: t => topicOf[t], unit: u => unitOf[u], units: p => (D.p2[p] || D[p]).units, paper: p => p === 'st' ? 'Statistics' : D.p2[p] ? 'Paper 2: ' + D.p2[p].name : 'Paper 1',
+    counts2: k => { const u = D.p2[k].units; return { q: u.reduce((a, y) => a + y.n, 0), tests: P2MOCKS + u.reduce((a, y) => a + count(y.n, P2SET), 0) }; },
     counts: () => ({ p1q: D.p1.units.reduce((a, u) => a + u.n, D.p1.ga), p1papers: D.p1.papers.length, p1tests: D.p1.papers.length + P1MOCKS + D.p1.units.reduce((a, u) => a + p1sets(u.id), 0) }),
     def, file, start
   };

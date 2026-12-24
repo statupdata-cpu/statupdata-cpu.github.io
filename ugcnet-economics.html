@@ -56,6 +56,7 @@
     <p class="access-line"><i class="ic ic-calendar-days"></i> Access until the June 2027 UGC NET exam</p>
     <div class="pc-stats">
       <div class="pc-stat"><span class="pc-stat-num">10</span><span class="pc-stat-label">Paper 2 Units</span></div>
+      <div class="pc-stat"><span class="pc-stat-num" id="st-p2q">—</span><span class="pc-stat-label">Paper 2 Practice Questions</span></div>
       <div class="pc-stat"><span class="pc-stat-num">10</span><span class="pc-stat-label">Paper 1 Units</span></div>
       <div class="pc-stat"><span class="pc-stat-num" id="st-pyq">—</span><span class="pc-stat-label">Paper 1 PYQ Papers</span></div>
       <div class="pc-stat"><span class="pc-stat-num" id="st-mocks">—</span><span class="pc-stat-label">Paper 1 Tests</span></div>
@@ -395,8 +396,8 @@ function openCourse(){
   document.getElementById('welcome-name').textContent='Welcome, '+currentStudent.name+'!';
   document.getElementById('welcome-roll').textContent='Roll Number: '+currentStudent.roll+' · UGC NET '+P2_SUBJECT;
   if(!built){ renderBatch(document.getElementById('batch-view'),BATCH_2027); renderBatch(document.getElementById('batch-view-p1'),BATCH_2027_PAPER1); buildP2(); buildNotes(); buildPYQ(); built=true; }
-  TESTS.init(document.getElementById('ts-root'), {go:goTab, soon:'Economics'});
-  PERF.open(COURSE_KEY, currentStudent, document.getElementById('perf-root'), {go:goTab, papers:['p1'], changed:()=>TESTS.refresh(true)});
+  TESTS.init(document.getElementById('ts-root'), {go:goTab, sub:'economics'});
+  PERF.open(COURSE_KEY, currentStudent, document.getElementById('perf-root'), {go:goTab, papers:['economics','p1'], changed:()=>TESTS.refresh(true)});
   NOTICES.course(document.getElementById('news-root'), document.getElementById('btn-news'), COURSE_KEY, 'UGC NET Economics');
 }
 document.addEventListener('keydown',e=>{
@@ -407,7 +408,7 @@ document.addEventListener('keydown',e=>{
 //  TABS
 // ════════════════════════════════════════════════════════════════════
 // opens another tab: 'tests', 'perf' or 'news'
-function goTab(n){ document.getElementById('btn-'+n).click(); window.scrollTo({top:Math.min(scrollY,document.getElementById('tab-bar').offsetTop-90)}); }
+function goTab(n){ const b=document.getElementById('btn-'+n); b.click(); b.scrollIntoView({inline:'center',block:'nearest'}); window.scrollTo({top:Math.min(scrollY,document.getElementById('tab-bar').offsetTop-90)}); }
 document.getElementById('btn-perf').addEventListener('click',()=>PERF.render());
 document.getElementById('btn-news').addEventListener('click',e=>NOTICES.read(e.currentTarget,COURSE_KEY));
 document.getElementById('btn-tests').addEventListener('click',()=>TESTS.refresh());
@@ -422,6 +423,8 @@ function switchTab(btn){
 // ════════════════════════════════════════════════════════════════════
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function hasLink(x){ return x && x.link && x.link.trim()!=='' && x.link!=='#'; }
+// opens the questions of one Paper 2 unit in the Test Series
+function openUnit(id){ TESTS.open('unit',id); goTab('tests'); }
 function buildP2(){
   document.getElementById('syl-units').innerHTML=P2_UNITS.map((u,i)=>{
     const t=u.topics||[];
@@ -430,12 +433,13 @@ function buildP2(){
   ['p2notes','p2sets'].forEach(kind=>{
     const bar=document.getElementById(kind+'-filter');
     P2_UNITS.forEach((u,i)=>bar.insertAdjacentHTML('beforeend',`<button class="filter-btn" data-u="u${i}" onclick="filterP2(this,'${kind}')">Unit ${esc(u.num)}</button>`));
-    const field=kind==='p2notes'?'notes':'sets', btnText=kind==='p2notes'?'<i class="ic ic-download"></i> Open Notes':'<i class="ic ic-download"></i> Open Set', what=kind==='p2notes'?'Notes':'Question sets';
+    const field=kind==='p2notes'?'notes':'sets', btnText=kind==='p2notes'?'<i class="ic ic-download"></i> Open Notes':'<i class="ic ic-download"></i> Open Set', what=kind==='p2notes'?'Notes':'More question sets';
     document.getElementById(kind+'-list').innerHTML=P2_UNITS.map((u,i)=>{
       const items=(u[field]||[]).filter(hasLink);
-      const body=items.length
+      const mcq=kind==='p2sets'?TESTS.units(COURSE_KEY)[i]:null;
+      const body=(mcq?`<div class="p2-mcq"><span>${mcq.n} practice questions with answers and explanations</span><button type="button" class="ts-btn" onclick="openUnit('${mcq.id}')">Open in Test Series</button></div>`:'')+(items.length
         ? `<div class="p2-grid">${items.map(x=>`<div class="p2-item"><div class="p2-item-title">${esc(x.title||'Unit '+u.num)}</div><a class="btn-dl" href="${esc(x.link)}" target="_blank" rel="noopener">${btnText}</a></div>`).join('')}</div>`
-        : `<div class="p2-empty"><b>Coming soon</b> — ${what} for Unit ${esc(u.num)} will be added here.</div>`;
+        : `<div class="p2-empty"><b>Coming soon</b> — ${what} for Unit ${esc(u.num)} will be added here.</div>`);
       return `<div class="p2-unit" data-u="u${i}"><div class="p2-unit-head"><span class="unit-badge">Unit ${esc(u.num)}</span><span class="syl-title">${esc(u.title)}</span><span class="syl-count">${items.length?items.length+' available':''}</span></div>${body}</div>`;
     }).join('');
   });
@@ -495,7 +499,7 @@ function buildPYQ(){
 
 // ── hero numbers ──
 { const c=TESTS.counts(), put=(id,v)=>{ const e=document.getElementById(id); if(e) e.textContent=v; };
-  put('st-pyq',PAPER1_PYQS.length); put('st-mocks',c.p1tests); put('st-qs',c.p1q.toLocaleString('en-IN')); }
+  put('st-pyq',PAPER1_PYQS.length); put('st-mocks',c.p1tests); put('st-qs',c.p1q.toLocaleString('en-IN'));   { const d=TESTS.counts2(COURSE_KEY); put('st-p2q',d.q); } }
 
 // keep the session after a page refresh (same browser tab only)
 STATUP_AUTH.restore(COURSE_KEY).then(who=>{ if(who){ currentStudent=who; openCourse(); } });
