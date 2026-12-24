@@ -9,12 +9,13 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="icons.css">
 <link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="study.css">
   <link rel="icon" href="favicon.png" sizes="96x96" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#0F5132">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css"/>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="katex.min.css"/>
+<script defer src="katex.min.js"></script>
+<script defer src="auto-render.min.js"></script>
 </head>
 <body class="course">
 <a class="skip" href="#main">Skip to content</a>
@@ -40,6 +41,7 @@
           <a href="kset-statistics.html"><i class="ic ic-clipboard-list" aria-hidden="true"></i>Kerala SET Statistics</a>
         </div>
       </details>
+      <a href="notifications.html" class="nav-link">Notifications</a>
       <a href="feedback.html" class="nav-link">Feedback</a>
       <a href="contact.html" class="nav-link">Contact</a>
       <a href="register.html" class="nav-link cta">Register</a>
@@ -56,7 +58,7 @@
       <div class="pc-stat"><span class="pc-stat-num">10</span><span class="pc-stat-label">Paper 2 Units</span></div>
       <div class="pc-stat"><span class="pc-stat-num">10</span><span class="pc-stat-label">Paper 1 Units</span></div>
       <div class="pc-stat"><span class="pc-stat-num" id="st-pyq">—</span><span class="pc-stat-label">Paper 1 PYQ Papers</span></div>
-      <div class="pc-stat"><span class="pc-stat-num" id="st-mocks">—</span><span class="pc-stat-label">Paper 1 Mock Tests</span></div>
+      <div class="pc-stat"><span class="pc-stat-num" id="st-mocks">—</span><span class="pc-stat-label">Paper 1 Tests</span></div>
       <div class="pc-stat"><span class="pc-stat-num" id="st-qs">—</span><span class="pc-stat-label">Paper 1 PYQ Questions</span></div>
     </div>
     </div>
@@ -78,7 +80,7 @@
           One login opens everything — Paper 2 syllabus, notes and question sets, and Paper 1 notes, PYQ and mock tests. Contact the instructor on <a href="https://wa.me/919385362051" target="_blank" rel="noopener">WhatsApp</a> if you face any issue.
         </div>
       <a class="group-btn" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener"><i class="ic ic-message-circle"></i> Join the UGC NET WhatsApp group</a>
-        <a class="pc-reg-btn" href="https://forms.gle/zMZjfLmoVphTmtia6" target="_blank" rel="noopener">Not registered yet? Register here →</a>
+        <a class="pc-reg-btn" href="https://forms.gle/Vtt3k1QPNVzwPgGb6" data-link="register" target="_blank" rel="noopener">Not registered yet? Register here →</a>
       </div>
     </div>
   </div>
@@ -87,7 +89,7 @@
   <div id="course-screen" style="display:none;">
     <div class="mock-welcome-bar">
       <div class="mwb-left"><h3 id="welcome-name">Welcome!</h3><p id="welcome-roll">Roll Number: —</p></div>
-      <div class="mwb-right"><a class="btn-mock-logout" href="feedback.html"><i class="ic ic-message-circle"></i> Feedback</a><button class="btn-mock-logout" onclick="doLogout()">Logout</button></div>
+      <div class="mwb-right"><button class="btn-mock-logout btn-bell" onclick="goTab('news')"><i class="ic ic-bell"></i> <span>Notifications</span></button><a class="btn-mock-logout" href="feedback.html"><i class="ic ic-message-circle"></i> Feedback</a><button class="btn-mock-logout" onclick="doLogout()">Logout</button></div>
     </div>
 
     <div class="pc-tab-bar" id="tab-bar">
@@ -98,7 +100,9 @@
       <button class="pc-tab-btn" data-tab="tab-p2pyq" onclick="switchTab(this)"><i class="ic ic-file-text"></i> Paper 2 PYQ</button>
       <button class="pc-tab-btn" data-tab="tab-notes" onclick="switchTab(this)"><i class="ic ic-notebook-pen"></i> Paper 1 Notes</button>
       <button class="pc-tab-btn" data-tab="tab-pyq" onclick="switchTab(this)"><i class="ic ic-calendar-days"></i> Paper 1 PYQ</button>
-      <button class="pc-tab-btn" data-tab="tab-mock" onclick="switchTab(this)"><i class="ic ic-list-checks"></i> Paper 1 Mock Tests</button>
+      <button class="pc-tab-btn" id="btn-tests" data-tab="tab-mock" onclick="switchTab(this)"><i class="ic ic-list-checks"></i> Test Series</button>
+      <button class="pc-tab-btn" id="btn-perf" data-tab="tab-perf" onclick="switchTab(this)"><i class="ic ic-chart-column"></i> My Performance</button>
+      <button class="pc-tab-btn" id="btn-news" data-tab="tab-news" onclick="switchTab(this)"><i class="ic ic-bell"></i> Notifications</button>
     </div>
 
 <!-- PAPER 2: SYLLABUS & STRATEGY -->
@@ -192,67 +196,9 @@
     </div>
 
     <!-- MOCK TESTS -->
-    <div class="pc-pane" id="tab-mock">
-      <div id="mock-list-screen">
-        <div class="p1-switch">
-          <button class="p1-sw-btn active" data-v="paper" onclick="setMockView(this)"><i class="ic ic-file-text"></i> Previous Year Papers</button>
-          <button class="p1-sw-btn" data-v="full" onclick="setMockView(this)"><i class="ic ic-clipboard-list"></i> Full Mocks</button>
-          <button class="p1-sw-btn" data-v="unit" onclick="setMockView(this)"><i class="ic ic-book"></i> Unit-wise Mocks</button>
-        </div>
-        <div class="filter-bar pc-hidden" id="mock-unit-filter">
-          <span class="filter-label">Unit:</span>
-          <button class="filter-btn active" data-u="all" onclick="filterMockUnit(this)">All</button>
-        </div>
-        <div id="mock-list"></div>
-      </div>
-
-      <div class="mock-exam-screen" id="mock-exam-screen">
-        <div class="exam-header">
-          <div class="exam-header-left"><h3 id="exam-title">Mock Test</h3><p id="exam-subtitle"></p><div class="exam-max-marks" id="exam-max-marks"></div></div>
-          <div class="exam-timer"><div class="exam-timer-label">Time Remaining</div><div class="exam-timer-val" id="exam-timer-val">01:00:00</div></div>
-        </div>
-        <div class="exam-progress-text" id="exam-progress-text">Answered: 0 / 50</div>
-        <div class="exam-progress-bar-wrap"><div class="exam-progress-bar" id="exam-progress-bar" style="width:1%"></div></div>
-        <div class="exam-layout" id="exam-layout">
-          <div class="exam-qpanel">
-            <div class="q-number" id="q-number">Question 1</div>
-            <div class="q-text" id="q-text">Loading...</div>
-            <div class="q-options" id="q-options"></div>
-            <div class="q-nav-btns">
-              <button class="btn-q-prev" onclick="prevQ()"><i class="ic ic-chevron-left"></i> Previous</button>
-              <div style="display:flex;gap:8px;"><button class="btn-q-skip" onclick="skipQ()">Skip</button><button class="btn-q-submit" onclick="confirmSubmit()">Submit Test</button></div>
-              <button class="btn-q-next" onclick="nextQ()">Next <i class="ic ic-chevron-right"></i></button>
-            </div>
-          </div>
-          <div class="exam-nav-panel">
-            <div class="nav-panel-title">Question Navigator</div>
-            <div class="q-nav-grid" id="q-nav-grid"></div>
-            <div class="nav-legend">
-              <div class="nav-legend-item"><div class="nav-legend-dot" style="background:#8BC24A;border:1.5px solid #457C17;"></div> Current</div>
-              <div class="nav-legend-item"><div class="nav-legend-dot" style="background:#f0fae6;border:1.5px solid #457C17;"></div> Answered</div>
-              <div class="nav-legend-item"><div class="nav-legend-dot" style="background:#fff9e6;border:1.5px solid #f59e0b;"></div> Skipped</div>
-              <div class="nav-legend-item"><div class="nav-legend-dot" style="background:#fff;border:1.5px solid #d4e6d4;"></div> Not Visited</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mock-result-screen" id="mock-result-screen">
-        <div class="result-header"><h2><i class="ic ic-party-popper"></i> Test Completed!</h2><p id="result-test-name">Mock Test</p>
-          <div class="result-score-circle"><div class="result-score-num" id="result-score-num">—</div><div class="result-score-sub" id="result-score-sub">marks scored</div></div>
-        </div>
-        <div class="result-stats">
-          <div class="result-stat-box rsb-correct"><div class="rsb-num" id="rs-correct">0</div><div class="rsb-label">Correct</div></div>
-          <div class="result-stat-box rsb-wrong"><div class="rsb-num" id="rs-wrong">0</div><div class="rsb-label">Wrong</div></div>
-          <div class="result-stat-box rsb-skipped"><div class="rsb-num" id="rs-skipped">0</div><div class="rsb-label">Skipped</div></div>
-          <div class="result-stat-box rsb-pct"><div class="rsb-num" id="rs-pct">0%</div><div class="rsb-label">Accuracy</div></div>
-          <div class="result-stat-box rsb-scored"><div class="rsb-num" id="rs-scored">0</div><div class="rsb-label">Marks Scored</div></div>
-        </div>
-        <div class="result-actions"><button class="btn-mock-retake" onclick="retakeTest()"><i class="ic ic-refresh-cw"></i> Retake Test</button><button class="btn-mock-list" onclick="backToList()">← Back to Tests</button></div>
-        <div class="result-review-title"><i class="ic ic-clipboard-list"></i> Detailed Solutions &amp; Review (2 marks per correct answer)</div>
-        <div id="solutions-list"></div>
-      </div>
-    </div>
+    <div class="pc-pane" id="tab-mock"><div id="ts-root"></div></div>
+    <div class="pc-pane" id="tab-perf"><div id="perf-root"></div></div>
+    <div class="pc-pane" id="tab-news"><div id="news-root"></div></div>
   </div>
 </div>
 
@@ -268,6 +214,7 @@
       <p><a href="about.html">About</a></p>
       <p><a href="services.html">Services</a></p>
       <p><a href="register.html">Register</a></p>
+      <p><a href="notifications.html">Notifications</a></p>
       <p><a href="feedback.html">Feedback</a></p>
       <p><a href="contact.html">Contact</a></p>
     </div>
@@ -275,6 +222,7 @@
       <h4>Contact</h4>
       <p>Statup, Calicut, Kerala, India</p>
       <p><a href="mailto:statup.data@gmail.com">statup.data@gmail.com</a></p>
+      <p>HR: <a href="mailto:hr.statup@gmail.com" data-link="hr" data-hr>hr.statup@gmail.com</a></p>
       <p><a href="https://wa.me/919385362051" target="_blank" rel="noopener">+91 93853 62051</a></p>
     </div>
     <div>
@@ -287,6 +235,8 @@
   <div class="wrap copyright"><small>© <span id="year"></span> STATUP. All rights reserved.</small></div>
 </footer>
 
+<script src="settings.js"></script>
+<script src="notifications.js"></script>
 <script src="script.js"></script>
 <script src="students.js"></script>
 <script src="auth.js"></script>
@@ -367,92 +317,46 @@ const PAPER1_NOTES=[
 
 // ── Paper 1 PYQ PDFs (same list as statnet.html, newest session first) ──
 const PAPER1_PYQS=[
-{year:'JUN\n2026',exam:'UGC NET Paper 1 2026',sessions:'June Examination set 1',link:'https://drive.google.com/file/d/1x5eXyE7I2WyRYjuV5ZGyhQp0URiMwlRS/view?usp=drive_link'},
-{year:'JUN\n2026',exam:'UGC NET Paper 1 2026',sessions:'June Examination set 2',link:'https://drive.google.com/file/d/1OJX28BePzJ22LuAwdvjtkjCYWoBV4ahn/view?usp=drive_link'},
-{year:'JUN\n2026',exam:'UGC NET Paper 1 2026',sessions:'June Examination set 3',link:'https://drive.google.com/file/d/1GxYhbNaQHWtXJ3GfTyu0ZdLZYy6q_nJ2/view?usp=drive_link'},
-{year:'JUN\n2026',exam:'UGC NET Paper 1 2026',sessions:'June Examination set 4',link:'https://drive.google.com/file/d/1p8H_fdJm2s4_lHcSyA4KEw_ktwqvkxjy/view?usp=drive_link'},
-{year:'JUN\n2026',exam:'UGC NET Paper 1 2026',sessions:'June Examination set 5',link:'https://drive.google.com/file/d/1nhwxVgRT2zsY3r2DP_Lnj9qBbejInyKb/view?usp=drive_link'},
-{year:'DEC\n2025',exam:'UGC NET Paper 1 2025',sessions:'December Examination set 1',link:'https://drive.google.com/file/d/1ZzLv0nexSTEbylYncZPngLolZCno1NQR/view?usp=sharing'},
-{year:'DEC\n2025',exam:'UGC NET Paper 1 2025',sessions:'December Examination set 2',link:'https://drive.google.com/file/d/1_JldpwOWlM8EAcve_rhtGK8eu1CVSvnk/view?usp=sharing'},
-{year:'DEC\n2025',exam:'UGC NET Paper 1 2025',sessions:'December Examination set 3',link:'https://drive.google.com/file/d/1-6Fj_xJ9v7EMy4ZyE8JwqRAYlBN8HaX3/view?usp=sharing'},
-{year:'DEC\n2025',exam:'UGC NET Paper 1 2025',sessions:'December Examination set 4',link:'https://drive.google.com/file/d/1o3OMPIOxa_qD7k7JuLVm981D2t0rphIG/view?usp=sharing'},
-{year:'DEC\n2025',exam:'UGC NET Paper 1 2025',sessions:'December Examination set 5',link:'https://drive.google.com/file/d/1je86Y2mXGv5nUYcQOpW5ThN4KPbRTAL5/view?usp=sharing'},
-{year:'JUN\n2025',exam:'UGC NET Paper 1 2025',sessions:'June Examination set 1',link:'https://drive.google.com/file/d/1dEevLUcVbxX9-yxDVkwbnxhmDAajEBFI/view?usp=sharing'},
-{year:'JUN\n2025',exam:'UGC NET Paper 1 2025',sessions:'June Examination set 2',link:'https://drive.google.com/file/d/1dEevLUcVbxX9-yxDVkwbnxhmDAajEBFI/view?usp=sharing'},
-{year:'JUN\n2025',exam:'UGC NET Paper 1 2025',sessions:'June Examination set 3',link:'https://drive.google.com/file/d/1qqARX9bDS8fUi1gPCSFnfKCbC3QW2e8x/view?usp=sharing'},
-{year:'JUN\n2025',exam:'UGC NET Paper 1 2025',sessions:'June Examination set 4',link:'https://drive.google.com/file/d/1aNsiTmaqPMaP-Lr0zxKPUg6XLl5HnVyh/view?usp=sharing'},
-{year:'DEC\n2024',exam:'UGC NET Paper 1 2024',sessions:'December Examination set 1',link:'https://drive.google.com/file/d/1zBPyEl35unay9pJasiZTpZACQQw9fw_r/view?usp=sharing'},
-{year:'DEC\n2024',exam:'UGC NET Paper 1 2024',sessions:'December Examination set 2',link:'https://drive.google.com/file/d/199yqxr-1WJhhct5jiLH0zXnYZMqA8vxv/view?usp=sharing'},
-{year:'DEC\n2024',exam:'UGC NET Paper 1 2024',sessions:'December Examination set 4',link:'https://drive.google.com/file/d/1oNyMnTa4PTNtLAXbNWYShoxf00yzSbTx/view?usp=sharing'},
-{year:'DEC\n2024',exam:'UGC NET Paper 1 2024',sessions:'December Examination set 5',link:'https://drive.google.com/file/d/1PEYzv45xgYlfhTJFoNZlZxXfaLiaZQu7/view?usp=sharing'},
-{year:'JUN\n2024',exam:'UGC NET Paper 1 2024',sessions:'June Examination set 1',link:'https://drive.google.com/file/d/1VqLJtKI1DJBVm11k--npgmAPYZRZ8_6J/view?usp=sharing'},
-{year:'JUN\n2024',exam:'UGC NET Paper 1 2024',sessions:'June Examination set 2',link:'https://drive.google.com/file/d/1pUOj5upx18VT-bJHQB7Z1jPg93AtO4ui/view?usp=sharing'},
-{year:'JUN\n2024',exam:'UGC NET Paper 1 2024',sessions:'June Examination set 3',link:'https://drive.google.com/file/d/10pdh4Xg2TK6-lp8_QEckO8_Zp4ANal_Q/view?usp=sharing'},
-{year:'JUN\n2024',exam:'UGC NET Paper 1 2024',sessions:'June Examination set 4',link:'https://drive.google.com/file/d/104ZleF6uE1wrilh2YJJAj4o_UTu41oAd/view?usp=sharing'},
-{year:'JUN\n2024',exam:'UGC NET Paper 1 2024',sessions:'June Examination set 5',link:'https://drive.google.com/file/d/19BZPt2pGVM4FZrluzEio9WcuMfZrRQGW/view?usp=sharing'},
-{year:'DEC\n2023',exam:'UGC NET Paper 1 2023',sessions:'December Examination set 1',link:'https://drive.google.com/file/d/18cRm6WVp6ilQk7gO5_Vxim7yaHVVWeIz/view?usp=sharing'},
-{year:'DEC\n2023',exam:'UGC NET Paper 1 2023',sessions:'December Examination set 2',link:'https://drive.google.com/file/d/1TBKPH10v_q82w3PnLj0cLySqJgoP9TfM/view?usp=sharing'},
-{year:'DEC\n2023',exam:'UGC NET Paper 1 2023',sessions:'December Examination set 3',link:'https://drive.google.com/file/d/1yAj1gowzSADcpEY4uPlBpnAUr79SGH-L/view?usp=sharing'},
-{year:'DEC\n2023',exam:'UGC NET Paper 1 2023',sessions:'December Examination set 4',link:'https://drive.google.com/file/d/1x6GmKR_f02Re0a0cPv0agS5DVUunHV-u/view?usp=sharing'},
-{year:'DEC\n2023',exam:'UGC NET Paper 1 2023',sessions:'December Examination set 5',link:'https://drive.google.com/file/d/1P-j-maGaDEUxWoDIrUptF0PBlA7NQfZT/view?usp=sharing'},
-{year:'JUN\n2023',exam:'UGC NET Paper 1 2023',sessions:'June Examination set 1',link:'https://drive.google.com/file/d/1WJ3huvwcfhPndIQQnYBIHKC_mYC3EkgR/view?usp=sharing'},
-{year:'JUN\n2023',exam:'UGC NET Paper 1 2023',sessions:'June Examination set 2',link:'https://drive.google.com/file/d/1rD4b-R0mqcjSJNtDHEEw1XZOe6a61mGn/view?usp=sharing'},
-{year:'JUN\n2023',exam:'UGC NET Paper 1 2023',sessions:'June Examination set 3',link:'https://drive.google.com/file/d/1fpYR9N0L1JK4tCK-tsNFN8qgJUcoK5Ww/view?usp=sharing'},
-{year:'JUN\n2023',exam:'UGC NET Paper 1 2023',sessions:'June Examination set 4',link:'https://drive.google.com/file/d/15uDWOqcDHcmb_XCq5O2y3cJmjBWmUd-j/view?usp=sharing'}
+{year:'JUN\n2026',exam:'UGC NET Paper 1 2026',sessions:'June session: June 2026, set 1',link:'https://drive.google.com/file/d/1x5eXyE7I2WyRYjuV5ZGyhQp0URiMwlRS/view?usp=sharing'},
+{year:'JUN\n2026',exam:'UGC NET Paper 1 2026',sessions:'June session: 22 June 2026, morning',link:'https://drive.google.com/file/d/1GxYhbNaQHWtXJ3GfTyu0ZdLZYy6q_nJ2/view?usp=sharing'},
+{year:'JUN\n2026',exam:'UGC NET Paper 1 2026',sessions:'June session: 22 June 2026, evening',link:'https://drive.google.com/file/d/1OJX28BePzJ22LuAwdvjtkjCYWoBV4ahn/view?usp=sharing'},
+{year:'JUN\n2026',exam:'UGC NET Paper 1 2026',sessions:'June session: 23 June 2026, morning',link:'https://drive.google.com/file/d/1nhwxVgRT2zsY3r2DP_Lnj9qBbejInyKb/view?usp=sharing'},
+{year:'JUN\n2026',exam:'UGC NET Paper 1 2026',sessions:'June session: 23 June 2026, evening',link:'https://drive.google.com/file/d/1p8H_fdJm2s4_lHcSyA4KEw_ktwqvkxjy/view?usp=sharing'},
+{year:'DEC\n2025',exam:'UGC NET Paper 1 2025',sessions:'December session: 31 December 2025, morning',link:'https://drive.google.com/file/d/1ZzLv0nexSTEbylYncZPngLolZCno1NQR/view?usp=sharing'},
+{year:'DEC\n2025',exam:'UGC NET Paper 1 2025',sessions:'December session: 2 January 2026, morning',link:'https://drive.google.com/file/d/1-6Fj_xJ9v7EMy4ZyE8JwqRAYlBN8HaX3/view?usp=sharing'},
+{year:'DEC\n2025',exam:'UGC NET Paper 1 2025',sessions:'December session: 6 January 2026, evening',link:'https://drive.google.com/file/d/1_JldpwOWlM8EAcve_rhtGK8eu1CVSvnk/view?usp=sharing'},
+{year:'JUN\n2025',exam:'UGC NET Paper 1 2025',sessions:'June session: 25 June 2025, morning',link:'https://drive.google.com/file/d/1je86Y2mXGv5nUYcQOpW5ThN4KPbRTAL5/view?usp=sharing'},
+{year:'JUN\n2025',exam:'UGC NET Paper 1 2025',sessions:'June session: 25 June 2025, evening',link:'https://drive.google.com/file/d/1o3OMPIOxa_qD7k7JuLVm981D2t0rphIG/view?usp=sharing'},
+{year:'JUN\n2025',exam:'UGC NET Paper 1 2025',sessions:'June session: 26 June 2025, morning',link:'https://drive.google.com/file/d/1qqARX9bDS8fUi1gPCSFnfKCbC3QW2e8x/view?usp=sharing'},
+{year:'JUN\n2025',exam:'UGC NET Paper 1 2025',sessions:'June session: 26 June 2025, evening',link:'https://drive.google.com/file/d/1aNsiTmaqPMaP-Lr0zxKPUg6XLl5HnVyh/view?usp=sharing'},
+{year:'JUN\n2025',exam:'UGC NET Paper 1 2025',sessions:'June session: 27 June 2025, morning',link:'https://drive.google.com/file/d/1dEevLUcVbxX9-yxDVkwbnxhmDAajEBFI/view?usp=sharing'},
+{year:'JUN\n2024',exam:'UGC NET Paper 1 2024',sessions:'June session: 21 August 2024, morning',link:'https://drive.google.com/file/d/10pdh4Xg2TK6-lp8_QEckO8_Zp4ANal_Q/view?usp=sharing'},
+{year:'JUN\n2024',exam:'UGC NET Paper 1 2024',sessions:'June session: 21 August 2024, evening',link:'https://drive.google.com/file/d/1VqLJtKI1DJBVm11k--npgmAPYZRZ8_6J/view?usp=sharing'},
+{year:'JUN\n2024',exam:'UGC NET Paper 1 2024',sessions:'June session: 21 August 2024, evening (second solution book)',link:'https://drive.google.com/file/d/1pUOj5upx18VT-bJHQB7Z1jPg93AtO4ui/view?usp=sharing'},
+{year:'JUN\n2024',exam:'UGC NET Paper 1 2024',sessions:'June session: 22 August 2024, morning',link:'https://drive.google.com/file/d/104ZleF6uE1wrilh2YJJAj4o_UTu41oAd/view?usp=sharing'},
+{year:'JUN\n2024',exam:'UGC NET Paper 1 2024',sessions:'June session: 23 August 2024, morning',link:'https://drive.google.com/file/d/1oNyMnTa4PTNtLAXbNWYShoxf00yzSbTx/view?usp=sharing'},
+{year:'JUN\n2024',exam:'UGC NET Paper 1 2024',sessions:'June session: 23 August 2024, evening',link:'https://drive.google.com/file/d/19BZPt2pGVM4FZrluzEio9WcuMfZrRQGW/view?usp=sharing'},
+{year:'JUN\n2024',exam:'UGC NET Paper 1 2024',sessions:'June session: 28 August 2024, morning',link:'https://drive.google.com/file/d/1PEYzv45xgYlfhTJFoNZlZxXfaLiaZQu7/view?usp=sharing'},
+{year:'JUN\n2024',exam:'UGC NET Paper 1 2024',sessions:'June session: 29 August 2024, morning',link:'https://drive.google.com/file/d/199yqxr-1WJhhct5jiLH0zXnYZMqA8vxv/view?usp=sharing'},
+{year:'JUN\n2024',exam:'UGC NET Paper 1 2024',sessions:'June session: 2 September 2024, morning',link:'https://drive.google.com/file/d/1zBPyEl35unay9pJasiZTpZACQQw9fw_r/view?usp=sharing'},
+{year:'DEC\n2023',exam:'UGC NET Paper 1 2023',sessions:'December session: 6 December 2023, morning',link:'https://drive.google.com/file/d/18cRm6WVp6ilQk7gO5_Vxim7yaHVVWeIz/view?usp=sharing'},
+{year:'DEC\n2023',exam:'UGC NET Paper 1 2023',sessions:'December session: 7 December 2023, morning',link:'https://drive.google.com/file/d/1TBKPH10v_q82w3PnLj0cLySqJgoP9TfM/view?usp=sharing'},
+{year:'DEC\n2023',exam:'UGC NET Paper 1 2023',sessions:'December session: 8 December 2023, morning',link:'https://drive.google.com/file/d/1yAj1gowzSADcpEY4uPlBpnAUr79SGH-L/view?usp=sharing'},
+{year:'DEC\n2023',exam:'UGC NET Paper 1 2023',sessions:'December session: 8 December 2023, evening',link:'https://drive.google.com/file/d/1P-j-maGaDEUxWoDIrUptF0PBlA7NQfZT/view?usp=sharing'},
+{year:'DEC\n2023',exam:'UGC NET Paper 1 2023',sessions:'December session: 11 December 2023, morning',link:'https://drive.google.com/file/d/1x6GmKR_f02Re0a0cPv0agS5DVUunHV-u/view?usp=sharing'},
+{year:'JUN\n2023',exam:'UGC NET Paper 1 2023',sessions:'June session: 13 June 2023, morning',link:'https://drive.google.com/file/d/15uDWOqcDHcmb_XCq5O2y3cJmjBWmUd-j/view?usp=sharing'},
+{year:'JUN\n2023',exam:'UGC NET Paper 1 2023',sessions:'June session: 13 June 2023, evening',link:'https://drive.google.com/file/d/1fpYR9N0L1JK4tCK-tsNFN8qgJUcoK5Ww/view?usp=sharing'},
+{year:'JUN\n2023',exam:'UGC NET Paper 1 2023',sessions:'June session: 15 June 2023, morning',link:'https://drive.google.com/file/d/1rD4b-R0mqcjSJNtDHEEw1XZOe6a61mGn/view?usp=sharing'},
+{year:'JUN\n2023',exam:'UGC NET Paper 1 2023',sessions:'June session: 16 June 2023, morning',link:'https://drive.google.com/file/d/1WJ3huvwcfhPndIQQnYBIHKC_mYC3EkgR/view?usp=sharing'},
 ];
 
-// ── Paper 1 question bank (filled by qb_p1_*.js, same files statnet.html uses) ──
-const PAPER1_QB = [];
-const MASTER_QB = [];   // only here so an old-style question file can't break the page
-const PAPER1_PAPERS=[
-  {key:'jun26_a',title:'June 2026 · Set 1',cycle:'June 2026 Session'},
-  {key:'jan26_c',title:'06 Jan 2026 · Evening Shift',cycle:'December 2025 Session'},
-  {key:'jan26_a',title:'05 Jan 2026 · Morning Shift 1',cycle:'December 2025 Session'},
-  {key:'jan26_b',title:'02 Jan 2026 · Morning Shift',cycle:'December 2025 Session'},
-  {key:'dec25_a',title:'31 Dec 2025 · Morning Shift',cycle:'December 2025 Session'},
-  {key:'jun25_b',title:'27 Jun 2025 · Morning Shift 1',cycle:'June 2025 Session'},
-  {key:'jun25_d',title:'26 Jun 2025 · Evening Shift',cycle:'June 2025 Session'},
-  {key:'jun25_c',title:'26 Jun 2025 · Morning Shift',cycle:'June 2025 Session'},
-  {key:'jun25_e',title:'25 Jun 2025 · Shift 2',cycle:'June 2025 Session'},
-  {key:'jun25_a',title:'25 Jun 2025 · Morning Shift',cycle:'June 2025 Session'},
-  {key:'dec24_a',title:'Dec 2024 · Set 1',cycle:'December 2024 Session'},
-  {key:'aug24_g',title:'29 Aug 2024 · Morning Shift',cycle:'June 2024 Session'},
-  {key:'aug24_f',title:'28 Aug 2024 · Morning Shift',cycle:'June 2024 Session'},
-  {key:'aug24_d',title:'23 Aug 2024 · Evening Shift',cycle:'June 2024 Session'},
-  {key:'aug24_c',title:'23 Aug 2024 · Morning Shift',cycle:'June 2024 Session'},
-  {key:'aug24_e',title:'22 Aug 2024 · Morning Shift',cycle:'June 2024 Session'},
-  {key:'aug24_b',title:'21 Aug 2024 · Evening Shift',cycle:'June 2024 Session'},
-  {key:'aug24_a',title:'21 Aug 2024 · Morning Shift',cycle:'June 2024 Session'},
-  {key:'dec23_e',title:'11 Dec 2023 · Morning Shift',cycle:'December 2023 Session'},
-  {key:'dec23_d',title:'08 Dec 2023 · Evening Shift',cycle:'December 2023 Session'},
-  {key:'dec23_c',title:'08 Dec 2023 · Morning Shift',cycle:'December 2023 Session'},
-  {key:'dec23_b',title:'07 Dec 2023 · Morning Shift',cycle:'December 2023 Session'},
-  {key:'dec23_a',title:'06 Dec 2023 · Morning Shift',cycle:'December 2023 Session'},
-  {key:'jun23_e',title:'19 Jun 2023 · Evening Shift',cycle:'June 2023 Session'},
-  {key:'jun23_a',title:'16 Jun 2023 · Morning Shift',cycle:'June 2023 Session'},
-  {key:'jun23_b',title:'15 Jun 2023 · Morning Shift',cycle:'June 2023 Session'},
-  {key:'jun23_c',title:'13 Jun 2023 · Evening Shift',cycle:'June 2023 Session'},
-  {key:'jun23_d',title:'13 Jun 2023 · Morning Shift',cycle:'June 2023 Session'}
-];
 </script>
 
-<!-- Paper 1 question banks (same files as statnet.html) -->
-<script src="qb_p1_u1.js"></script>
-<script src="qb_p1_u2.js"></script>
-<script src="qb_p1_u3.js"></script>
-<script src="qb_p1_u4.js"></script>
-<script src="qb_p1_u5.js"></script>
-<script src="qb_p1_u6.js"></script>
-<script src="qb_p1_u7.js"></script>
-<script src="qb_p1_u8.js"></script>
-<script src="qb_p1_u9.js"></script>
-<script src="qb_p1_u10.js"></script>
-<script src="qb_p1_ga.js"></script>
-
+<script src="tests-data.js"></script>
+<script src="tests.js"></script>
+<script src="progress.js"></script>
+<script src="notices.js"></script>
 <script>
-// any Paper 1 question pushed into MASTER_QB by mistake is moved into PAPER1_QB
-MASTER_QB.forEach(q=>{ if(q && /^p1_/.test(q.unit||'')) PAPER1_QB.push(q); });
-
 function plural(n,w){ return n+' '+w+(n===1?'':'s'); }
 
 // ════════════════════════════════════════════════════════════════════
@@ -467,7 +371,8 @@ function doLogin(){
     done:who=>{ currentStudent=who; openCourse(); window.scrollTo({top:0}); } });
 }
 function doLogout(){
-  stopTimer(); currentStudent=null;
+  PERF.close(); TESTS.close();
+  currentStudent=null;
   STATUP_AUTH.logout(COURSE_KEY);
   document.getElementById('course-screen').style.display='none'; document.body.classList.remove('in-course');
   document.getElementById('login-screen').style.display='block';
@@ -489,8 +394,10 @@ function openCourse(){
   document.getElementById('course-screen').style.display='block'; document.body.classList.add('in-course');
   document.getElementById('welcome-name').textContent='Welcome, '+currentStudent.name+'!';
   document.getElementById('welcome-roll').textContent='Roll Number: '+currentStudent.roll+' · UGC NET '+P2_SUBJECT;
-  if(!built){ renderBatch(document.getElementById('batch-view'),BATCH_2027); renderBatch(document.getElementById('batch-view-p1'),BATCH_2027_PAPER1); buildP2(); buildNotes(); buildPYQ(); buildMockList(); built=true; }
-  backToList();
+  if(!built){ renderBatch(document.getElementById('batch-view'),BATCH_2027); renderBatch(document.getElementById('batch-view-p1'),BATCH_2027_PAPER1); buildP2(); buildNotes(); buildPYQ(); built=true; }
+  TESTS.init(document.getElementById('ts-root'), {go:goTab, soon:'Economics'});
+  PERF.open(COURSE_KEY, currentStudent, document.getElementById('perf-root'), {go:goTab, papers:['p1'], changed:()=>TESTS.refresh(true)});
+  NOTICES.course(document.getElementById('news-root'), document.getElementById('btn-news'), COURSE_KEY, 'UGC NET Economics');
 }
 document.addEventListener('keydown',e=>{
   if(e.key==='Enter' && document.getElementById('login-screen').style.display!=='none' && /^login-/.test(e.target.id||'')) doLogin();
@@ -499,7 +406,13 @@ document.addEventListener('keydown',e=>{
 // ════════════════════════════════════════════════════════════════════
 //  TABS
 // ════════════════════════════════════════════════════════════════════
+// opens another tab: 'tests', 'perf' or 'news'
+function goTab(n){ document.getElementById('btn-'+n).click(); window.scrollTo({top:Math.min(scrollY,document.getElementById('tab-bar').offsetTop-90)}); }
+document.getElementById('btn-perf').addEventListener('click',()=>PERF.render());
+document.getElementById('btn-news').addEventListener('click',e=>NOTICES.read(e.currentTarget,COURSE_KEY));
+document.getElementById('btn-tests').addEventListener('click',()=>TESTS.refresh());
 function switchTab(btn){
+  if(TESTS.running()&&btn.dataset.tab!=='tab-mock'){ if(!confirm('You are in a test. Leave it? Your answers in this test will not be saved.')) return; TESTS.quit(); }
   document.querySelectorAll('.pc-tab-btn').forEach(b=>b.classList.toggle('active',b===btn));
   document.querySelectorAll('.pc-pane').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab));
 }
@@ -580,272 +493,9 @@ function buildPYQ(){
     }).join('')}</div>`).join('');
 }
 
-// ════════════════════════════════════════════════════════════════════
-//  PAPER 1 MOCK TESTS — same test-building rules as statnet.html
-//  1) every PYQ paper as its own timed test (original order)
-//  2) full mocks: 5 Qs per unit, mixed from different papers
-//  3) unit-wise mocks (15 Qs)
-// ════════════════════════════════════════════════════════════════════
-const P1_UNITS = [
-  {id:'p1_u1', num:'I',    title:'Teaching Aptitude'},
-  {id:'p1_u2', num:'II',   title:'Research Aptitude'},
-  {id:'p1_u3', num:'III',  title:'Comprehension'},
-  {id:'p1_u4', num:'IV',   title:'Communication'},
-  {id:'p1_u5', num:'V',    title:'Mathematical Reasoning & Aptitude'},
-  {id:'p1_u6', num:'VI',   title:'Logical Reasoning'},
-  {id:'p1_u7', num:'VII',  title:'Data Interpretation'},
-  {id:'p1_u8', num:'VIII', title:'Information & Communication Technology (ICT)'},
-  {id:'p1_u9', num:'IX',   title:'People, Development & Environment'},
-  {id:'p1_u10',num:'X',    title:'Higher Education System'}
-];
-const P1_FULL_ORDER = ['p1_u7','p1_u1','p1_u2','p1_u4','p1_u5','p1_u6','p1_u8','p1_u9','p1_u10','p1_u3'];
-const P1_SET_UNITS = {p1_u3:1, p1_u7:1};
-const P1_UNIT_MOCK_Q = 15;
-
-function p1Papers(){
-  const known=PAPER1_PAPERS.map(p=>p.key);
-  const extra=[...new Set(PAPER1_QB.map(q=>q.paper).filter(k=>k&&known.indexOf(k)<0))];
-  return PAPER1_PAPERS.concat(extra.map(k=>({key:k,title:k,cycle:'Other Papers'})));
-}
-function p1ByNo(a,b){return (a.no||0)-(b.no||0);}
-let _p1Cache=null;
-function p1Build(){
-  if(_p1Cache) return _p1Cache;
-  const papers=p1Papers(), pools={};
-  P1_UNITS.forEach(u=>{
-    const qs=PAPER1_QB.filter(q=>q.unit===u.id && !q.bonus);
-    const byPaper={};
-    qs.forEach(q=>{(byPaper[q.paper||'misc']=byPaper[q.paper||'misc']||[]).push(q);});
-    const keys=papers.map(p=>p.key).concat(Object.keys(byPaper).filter(k=>papers.every(p=>p.key!==k)));
-    if(P1_SET_UNITS[u.id]){
-      pools[u.id]=keys.filter(k=>byPaper[k]&&byPaper[k].length).map(k=>byPaper[k].sort(p1ByNo));
-    } else {
-      Object.keys(byPaper).forEach(k=>byPaper[k].sort(p1ByNo));
-      const out=[]; let j=0, more=true;
-      while(more){ more=false; keys.forEach(k=>{const a=byPaper[k]; if(a&&a[j]){out.push(a[j]); more=true;}}); j++; }
-      pools[u.id]=out;
-    }
-  });
-  const defs={paper:[],full:[],unit:[]};
-  papers.forEach(p=>{
-    const n=PAPER1_QB.filter(q=>q.paper===p.key).length; if(!n) return;
-    defs.paper.push({id:'p1paper:'+p.key,type:'p1paper',paper:p.key,cycle:p.cycle,title:'Paper 1 · '+p.title,duration:3600,qCount:n,
-      subtitle:n+' Questions · '+(n*2)+' Marks · 60 Min',description:'Original UGC NET Paper 1 ('+p.title+') — same questions, same order, with full solutions.'});
-  });
-  const avail=P1_FULL_ORDER.map(id=>P1_SET_UNITS[id]?pools[id].filter(s=>s.length===5).length:Math.floor(pools[id].length/5));
-  const nFull=Math.min.apply(null,avail.concat([40]));
-  for(let m=1;m<=nFull;m++){
-    const qs=[];
-    P1_FULL_ORDER.forEach(id=>{
-      if(P1_SET_UNITS[id]) qs.push(...pools[id].filter(s=>s.length===5)[m-1]);
-      else qs.push(...pools[id].slice((m-1)*5,m*5));
-    });
-    defs.full.push({id:'p1full:'+m,type:'p1full',mockNum:m,title:'Paper 1 · Full Mock '+m,duration:3600,qs,qCount:qs.length,
-      subtitle:'All 10 Units · '+qs.length+' Questions · '+(qs.length*2)+' Marks',description:'Full-length Paper 1 mock #'+m+' built from previous-year questions of different papers — all 10 units.'});
-  }
-  P1_UNITS.forEach(u=>{
-    const pool=pools[u.id], chunks=[];
-    if(P1_SET_UNITS[u.id]){
-      let cur=[]; pool.forEach(s=>{cur.push(...s); if(cur.length>=P1_UNIT_MOCK_Q){chunks.push(cur);cur=[];}});
-      if(cur.length>=8) chunks.push(cur);
-    } else {
-      for(let i=0;i<pool.length;i+=P1_UNIT_MOCK_Q){const c=pool.slice(i,i+P1_UNIT_MOCK_Q); if(c.length>=8) chunks.push(c);}
-    }
-    chunks.forEach((c,i)=>{
-      defs.unit.push({id:'p1unit:'+u.id+':'+(i+1),type:'p1unit',unit:u.id,mockNum:i+1,qs:c,qCount:c.length,
-        duration:Math.round(c.length*72/60)*60,
-        title:'Unit '+u.num+' Mock '+(i+1)+' — '+u.title,subtitle:'Unit '+u.num+' Only · '+c.length+' Questions · '+(c.length*2)+' Marks',
-        description:'Paper 1 Unit '+u.num+': '+u.title});
-    });
-  });
-  _p1Cache=defs;
-  return defs;
-}
-function p1FindDef(id){const d=p1Build(); return [].concat(d.paper,d.full,d.unit).find(x=>x.id===id);}
-function p1Questions(def){ return def.qs ? def.qs : PAPER1_QB.filter(q=>q.paper===def.paper).sort(p1ByNo); }
-
-function p1Card(t,c1,c2,num){
-  const dur=Math.floor(t.duration/60)+' Min';
-  return `<div class="mock-test-card" data-u="${t.unit||''}"><div class="mock-test-card-header" style="background:linear-gradient(135deg,${c1},${c2});"><div class="mtc-num">${num}</div><div><div class="mtc-title">${t.title}</div><div class="mtc-sub">${t.subtitle}</div></div></div><div class="mock-test-card-body"><div class="mtc-desc">${t.description}</div><div class="mtc-info"><span class="mtc-badge mtc-badge-green"><i class="ic ic-notebook-pen"></i> ${t.qCount} Qs</span><span class="mtc-badge mtc-badge-blue"><i class="ic ic-timer"></i> ${dur}</span><span class="mtc-badge mtc-badge-orange"><i class="ic ic-trophy"></i> ${t.qCount*2} Marks</span></div><button class="btn-start-mock" onclick="startP1Mock('${t.id}')"><i class="ic ic-play"></i> Start Test</button></div></div>`;
-}
-let mockView='paper';
-function buildMockList(){
-  const d=p1Build();
-  document.querySelector('.p1-sw-btn[data-v="paper"]').textContent='Previous Year Papers ('+d.paper.length+')';
-  document.querySelector('.p1-sw-btn[data-v="full"]').textContent='Full Mocks ('+d.full.length+')';
-  document.querySelector('.p1-sw-btn[data-v="unit"]').textContent='Unit-wise Mocks ('+d.unit.length+')';
-  const bar=document.getElementById('mock-unit-filter');
-  P1_UNITS.forEach(u=>{ if(d.unit.some(t=>t.unit===u.id)) bar.insertAdjacentHTML('beforeend',`<button class="filter-btn" data-u="${u.id}" onclick="filterMockUnit(this)">Unit ${u.num}</button>`); });
-  renderMockList();
-}
-function renderMockList(){
-  const el=document.getElementById('mock-list'), d=p1Build();
-  document.getElementById('mock-unit-filter').classList.toggle('pc-hidden',mockView!=='unit');
-  if(!PAPER1_QB.length){el.innerHTML='<div class="p1-empty">Mock test questions could not be loaded. Please refresh the page.</div>';return;}
-  let html='';
-  if(mockView==='paper'){
-    html+=`<div class="mock-section-header" style="background:#8a4a1a;"><i class="ic ic-file-text"></i> Previous Year Papers — full timed tests, original order</div>`;
-    [...new Set(d.paper.map(t=>t.cycle))].forEach(cy=>{
-      html+=`<div class="p1-cycle">${cy}</div><div class="mock-tests-grid">`;
-      d.paper.filter(t=>t.cycle===cy).forEach(t=>{html+=p1Card(t,'#8a4a1a','#c0722c','<i class="ic ic-file-text"></i>');});
-      html+=`</div>`;
-    });
-  } else if(mockView==='full'){
-    html+=`<div class="mock-section-header" style="background:#1a4a2a;"><i class="ic ic-clipboard-list"></i> Full Syllabus Mock Tests — all 10 units</div><div class="mock-tests-grid">`;
-    d.full.forEach(t=>{html+=p1Card(t,'#1a4a2a','#2d8a3a',t.mockNum);});
-    html+=`</div>`;
-  } else {
-    P1_UNITS.forEach(u=>{
-      const list=d.unit.filter(t=>t.unit===u.id); if(!list.length) return;
-      html+=`<div class="mock-unit-group" data-u="${u.id}"><div class="mock-section-header" style="background:#2a3a6a;"><i class="ic ic-book"></i> Unit ${u.num} — ${u.title}</div><div class="mock-tests-grid">`;
-      list.forEach(t=>{html+=p1Card(t,'#2a3a6a','#3b5bdb',t.mockNum);});
-      html+=`</div></div>`;
-    });
-  }
-  el.innerHTML=html;
-  if(mockView==='unit'){ const a=document.querySelector('#mock-unit-filter .filter-btn.active'); if(a) filterMockUnit(a); }
-}
-function setMockView(btn){
-  mockView=btn.dataset.v;
-  document.querySelectorAll('.p1-sw-btn').forEach(b=>b.classList.toggle('active',b===btn));
-  renderMockList();
-}
-function filterMockUnit(btn){
-  document.querySelectorAll('#mock-unit-filter .filter-btn').forEach(b=>b.classList.toggle('active',b===btn));
-  const u=btn.dataset.u;
-  document.querySelectorAll('#mock-list .mock-unit-group').forEach(g=>g.classList.toggle('pc-hidden',u!=='all'&&g.dataset.u!==u));
-}
-
-// ════════════════════════════════════════════════════════════════════
-//  EXAM ENGINE
-// ════════════════════════════════════════════════════════════════════
-let currentTest=null,currentQIdx=0,answers=[],skipped=[],timeLeft=0,currentDef=null;
-function examRunning(){ return document.getElementById('mock-exam-screen').style.display==='block'; }
-function showMockScreen(which){
-  document.getElementById('mock-list-screen').style.display=which==='list'?'block':'none';
-  document.getElementById('mock-exam-screen').style.display=which==='exam'?'block':'none';
-  document.getElementById('mock-result-screen').style.display=which==='result'?'block':'none';
-  document.getElementById('tab-bar').style.display=which==='exam'?'none':'flex';
-}
-function startP1Mock(id){
-  if(!currentStudent) return;
-  const def=p1FindDef(id); if(!def) return;
-  const qs=p1Questions(def);
-  if(!qs.length){alert('No questions available for this test yet!');return;}
-  currentDef=def; currentTest={id:def.id,title:def.title,subtitle:def.subtitle,questions:qs};
-  currentQIdx=0; answers=Array(qs.length).fill(null); skipped=Array(qs.length).fill(false); timeLeft=def.duration;
-  document.getElementById('exam-title').textContent=def.title;
-  document.getElementById('exam-subtitle').textContent=def.subtitle;
-  document.getElementById('exam-max-marks').textContent='Max Marks: '+(qs.length*2);
-  showMockScreen('exam');
-  buildNavGrid(); renderQuestion(); startTimer();
-  document.getElementById('mock-exam-screen').scrollIntoView({block:'start',behavior:'instant'});
-}
-
-// math rendering (KaTeX, loaded from CDN)
-const KATEX_DELIMITERS=[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}];
-function tryRenderMath(el){
-  if(!el) return;
-  const go=()=>{ try{ renderMathInElement(el,{delimiters:KATEX_DELIMITERS,throwOnError:false}); }catch(e){} };
-  if(window.renderMathInElement){ go(); return; }
-  let tries=0; const w=setInterval(()=>{ if(window.renderMathInElement){clearInterval(w);go();} else if(++tries>40) clearInterval(w); },250);
-}
-
-// timer (performance.now + requestAnimationFrame, does not drift)
-let timerStartTime=null,timerStartLeft=0,timerRAF=null;
-function startTimer(){
-  cancelAnimationFrame(timerRAF);
-  timerStartTime=performance.now(); timerStartLeft=timeLeft;
-  function tick(){
-    timeLeft=Math.max(0,timerStartLeft-Math.floor((performance.now()-timerStartTime)/1000));
-    const h=Math.floor(timeLeft/3600),m=Math.floor((timeLeft%3600)/60),s=timeLeft%60;
-    const v=document.getElementById('exam-timer-val');
-    v.textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-    v.className='exam-timer-val'+(timeLeft<=300?' warning':'');
-    if(timeLeft<=0){submitTest();return;}
-    timerRAF=requestAnimationFrame(tick);
-  }
-  timerRAF=requestAnimationFrame(tick);
-}
-function stopTimer(){cancelAnimationFrame(timerRAF);timerRAF=null;}
-
-function renderQuestion(){
-  const qs=currentTest.questions,q=qs[currentQIdx],n=currentQIdx+1,total=qs.length;
-  document.getElementById('q-number').textContent='Question '+n+' of '+total;
-  document.getElementById('q-text').innerHTML=cleanTex(q.q);
-  document.getElementById('exam-progress-text').textContent='Answered: '+answers.filter(a=>a!==null).length+' / '+total;
-  document.getElementById('exam-progress-bar').style.width=(n/total*100)+'%';
-  const keys=['A','B','C','D'];
-  document.getElementById('q-options').innerHTML=q.opts.map((opt,i)=>`<button class="q-option${answers[currentQIdx]===i?' selected':''}" onclick="selectOpt(${i})"><span class="q-option-key">${keys[i]}</span><span class="opt-text">${cleanTex(opt.replace(/^[A-D]\)\s*/,''))}</span></button>`).join('');
-  updateNavGrid();
-  tryRenderMath(document.getElementById('exam-layout'));
-}
-function selectOpt(i){answers[currentQIdx]=i;skipped[currentQIdx]=false;renderQuestion();}
-function nextQ(){if(currentQIdx<currentTest.questions.length-1){currentQIdx++;renderQuestion();}}
-function prevQ(){if(currentQIdx>0){currentQIdx--;renderQuestion();}}
-function skipQ(){skipped[currentQIdx]=true;answers[currentQIdx]=null;nextQ();}
-function goToQ(i){currentQIdx=i;renderQuestion();}
-function buildNavGrid(){
-  document.getElementById('q-nav-grid').innerHTML=currentTest.questions.map((_,i)=>`<button class="q-nav-btn" id="qnb-${i}" onclick="goToQ(${i})">${i+1}</button>`).join('');
-}
-function updateNavGrid(){
-  currentTest.questions.forEach((_,i)=>{
-    const b=document.getElementById('qnb-'+i); if(!b) return;
-    b.className='q-nav-btn'+(i===currentQIdx?' current':answers[i]!==null?' answered':skipped[i]?' skipped':'');
-  });
-}
-function confirmSubmit(){
-  const ua=answers.filter(a=>a===null).length;
-  if(ua>0&&!confirm('You have '+ua+' unanswered question(s).\n\nSubmit anyway?'))return;
-  submitTest();
-}
-// correct-answer check: supports dual-key (alt) and NTA-dropped (bonus) questions
-function qOk(q,a){
-  if(q.bonus) return true;
-  if(a===null||a===undefined) return false;
-  return a===q.ans||(q.alt&&q.alt.indexOf(a)>-1);
-}
-function submitTest(){
-  stopTimer();
-  const qs=currentTest.questions; let correct=0,wrong=0,skippedCount=0;
-  qs.forEach((q,i)=>{ if(q.bonus||(answers[i]!==null&&qOk(q,answers[i])))correct++; else if(answers[i]===null)skippedCount++; else wrong++; });
-  const scored=correct*2,total=qs.length*2,pct=total?Math.round(scored/total*100):0;
-  document.getElementById('result-score-num').textContent=scored+'/'+total;
-  document.getElementById('result-score-sub').textContent=correct+' correct × 2 marks';
-  document.getElementById('rs-correct').textContent=correct;
-  document.getElementById('rs-wrong').textContent=wrong;
-  document.getElementById('rs-skipped').textContent=skippedCount;
-  document.getElementById('rs-pct').textContent=pct+'%';
-  document.getElementById('rs-scored').textContent=scored;
-  document.getElementById('result-test-name').textContent=currentTest.title;
-  const keys=['A','B','C','D'];
-  document.getElementById('solutions-list').innerHTML=qs.map((q,i)=>{
-    const ua=answers[i],isSk=ua===null&&!q.bonus,isOk=qOk(q,ua);
-    const st=isSk?'skipped':isOk?'correct':'wrong';
-    const badge=q.bonus?'<i class="ic ic-gift"></i> Bonus +2 (dropped by NTA)':isSk?'<i class="ic ic-square"></i> Skipped':isOk?'<i class="ic ic-circle-check"></i> Correct +2':'<i class="ic ic-circle-x"></i> Wrong';
-    const opts=q.opts.map((opt,oi)=>{
-      const right=oi===q.ans||(q.alt&&q.alt.indexOf(oi)>-1);
-      const cls=right?'correct-ans':(oi===ua&&!isOk?'user-wrong':'normal');
-      return `<div class="sc-opt ${cls}"><span style="font-weight:700;min-width:20px;">${keys[oi]})</span><span class="opt-text">${cleanTex(opt.replace(/^[A-D]\)\s*/,''))}${right?' ✓':''}${oi===ua&&!isOk?' ✗':''}</span></div>`;
-    }).join('');
-    return `<div class="solution-card"><div class="sc-header"><div class="sc-num ${st}">${i+1}</div><div class="sc-q-text">${cleanTex(q.q)}</div><span class="sc-badge ${st}">${badge}</span></div><div class="sc-body"><div class="sc-options">${opts}</div><div class="sc-explanation"><strong><i class="ic ic-lightbulb"></i> Explanation:</strong> ${cleanTex(q.exp)}</div></div></div>`;
-  }).join('');
-  showMockScreen('result');
-  window.scrollTo({top:0,behavior:'smooth'});
-  tryRenderMath(document.getElementById('mock-result-screen'));
-}
-function retakeTest(){ if(currentDef) startP1Mock(currentDef.id); }
-function backToList(){
-  stopTimer(); showMockScreen('list');
-}
-
 // ── hero numbers ──
-(function(){
-  const d=p1Build();
-  document.getElementById('st-pyq').textContent=PAPER1_PYQS.length;
-  document.getElementById('st-mocks').textContent=d.paper.length+d.full.length+d.unit.length;
-  document.getElementById('st-qs').textContent=PAPER1_QB.length.toLocaleString('en-IN');
-})();
+{ const c=TESTS.counts(), put=(id,v)=>{ const e=document.getElementById(id); if(e) e.textContent=v; };
+  put('st-pyq',PAPER1_PYQS.length); put('st-mocks',c.p1tests); put('st-qs',c.p1q.toLocaleString('en-IN')); }
 
 // keep the session after a page refresh (same browser tab only)
 STATUP_AUTH.restore(COURSE_KEY).then(who=>{ if(who){ currentStudent=who; openCourse(); } });

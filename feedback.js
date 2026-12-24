@@ -1,12 +1,8 @@
-// ════════════════════════════════════════════════════════════════════
-//  STUDENT FEEDBACK
-//  Paste the web app address of your Google feedback script between the quotes. It ends with /exec
-//  While it is empty, the Feedback page sends people to WhatsApp and no feedback is shown.
-// ════════════════════════════════════════════════════════════════════
-const FEEDBACK_URL = '';
+// STATUP student feedback. The link of your Google Sheet is SHEET_URL in settings.js.
+// While it is empty, the Feedback page sends people to WhatsApp and no feedback is shown.
 
 const FEEDBACK = (function () {
-  const url = String(FEEDBACK_URL).trim(), on = /^https?:\/\//.test(url);
+  const url = String(typeof SHEET_URL === 'string' ? SHEET_URL : '').trim(), on = /^https?:\/\//.test(url);
   const E = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const photo = p => /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p || '') ? p : '';
   const day = d => { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }); };
