@@ -10,14 +10,20 @@
 //                                    Course names: statistics, economics, commerce, english, masscomm, history, management, paper1, kset
 //  date    year-month-day, for example 2026-12-24
 //  until   last day to show it. Leave '' to keep it
-//  link    a full link, or REGISTER for the student form, or FACULTY for the faculty form. Leave '' for no button
+//  link    a full link, or REGISTER for the Register page, or FACULTY for the faculty form. Leave '' for no button
 //  Do not write a ' inside the text.
 // ════════════════════════════════════════════════════════════════════
 const NOTIFICATIONS = [
   {
+    for: 'all', date: '2026-12-25', until: '2027-01-31', type: 'Feedback',
+    title: 'December 2026 batch: please give your feedback',
+    text: 'UGC NET December 2026 batch students, please open the Feedback page, log in with your student ID and password, and write a few lines about your classes and notes. You can add your photo too. Your feedback helps new students.',
+    button: 'Give feedback', link: 'feedback.html',
+  },
+  {
     for: 'all', date: '2026-12-24', until: '2027-06-01', type: 'Admission',
     title: '2027 admission open: UGC NET June 2027 batch',
-    text: 'Live classes run from 1 February to 1 June 2027, Monday to Friday. Choose Statistics, Economics, Commerce, English, Mass Communication, History or Management. Every subject course includes Paper 1. You can also join Paper 1 only or Kerala SET Statistics. There is one registration form for all courses.',
+    text: 'Live classes run from 1 February to 1 June 2027, Monday to Friday. Choose Statistics, Economics, Commerce, English, Mass Communication, History or Management. Every subject course includes Paper 1. You can also join Paper 1 only or Kerala SET Statistics. Fill the short form on the Register page, then pay and send the Google Form.',
     button: 'Register now', link: 'REGISTER',
   },
   {
@@ -29,7 +35,7 @@ const NOTIFICATIONS = [
   {
     for: 'all', date: '2026-12-24', until: '', type: 'Tests',
     title: 'Test Series and My Performance are open in every course',
-    text: 'Take PYQ, mock, unit-wise and topic-wise tests. My Performance shows your logins, study time, scores, critical topics and easy topics.',
+    text: 'Take PYQ, mock, unit-wise and topic-wise tests. My Performance shows your logins, study time, scores, critical topics and easy topics. It also shows your position in the course.',
     button: '', link: '',
   },
   {

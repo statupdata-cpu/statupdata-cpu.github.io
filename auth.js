@@ -22,7 +22,7 @@ const STATUP_AUTH = (function () {
     const box = un64(line.split('.')[0]), key = await crypto.subtle.importKey('raw', raw.slice(16), 'AES-GCM', false, ['decrypt']);
     try {
       const d = JSON.parse(td.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: box.slice(0, 12) }, key, box.slice(12))));
-      return { roll: clean(roll), name: d.n, admin: !!d.a };
+      return { roll: clean(roll), name: d.n, admin: !!d.a, demo: /^DEMO/.test(clean(roll)) };
     } catch (e) { return null; }
   }
   // Paper 1 and the UGC NET courses close after NET_ACCESS_UNTIL (students.js). Kerala SET has no end date.
@@ -75,7 +75,7 @@ const STATUP_AUTH = (function () {
           let raw, r = roll;
           if (roll) raw = await keyFor(roll, pass); else { const [a, b] = JSON.parse(get(slot(c))); r = a; raw = un64(b); }
           const who = await unlock(c, r, raw);
-          if (who && !who.admin) return { course: c, roll: who.roll, name: who.name, code: hex(raw.slice(0, 8)), proof: await proofOf(raw) };
+          if (who && !who.admin && !who.demo) return { course: c, roll: who.roll, name: who.name, code: hex(raw.slice(0, 8)), proof: await proofOf(raw) };
         } catch (e) { if (e.message === 'secure') throw e; }
       }
       return null;

@@ -13,7 +13,7 @@ const NOTICES = (function () {
     if (!url || sheet) return Promise.resolve();
     return fetch(url + (url.includes('?') ? '&' : '?') + 'get=notices').then(r => r.json()).then(r => { sheet = (r.notices || []).slice(0, 60); }).catch(() => { sheet = null; });
   }
-  const href = l => l === 'REGISTER' ? REGISTER_FORM : l === 'FACULTY' ? FACULTY_FORM : /^(https?:\/\/|mailto:|[\w-]+\.html)/.test(l || '') ? l : '';
+  const href = l => l === 'REGISTER' ? 'register.html#form' : l === 'FACULTY' ? FACULTY_FORM : /^(https?:\/\/|mailto:|[\w-]+\.html)/.test(l || '') ? l : '';
   const card = n => { const h = href(n.link), f = n.date && (Date.parse(today()) - Date.parse(n.date)) / 864e5 < 7; return `<article class="nt-card"><div class="nt-meta"><b>${E(n.type || 'News')}</b><time datetime="${E(n.date)}">${nice(n.date)}</time>${f ? '<em>New</em>' : ''}</div><h3>${E(n.title)}</h3>${n.text ? `<p>${E(n.text).replace(/[\w.+-]+@[\w-]+\.[\w.]+\w/g, m => `<a href="mailto:${m}">${m}</a>`)}</p>` : ''}${n.until ? `<p class="nt-until">Until ${nice(n.until)}</p>` : ''}${h && n.button ? `<a class="btn primary small" href="${E(h)}" target="_blank" rel="noopener">${E(n.button)}</a>` : ''}</article>`; };
   const put = (el, list, none) => { el.innerHTML = list.length ? list.map(card).join('') : `<p class="nt-none">${none}</p>`; };
   // what a student has already seen, so the tab can show how many are new

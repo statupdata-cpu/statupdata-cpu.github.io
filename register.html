@@ -48,98 +48,126 @@
   <section class="page-top">
     <div class="wrap">
       <h1 class="page-title">Pick a program, register in minutes</h1>
-      <p class="lead">Choose a program and register using the link below. Paid programs include payment steps — see notes further down.</p>
+      <p class="lead">Fill the short form first. Then pay and send the other details in the Google Form.</p>
       <p style="margin:0"><strong>Need help?</strong> Email <a class="link" href="mailto:statup.data@gmail.com">statup.data@gmail.com</a> or WhatsApp <a class="link" href="https://wa.me/919385362051" target="_blank" rel="noopener">+91 93853 62051</a></p>
     </div>
   </section>
 
+  <section class="section" id="form"><div class="wrap fb-page rg-page">
+    <div>
+      <div class="rg-back" id="rgBack" hidden><p id="rgBackText"></p><div class="btn-row"><button type="button" class="btn primary small" id="rgBackGo">No, open it</button><button type="button" class="btn ghost small" id="rgBackNo">Yes, I sent it</button></div></div>
+      <form class="fb-form" id="rgForm" novalidate>
+        <h2>Step 1: Your details</h2>
+        <label for="rgName">Full name</label><input id="rgName" maxlength="60" autocomplete="name">
+        <label for="rgTel">WhatsApp number</label><input id="rgTel" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" aria-describedby="rgTelHelp"><p class="small" id="rgTelHelp">We send your class details to this number.</p>
+        <label for="rgMail">Email</label><input id="rgMail" type="email" inputmode="email" maxlength="80" autocomplete="email">
+        <label for="rgCourse">Course or program</label><select id="rgCourse"><option value="">Choose one</option></select>
+        <p class="rg-fee" id="rgFee" role="status" hidden></p>
+        <div id="rgCodeBox" hidden><label for="rgCode">Coupon code (if you have one)</label><input id="rgCode" maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false"></div>
+        <label class="fb-ok"><input type="checkbox" id="rgOk"><span>STATUP can keep these details and contact me on WhatsApp and email about this registration.</span></label>
+        <input class="fb-web" id="rgWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn primary" id="rgGo">Save and go to payment</button>
+        <p class="fb-msg bad" id="rgMsg" role="alert" hidden></p>
+      </form>
+      <div class="fb-form" id="rgNext" tabindex="-1" hidden></div>
+      <noscript><p>Please turn on JavaScript, or message STATUP on WhatsApp: +91 93853 62051</p></noscript>
+    </div>
+    <div>
+      <h2 class="rg-h">How to join</h2>
+      <ol class="rg-steps"><li><b>Fill this form</b><span>Name, WhatsApp number, email and course.</span></li><li><b>Pay and send the Google Form</b><span>It opens after this form. Add your photo and payment screenshot there.</span></li><li><b>Get your login</b><span>We check your payment and send your student ID and password on WhatsApp.</span></li></ol>
+      <h2 class="rg-h">Course fees</h2>
+      <table class="rg-fees"><tbody id="rgFees"></tbody></table>
+      <p class="small-meta">UGC NET courses are open until the June 2027 UGC NET exam.</p>
+    </div>
+  </div></section>
+
   <section class="section"><div class="wrap">
-    <div class="section-head"><div><h2>Programs</h2><p class="small-meta" style="margin-top:10px">Click a program to view the registration form or join the announcement group.</p></div></div>
+    <div class="section-head"><div><h2>Programs</h2><p class="small-meta" style="margin-top:10px">Press Register on a program. The form opens with that program selected.</p></div></div>
     <div class="reg-list">
       <article class="reg-row">
         <img src="3d-statistics.webp" width="1600" height="1280" alt="" loading="lazy">
-        <div><h3>UGC NET Statistics (Paper I + Paper II)</h3><p>Complete preparation program covering all 10 units with MCQs.</p><p class="small">Coverage: Probability · Inference · Linear Models · Stochastic Processes · Multivariate · Time Series</p><p class="small">Includes: 50+ MCQs per set · Detailed solutions · Video explanations (based on requirement)</p></div>
-        <div class="reg-actions"><a class="btn primary small" href="https://forms.gle/Vtt3k1QPNVzwPgGb6" data-link="register" target="_blank" rel="noopener">Register</a><a class="btn ghost small" href="statnet.html" target="_blank" rel="noopener">View Materials</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join Group</a></div>
+        <div><h3>UGC NET Statistics (Paper I + Paper II)</h3><p>Complete preparation program covering all 10 units with MCQs.</p><p class="small">Coverage: Probability · Inference · Linear Models · Stochastic Processes · Multivariate · Time Series</p><p class="small">Includes: 50+ MCQs per set · Detailed solutions · Video explanations (based on requirement)</p><p class="small" data-fee-box>Fee: <span data-fee="statistics">₹3,999</span></p></div>
+        <div class="reg-actions"><a class="btn primary small" href="register.html?for=statistics#form">Register</a><a class="btn ghost small" href="statnet.html" target="_blank" rel="noopener">View Materials</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join Group</a></div>
       </article>
       <article class="reg-row">
         <img src="3d-paper1.webp" width="1600" height="1280" alt="" loading="lazy">
-        <div><h3>UGC NET Paper 1 Full Course</h3><p>Full syllabus video classes and MCQ discussions, with notes, previous year papers and mock tests.</p><p class="small">Fee: ₹999. Classes: 1 February to 1 June 2027. Access until the June 2027 UGC NET exam.</p></div>
-        <div class="reg-actions"><a class="btn primary small" href="https://forms.gle/Vtt3k1QPNVzwPgGb6" data-link="register" target="_blank" rel="noopener">Register</a><a class="btn ghost small" href="paper1.html" target="_blank" rel="noopener">View Materials</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join Group</a></div>
+        <div><h3>UGC NET Paper 1 Full Course</h3><p>Full syllabus video classes and MCQ discussions, with notes, previous year papers and mock tests.</p><p class="small">Fee: <span data-fee="paper1">₹1,499</span>. Classes: 1 February to 1 June 2027. Access until the June 2027 UGC NET exam.</p></div>
+        <div class="reg-actions"><a class="btn primary small" href="register.html?for=paper1#form">Register</a><a class="btn ghost small" href="paper1.html" target="_blank" rel="noopener">View Materials</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join Group</a></div>
       </article>
       <article class="reg-row">
         <img src="3d-subjects.webp" width="1600" height="1280" alt="" loading="lazy">
-        <div><h3>UGC NET Economics (Paper I + Paper II)</h3><p>Complete preparation program for UGC NET Economics (Subject Code 01) covering all 10 units of the official syllabus.</p><p class="small">Includes: Paper 2 syllabus &amp; strategy · Paper 2 notes &amp; question sets · Paper 1 notes, PYQ &amp; mock tests</p></div>
-        <div class="reg-actions"><a class="btn primary small" href="https://forms.gle/Vtt3k1QPNVzwPgGb6" data-link="register" target="_blank" rel="noopener">Register</a><a class="btn ghost small" href="ugcnet-economics.html" target="_blank" rel="noopener">View Materials</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join Group</a></div>
+        <div><h3>UGC NET Economics (Paper I + Paper II)</h3><p>Complete preparation program for UGC NET Economics (Subject Code 01) covering all 10 units of the official syllabus.</p><p class="small">Includes: Paper 2 syllabus &amp; strategy · Paper 2 notes &amp; question sets · Paper 1 notes, PYQ &amp; mock tests</p><p class="small" data-fee-box>Fee: <span data-fee="economics">₹2,999</span></p></div>
+        <div class="reg-actions"><a class="btn primary small" href="register.html?for=economics#form">Register</a><a class="btn ghost small" href="ugcnet-economics.html" target="_blank" rel="noopener">View Materials</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join Group</a></div>
       </article>
       <article class="reg-row">
         <img src="3d-subjects.webp" width="1600" height="1280" alt="" loading="lazy">
-        <div><h3>UGC NET Commerce (Paper I + Paper II)</h3><p>Complete preparation program for UGC NET Commerce (Subject Code 08) covering all 10 units of the official syllabus.</p><p class="small">Includes: Paper 2 syllabus &amp; strategy · Paper 2 notes &amp; question sets · Paper 1 notes, PYQ &amp; mock tests</p></div>
-        <div class="reg-actions"><a class="btn primary small" href="https://forms.gle/Vtt3k1QPNVzwPgGb6" data-link="register" target="_blank" rel="noopener">Register</a><a class="btn ghost small" href="ugcnet-commerce.html" target="_blank" rel="noopener">View Materials</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join Group</a></div>
+        <div><h3>UGC NET Commerce (Paper I + Paper II)</h3><p>Complete preparation program for UGC NET Commerce (Subject Code 08) covering all 10 units of the official syllabus.</p><p class="small">Includes: Paper 2 syllabus &amp; strategy · Paper 2 notes &amp; question sets · Paper 1 notes, PYQ &amp; mock tests</p><p class="small" data-fee-box>Fee: <span data-fee="commerce">₹2,999</span></p></div>
+        <div class="reg-actions"><a class="btn primary small" href="register.html?for=commerce#form">Register</a><a class="btn ghost small" href="ugcnet-commerce.html" target="_blank" rel="noopener">View Materials</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join Group</a></div>
       </article>
       <article class="reg-row">
         <img src="3d-subjects.webp" width="1600" height="1280" alt="" loading="lazy">
-        <div><h3>UGC NET English (Paper I + Paper II)</h3><p>Complete preparation program for UGC NET English (Subject Code 30) covering all 10 units of the official syllabus.</p><p class="small">Includes: Paper 2 syllabus &amp; strategy · Paper 2 notes &amp; question sets · Paper 1 notes, PYQ &amp; mock tests</p></div>
-        <div class="reg-actions"><a class="btn primary small" href="https://forms.gle/Vtt3k1QPNVzwPgGb6" data-link="register" target="_blank" rel="noopener">Register</a><a class="btn ghost small" href="ugcnet-english.html" target="_blank" rel="noopener">View Materials</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join Group</a></div>
+        <div><h3>UGC NET English (Paper I + Paper II)</h3><p>Complete preparation program for UGC NET English (Subject Code 30) covering all 10 units of the official syllabus.</p><p class="small">Includes: Paper 2 syllabus &amp; strategy · Paper 2 notes &amp; question sets · Paper 1 notes, PYQ &amp; mock tests</p><p class="small" data-fee-box>Fee: <span data-fee="english">₹2,999</span></p></div>
+        <div class="reg-actions"><a class="btn primary small" href="register.html?for=english#form">Register</a><a class="btn ghost small" href="ugcnet-english.html" target="_blank" rel="noopener">View Materials</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join Group</a></div>
       </article>
       <article class="reg-row">
         <img src="3d-subjects.webp" width="1600" height="1280" alt="" loading="lazy">
-        <div><h3>UGC NET Mass Communication &amp; Journalism (Paper I + Paper II)</h3><p>Complete preparation program for UGC NET Mass Communication &amp; Journalism (Subject Code 63) covering all 10 units of the official syllabus.</p><p class="small">Includes: Paper 2 syllabus &amp; strategy · Paper 2 notes &amp; question sets · Paper 1 notes, PYQ &amp; mock tests</p></div>
-        <div class="reg-actions"><a class="btn primary small" href="https://forms.gle/Vtt3k1QPNVzwPgGb6" data-link="register" target="_blank" rel="noopener">Register</a><a class="btn ghost small" href="ugcnet-masscomm.html" target="_blank" rel="noopener">View Materials</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join Group</a></div>
+        <div><h3>UGC NET Mass Communication &amp; Journalism (Paper I + Paper II)</h3><p>Complete preparation program for UGC NET Mass Communication &amp; Journalism (Subject Code 63) covering all 10 units of the official syllabus.</p><p class="small">Includes: Paper 2 syllabus &amp; strategy · Paper 2 notes &amp; question sets · Paper 1 notes, PYQ &amp; mock tests</p><p class="small" data-fee-box>Fee: <span data-fee="masscomm">₹2,999</span></p></div>
+        <div class="reg-actions"><a class="btn primary small" href="register.html?for=masscomm#form">Register</a><a class="btn ghost small" href="ugcnet-masscomm.html" target="_blank" rel="noopener">View Materials</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join Group</a></div>
       </article>
       <article class="reg-row">
         <img src="3d-subjects.webp" width="1600" height="1280" alt="" loading="lazy">
-        <div><h3>UGC NET History (Paper I + Paper II)</h3><p>Complete preparation program for UGC NET History (Subject Code 06) covering all 10 units of the official syllabus.</p><p class="small">Includes: Paper 2 syllabus &amp; strategy · Paper 2 notes &amp; question sets · Paper 1 notes, PYQ &amp; mock tests</p></div>
-        <div class="reg-actions"><a class="btn primary small" href="https://forms.gle/Vtt3k1QPNVzwPgGb6" data-link="register" target="_blank" rel="noopener">Register</a><a class="btn ghost small" href="ugcnet-history.html" target="_blank" rel="noopener">View Materials</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join Group</a></div>
+        <div><h3>UGC NET History (Paper I + Paper II)</h3><p>Complete preparation program for UGC NET History (Subject Code 06) covering all 10 units of the official syllabus.</p><p class="small">Includes: Paper 2 syllabus &amp; strategy · Paper 2 notes &amp; question sets · Paper 1 notes, PYQ &amp; mock tests</p><p class="small" data-fee-box>Fee: <span data-fee="history">₹2,999</span></p></div>
+        <div class="reg-actions"><a class="btn primary small" href="register.html?for=history#form">Register</a><a class="btn ghost small" href="ugcnet-history.html" target="_blank" rel="noopener">View Materials</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join Group</a></div>
       </article>
       <article class="reg-row">
         <img src="3d-subjects.webp" width="1600" height="1280" alt="" loading="lazy">
-        <div><h3>UGC NET Management (Paper I + Paper II)</h3><p>Complete preparation program for UGC NET Management (Subject Code 17) covering all 10 units of the official syllabus.</p><p class="small">Includes: Paper 2 syllabus &amp; strategy · Paper 2 notes &amp; question sets · Paper 1 notes, PYQ &amp; mock tests</p></div>
-        <div class="reg-actions"><a class="btn primary small" href="https://forms.gle/Vtt3k1QPNVzwPgGb6" data-link="register" target="_blank" rel="noopener">Register</a><a class="btn ghost small" href="ugcnet-management.html" target="_blank" rel="noopener">View Materials</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join Group</a></div>
+        <div><h3>UGC NET Management (Paper I + Paper II)</h3><p>Complete preparation program for UGC NET Management (Subject Code 17) covering all 10 units of the official syllabus.</p><p class="small">Includes: Paper 2 syllabus &amp; strategy · Paper 2 notes &amp; question sets · Paper 1 notes, PYQ &amp; mock tests</p><p class="small" data-fee-box>Fee: <span data-fee="management">₹2,999</span></p></div>
+        <div class="reg-actions"><a class="btn primary small" href="register.html?for=management#form">Register</a><a class="btn ghost small" href="ugcnet-management.html" target="_blank" rel="noopener">View Materials</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join Group</a></div>
       </article>
       <article class="reg-row">
         <img src="3d-kset.webp" width="1600" height="1280" alt="" loading="lazy">
-        <div><h3>Kerala SET Statistics (Paper I + Paper II)</h3><p>Preparation for the Kerala State Eligibility Test in Statistics — SET syllabus, exam strategy and STATUP’s full Statistics materials.</p><p class="small">Includes: Paper I syllabus · Statistics sets, notes, videos, books, PYQ &amp; mock tests</p></div>
-        <div class="reg-actions"><a class="btn primary small" href="https://forms.gle/Vtt3k1QPNVzwPgGb6" data-link="register" target="_blank" rel="noopener">Register</a><a class="btn ghost small" href="kset-statistics.html" target="_blank" rel="noopener">View Materials</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join Group</a></div>
+        <div><h3>Kerala SET Statistics (Paper I + Paper II)</h3><p>Preparation for the Kerala State Eligibility Test in Statistics — SET syllabus, exam strategy and STATUP’s full Statistics materials.</p><p class="small">Includes: Paper I syllabus · Statistics sets, notes, videos, books, PYQ &amp; mock tests</p><p class="small" data-fee-box>Fee: <span data-fee="kset">₹2,999</span></p></div>
+        <div class="reg-actions"><a class="btn primary small" href="register.html?for=kset#form">Register</a><a class="btn ghost small" href="kset-statistics.html" target="_blank" rel="noopener">View Materials</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join Group</a></div>
       </article>
       <article class="reg-row">
         <img src="3d-testseries.webp" width="1600" height="1280" alt="" loading="lazy">
         <div><h3>UGC NET Test Series</h3><p>Structured mock tests, detailed answer explanations, and performance feedback for Population Studies (Paper 2).</p><p class="small">Format: Online · Mode: Timed · Immediate result after each test</p></div>
-        <div class="reg-actions"><a class="btn primary small" href="https://forms.gle/mmuW5bv4GSzKFTYB6" target="_blank" rel="noopener">Register</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join WhatsApp Group</a><a class="btn ghost small" href="ugcmaterials.html">Details</a></div>
+        <div class="reg-actions"><a class="btn primary small" href="register.html?for=population#form">Register</a><a class="btn ghost small" href="https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r" target="_blank" rel="noopener">Join WhatsApp Group</a><a class="btn ghost small" href="ugcmaterials.html">Details</a></div>
       </article>
       <article class="reg-row" id="workshops">
         <img src="3d-workshops.webp" width="1600" height="1280" alt="" loading="lazy">
         <div><h3>Workshops &amp; Masterclasses</h3><p>Short, focused workshops on research methods, SPSS, Python and visualization. Both free &amp; paid sessions available.</p><p class="small">Mode: Online / Offline · Certificates available (for paid events)</p></div>
-        <div class="reg-actions"><a class="btn primary small" href="https://forms.gle/EgQNH13FZWJEnBMf9" target="_blank" rel="noopener">Register for Workshop</a><a class="btn ghost small" href="contact.html">Ask a Question</a><a class="btn ghost small" href="workshops.html">Schedule</a></div>
+        <div class="reg-actions"><a class="btn primary small" href="register.html#form">Register for Workshop</a><a class="btn ghost small" href="contact.html">Ask a Question</a><a class="btn ghost small" href="workshops.html">Schedule</a></div>
       </article>
       <article class="reg-row">
         <img src="3d-software.webp" width="1600" height="1280" alt="" loading="lazy">
         <div><h3>Software Training</h3><p>Practical courses in SPSS, R, Python, Excel, JASP &amp; Jamovi. Hands-on projects, notebooks and datasets provided.</p><p class="small">Duration: Variable · Mode: Online / Hybrid</p></div>
-        <div class="reg-actions"><a class="btn primary small" href="https://forms.gle/9QVBZMjkR7R5BF7bA" target="_blank" rel="noopener">Register</a><a class="btn ghost small" href="software.html">Curriculum</a><a class="btn ghost small" href="contact.html">Request Info</a></div>
+        <div class="reg-actions"><a class="btn primary small" href="register.html?for=software#form">Register</a><a class="btn ghost small" href="software.html">Curriculum</a><a class="btn ghost small" href="contact.html">Request Info</a></div>
       </article>
       <article class="reg-row">
         <img src="3d-projects.webp" width="1600" height="1280" alt="" loading="lazy">
         <div><h3>Project / Dissertation Support</h3><p>End-to-end academic support: topic selection, data management, analysis and report writing for UG/PG/PhD students.</p><p class="small">Delivery: Customized · Mode: Online / One-to-one</p></div>
-        <div class="reg-actions"><a class="btn primary small" href="https://forms.gle/nQUaVjkwQokqKQe49" target="_blank" rel="noopener">Request Support</a><a class="btn ghost small" href="contact.html">Consultation</a></div>
+        <div class="reg-actions"><a class="btn primary small" href="register.html?for=project#form">Request Support</a><a class="btn ghost small" href="contact.html">Consultation</a></div>
       </article>
     </div>
 
     <h2 style="margin:72px 0 24px">Other registrations</h2>
     <div class="two-list">
-      <article><h3>Individual / Group Tuition</h3><p>Classes for school, UG and PG students — flexible schedules.</p><div class="btn-row"><a class="btn primary small" href="https://forms.gle/YfMTsv8hZkKRqgpk7" target="_blank" rel="noopener">Register</a><a class="btn ghost small" href="contact.html">Discuss Schedule</a></div></article>
-      <article><h3>Statistics Tutorials</h3><p>Focused concept sessions to clear fundamentals and problem solving.</p><div class="btn-row"><a class="btn primary small" href="https://forms.gle/SvrASc5FULFXUTSy7" target="_blank" rel="noopener">Register</a><a class="btn ghost small" href="contact.html">Ask a Question</a></div></article>
-      <article><h3>Tuition / Mentoring (Short)</h3><p>One-to-one mentoring and improvement plans.</p><div class="btn-row"><a class="btn primary small" href="https://forms.gle/kZQAK4n8A7KtJ4Hv5" target="_blank" rel="noopener">Register</a><a class="btn ghost small" href="contact.html">Request Info</a></div></article>
+      <article><h3>Individual / Group Tuition</h3><p>Classes for school, UG and PG students — flexible schedules.</p><div class="btn-row"><a class="btn primary small" href="register.html?for=tuition#form">Register</a><a class="btn ghost small" href="contact.html">Discuss Schedule</a></div></article>
+      <article><h3>Statistics Tutorials</h3><p>Focused concept sessions to clear fundamentals and problem solving.</p><div class="btn-row"><a class="btn primary small" href="register.html?for=tutorials#form">Register</a><a class="btn ghost small" href="contact.html">Ask a Question</a></div></article>
+      <article><h3>Tuition / Mentoring (Short)</h3><p>One-to-one mentoring and improvement plans.</p><div class="btn-row"><a class="btn primary small" href="register.html?for=tuition#form">Register</a><a class="btn ghost small" href="contact.html">Request Info</a></div></article>
       <article><h3>Custom Corporate Training</h3><p>Workshops and upskilling programs for teams and organizations.</p><div class="btn-row"><a class="btn primary small" href="mailto:statup.data@gmail.com">Contact Sales</a></div></article>
     </div>
 
     <div class="reg-note">
       <h3 style="margin:0">Payment &amp; confirmation</h3>
-      <p>For paid programs we accept online payment. After successful payment you will be redirected to the form to complete registration — please save the payment reference and upload it in the form where requested.</p>
+      <p>We accept online payment. The payment details are in the Google Form that opens after step 1. Save the payment screenshot and upload it in that form.</p>
     </div>
   </div></section>
 
   <section class="wrap faq" aria-labelledby="faqTitle"><div class="faq-grid">
     <div><h2 id="faqTitle">Frequently asked questions</h2><p class="small-meta">Quick answers to common queries. Still need help? Contact us by email or WhatsApp.</p></div>
-    <div><details><summary>How do I register for a program?</summary><p>Click the <strong>Register</strong> button on the program card you want. You will be guided through a short registration form and receive confirmation once your details are received.</p></details><details><summary>What information do you need when I register?</summary><p>Typically we ask for your name, email, WhatsApp/phone number, academic level and the program you're applying for. Providing an institution or brief background helps us tailor the support.</p></details><details><summary>What do participants receive after registration?</summary><p>Registered participants receive session details, access to materials (slides, datasets, code) where applicable, and links to join live sessions or recorded content if provided.</p></details><details><summary>Will I get recordings and learning materials?</summary><p>Where recordings are available, we share them with registered participants. Materials such as slides, example data and code notebooks are provided for most workshops and courses.</p></details><details><summary>Do you provide certificates?</summary><p>Certificates are issued for selected paid workshops and courses. The program page will indicate whether a certificate is included.</p></details><details><summary>How will I be notified about schedules and updates?</summary><p>We send schedule updates by email and WhatsApp. You can also join our WhatsApp group or channel for announcements and reminders.</p></details><details><summary>I need help with my registration — who do I contact?</summary><p>Email us at <a class="link" href="mailto:statup.data@gmail.com">statup.data@gmail.com</a> or message on WhatsApp: <a class="link" href="https://wa.me/919385362051">+91 93853 62051</a>. Please include the program name in your message.</p></details><details><summary>How do you handle my personal data?</summary><p>We store registration details securely to manage courses and communications. We do not share personal data with third parties except where needed to deliver the service (e.g., sending course materials). Contact us for data deletion or privacy questions.</p></details></div>
+    <div><details><summary>How do I register for a program?</summary><p>Click the <strong>Register</strong> button on the program card you want. Fill the short form on this page. Then pay and send the Google Form that opens next. We check your payment and message you on WhatsApp.</p></details><details><summary>What information do you need when I register?</summary><p>Typically we ask for your name, email, WhatsApp/phone number, academic level and the program you're applying for. Providing an institution or brief background helps us tailor the support.</p></details><details><summary>What do participants receive after registration?</summary><p>Registered participants receive session details, access to materials (slides, datasets, code) where applicable, and links to join live sessions or recorded content if provided.</p></details><details><summary>Will I get recordings and learning materials?</summary><p>Where recordings are available, we share them with registered participants. Materials such as slides, example data and code notebooks are provided for most workshops and courses.</p></details><details><summary>Do you provide certificates?</summary><p>Certificates are issued for selected paid workshops and courses. The program page will indicate whether a certificate is included.</p></details><details><summary>How will I be notified about schedules and updates?</summary><p>We send schedule updates by email and WhatsApp. You can also join our WhatsApp group or channel for announcements and reminders.</p></details><details><summary>I need help with my registration — who do I contact?</summary><p>Email us at <a class="link" href="mailto:statup.data@gmail.com">statup.data@gmail.com</a> or message on WhatsApp: <a class="link" href="https://wa.me/919385362051">+91 93853 62051</a>. Please include the program name in your message.</p></details><details><summary>How do you handle my personal data?</summary><p>We store registration details securely to manage courses and communications. We do not share personal data with third parties except where needed to deliver the service (e.g., sending course materials). Contact us for data deletion or privacy questions.</p></details></div>
   </div></section>
 </main>
 
@@ -178,5 +206,6 @@
 
 <script src="settings.js"></script>
 <script src="script.js"></script>
+<script src="register.js"></script>
 </body>
 </html>
