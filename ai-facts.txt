@@ -28,6 +28,9 @@ HOW TO JOIN
 3. STATUP checks the payment and sends the student ID and password on WhatsApp.
 A coupon code can be written in the form. For a fee concession or an instalment, ask on WhatsApp.
 
+SEE A COURSE BEFORE JOINING
+There is no free login on the website. A person who wants to see a course first can ask STATUP on WhatsApp for a demo login.
+
 LOGIN HELP
 Open the course page, write the roll number and the password as STATUP sent them, and press Login.
 Forgot the ID or password: write to STATUP on WhatsApp with the full name and the course. The AI can not see or change a login.

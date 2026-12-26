@@ -7,7 +7,7 @@ const PERF = window.PERF = (function () {
   const PANE = { 'tab-materials': 'set', 'tab-important': 'set', 'tab-p2sets': 'set', 'tab-notes': 'note', 'tab-p2notes': 'note', 'tab-paper1': 'note', 'tab-videos': 'video', 'tab-books': 'book', 'tab-pyq': 'pyq', 'tab-p2pyq': 'pyq', 'tab-paper1pyq': 'pyq', 'tab-mocktest': 'test', 'tab-mock': 'test' };
   const NAME = { video: 'Videos', note: 'Notes', set: 'Question sets', pyq: 'PYQ papers', book: 'Books', test: 'Tests', other: 'Other pages' };
   let key = null, st = null, me = null, who = null, course = '', timer = null, last = 0, seen = 0, box = null, totals = {}, note = '', busy = false, again = false, opts = {}, filter = 'all', page = 'report', cmp = null;
-  const local = () => who.guest || who.demo;                        // the free login and the dummy students are never sent to the sheet
+  const local = () => who.guest || who.demo;                        // the demo login and the dummy students are never sent to the sheet
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
@@ -132,7 +132,7 @@ const PERF = window.PERF = (function () {
   const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
   function compareHTML() {
     const soon = (i, t, p, b) => `<div class="ts-soon"><i class="ic ${i}"></i><div><b>${t}</b><p>${p}</p>${b || ''}</div></div>`;
-    if (who.guest) return soon('ic-users', 'Log in with your own student ID', 'The free login has no position, because many people use it. Join a course and you see your position among all students of that course here.');
+    if (who.guest) return soon('ic-users', 'Log in with your own student ID', 'The demo login has no position. Join a course and you see your position among all students of that course here.');
     if (!URLX && !who.demo) return soon('ic-users', 'The comparison is not open yet', 'Your position will show here soon.');
     if (!cmp || cmp.wait) return soon('ic-hourglass', 'Checking your position…', 'This takes a few seconds.');
     if (cmp.fail) return soon('ic-refresh-cw', 'Your position did not load', 'Check your internet and try again. If you are new, take a test first.', '<button type="button" class="ts-btn" data-rank="1">Try again</button>');
@@ -170,7 +170,7 @@ const PERF = window.PERF = (function () {
     if (!box || !who) return;
     if (who.admin) { box.innerHTML = `<div class="ts-head"><h2>My Performance</h2><p>Every student sees their own logins, time, materials, test scores and weak topics here. You are logged in as the owner, so nothing is counted. To see the page with sample marks, log in with a dummy student ID from your private list.</p></div><div class="ts-soon"><i class="ic ic-users"></i><div><b>${URLX ? 'See every student in your Google Sheet' : 'Turn on your Google Sheet to see every student'}</b><p>${URLX ? 'Open the sheet and look at the Students and Tests tabs. The Students tab also shows the position of every student.' : 'Follow the steps in the STATUP website script file. Until then each student sees only what is saved on their own phone.'}</p></div></div>`; return; }
     const s = sum(), A = areas(), U = add('u');
-    const where = who.demo ? 'This is a dummy student. All marks here are samples, to show how the page works. Nothing is saved.' : who.guest ? 'You are using the free login. These numbers are only for this phone or computer. With your own student ID they are kept for you.' : URLX ? (note === 'fail' ? 'Saved on this phone or computer. It will be sent to your account when the internet works.' : 'Saved in your student account. You see the same numbers on every phone and computer, and your STATUP teacher can see them too.') : 'Saved on this phone or computer.';
+    const where = who.demo ? 'This is a dummy student. All marks here are samples, to show how the page works. Nothing is saved.' : who.guest ? 'You are using a demo login. These numbers are only for this phone or computer. With your own student ID they are kept for you.' : URLX ? (note === 'fail' ? 'Saved on this phone or computer. It will be sent to your account when the internet works.' : 'Saved in your student account. You see the same numbers on every phone and computer, and your STATUP teacher can see them too.') : 'Saved on this phone or computer.';
     const tile = (n, l, x) => `<div><dt>${l}</dt><dd>${n}</dd>${x ? `<span>${x}</span>` : ''}</div>`;
     let h = `<div class="ts-head"><h2>My Performance</h2><p>${E(who.name)}. ${where}</p></div><div class="ts-chips pf-tabs" role="group" aria-label="My Performance"><button type="button" data-page="report" class="${page === 'report' ? 'on' : ''}" aria-pressed="${page === 'report'}"><i class="ic ic-chart-column"></i> My report</button><button type="button" data-page="compare" class="${page === 'compare' ? 'on' : ''}" aria-pressed="${page === 'compare'}"><i class="ic ic-users"></i> Compare with other students</button></div>`;
     if (page === 'compare') { box.innerHTML = h + compareHTML(); return; }

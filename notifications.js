@@ -39,12 +39,6 @@ const NOTIFICATIONS = [
     button: '', link: '',
   },
   {
-    for: 'all', date: '2026-12-22', until: '2027-01-10', type: 'Free login',
-    title: 'Free login until 10 January 2027',
-    text: 'You can look inside every course before you join. The free login is written on the login page of each course.',
-    button: '', link: '',
-  },
-  {
     for: 'economics, commerce, english, masscomm, history, management', date: '2026-12-24', until: '', type: 'Tests',
     title: 'Paper 2 tests are open',
     text: '200 practice questions at UGC NET level: 20 in each unit, with answers and explanations. Open Test Series for unit-wise, topic-wise, mock and surprise tests. Previous year question tests will be added later.',

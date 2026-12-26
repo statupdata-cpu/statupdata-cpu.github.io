@@ -13,7 +13,7 @@ The site is plain HTML, CSS and JavaScript. GitHub Pages publishes it from this 
 | Add or remove a notification (main site or one course) | `notifications.js`, or the Notifications tab of the Google Sheet |
 | Turn the AI Tutor and Ask STATUP on or off | `settings.js`, `AI_HELPER` (the Gemini key and the daily limits are only in the Google Sheet script) |
 | Change what the AI knows about STATUP | `ai-facts.txt` |
-| Remove or change the common login | `students.js`: delete the `COMMON_LOGIN` line, or change the words between its quotes |
+| Stop the demo login | `students.js`: delete the one line inside `visitor` |
 | Change the last day of access for Paper 1 and all NET courses | `students.js`, `NET_ACCESS_UNTIL` near the top |
 | Add an old-style recorded lecture, note, set, book or PYQ for Statistics | `statnet.html` (lists near the bottom) |
 | Add Paper 2 notes, question sets or PYQ for another subject | `ugcnet-<subject>.html` (`P2_UNITS` and `P2_PYQS`) |

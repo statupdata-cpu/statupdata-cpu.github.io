@@ -14,16 +14,17 @@
 // If NTA moves the exam, change only this date. The owner login always works.
 const NET_ACCESS_UNTIL = '2027-06-30';
 
-// COMMON LOGIN for visitors. It is shown on all 9 login pages and opens every course.
-// It stops by itself after the "until" day, and the box on the login pages goes away.
-// TO REMOVE IT EARLIER, delete the one line below. To change it, edit the words between the quotes.
-const COMMON_LOGIN = { id: 'GUEST', password: 'statup2548', until: '2027-01-10' };
-
 const STATUP_LOGINS = {
 
   // Owner login: opens every course page
   owner: {
     'be3330365e180db4': 'bjiFy/509T+7hnDdcleSTk+JVYN+U3GnewNNxdAXu2dduVMTK2x6oeqTEhQH6I0=.25d1ae69ff582bf48cce35abbb1ff2b775eead186582dfaa48ab340c4e691b81',
+  },
+
+  // Demo login: opens every course, but not the AI Tutor and not the position. Send it only to a person who asks to see a course.
+  // TO STOP IT, delete the one line with the long code below.
+  visitor: {
+    '98b37f0d0d672929': 'RiXo5ygkiF15g4cB3Ybq9bnfYIVzwpEjFc7fDqp7N+ot7D1e1bO53PyUR5E=',
   },
 
   // ═════════ UGC NET STATISTICS ═════════

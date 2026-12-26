@@ -455,13 +455,6 @@ details.syl-unit.no-topics summary::after{content:'';}
 .group-btn{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:20px;padding:14px;border-radius:12px;border:1.5px solid var(--pine);background:#fff;color:var(--pine);font-weight:600;font-size:16px;text-decoration:none}
 .group-btn:hover{background:var(--pine);color:#fff}
 .group-btn+a{margin-top:10px}
-.free-login{margin-top:22px;padding:18px 20px 20px;border-radius:16px;background:#fff;border:1.5px solid var(--leaf)}
-.free-login>b{font-size:18px;font-weight:650;color:var(--ink)}
-.free-login p{margin:4px 0 12px;font-size:15.5px;color:var(--muted)}
-.free-login dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0 0 14px;font-size:16px}
-.free-login dt{color:var(--muted)}.free-login dd{margin:0;font-weight:650;color:var(--ink);user-select:all}
-.free-login button{width:100%;padding:12px;border:0;border-radius:11px;background:var(--leaf);color:var(--ink);font:inherit;font-weight:650;cursor:pointer}
-.free-login button:hover{background:var(--leaf-soft)}
 
 /* course layout: menu on the left, content on the right */
 @media (min-width:1001px){

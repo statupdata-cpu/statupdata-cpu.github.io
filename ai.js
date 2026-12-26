@@ -145,7 +145,7 @@ const AI = window.AI = (function () {
   function open(el, course, name, who) {
     if (win && win.open) win.close();
     el.innerHTML = '<div class="ts-head"><h2>AI Tutor</h2><p>Ask about any topic, a formula or a question. It explains step by step and gives practice questions.</p></div><div class="ai-place"></div>'; place = el.querySelector('.ai-place'); tutor = null; state = ''; button();
-    if (who.guest) { place.innerHTML = soon('ic-lightbulb', 'The AI Tutor opens with your own student ID', 'The free login can not use it, because many people share that login. Join the course and ask your doubts here every day.', '<a class="btn primary small" href="register.html#form">Register</a>'); return; }
+    if (who.guest) { place.innerHTML = soon('ic-lightbulb', 'The AI Tutor opens with your own student ID', 'The demo login can not use it. Join the course and ask your doubts here every day.', '<a class="btn primary small" href="register.html#form">Register</a>'); return; }
     let me = null; const weak = () => { try { return PERF.weak(); } catch (e) { return []; } };
     tutor = chat({ mode: 'tutor', course, name, key: 'statup_ai_' + course, weak, pass: async () => me || (me = await STATUP_AUTH.pass(course)), chips: () => weak().slice(0, 2).map(t => 'Explain ' + t + ' in simple words').concat(['Give me 5 practice questions with answers', 'Make a study plan for my exam']) });
     place.appendChild(tutor.el); state = 'on'; button();
