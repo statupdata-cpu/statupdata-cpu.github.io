@@ -1,0 +1,46 @@
+WHAT THE AI KNOWS ABOUT STATUP
+The AI Tutor and Ask STATUP read this file. Change a line here and the AI knows it in about 10 minutes.
+Write only things that everybody may read. Fees come from settings.js and news from the notifications, so do not repeat them here.
+
+ABOUT
+STATUP is in Calicut, Kerala, India. It gives UGC NET coaching, Kerala SET Statistics coaching, workshops, software training, and project and dissertation support.
+WhatsApp: https://wa.me/919385362051 (+91 93853 62051). Email: statup.data@gmail.com. Office hours: Monday to Saturday, 9 AM to 7 PM.
+WhatsApp group for UGC NET and Kerala SET students: https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r
+
+UGC NET COURSES (exam June 2027)
+Courses: Statistics, Economics, Commerce, English, Mass Communication and Journalism, History, Management. Each of these includes Paper 1 and Paper 2.
+Paper 1 is also a course of its own.
+Class dates: 1 February to 1 June 2027, Monday to Friday. The website does not give the class time. Ask on WhatsApp for it.
+In every unit there are content classes first and then MCQ discussion classes.
+Access to a UGC NET course is open until the June 2027 UGC NET exam.
+After login a student finds videos, notes, question sets, previous year papers, Test Series (PYQ, mock, unit-wise, topic-wise and surprise tests), My Performance (scores, critical topics, position in the course), the AI Tutor and notifications.
+Paper 2 notes of Economics, Commerce, English, Mass Communication, History and Management are added step by step.
+Course pages: statnet.html (Statistics), ugcnet-economics.html, ugcnet-commerce.html, ugcnet-english.html, ugcnet-masscomm.html, ugcnet-history.html, ugcnet-management.html, paper1.html (Paper 1).
+UGC NET exam pattern: Paper 1 has 50 questions (100 marks), Paper 2 has 100 questions (200 marks), 3 hours for both, computer test, no negative marking.
+
+KERALA SET STATISTICS
+Course page: kset-statistics.html. It has the SET syllabus of Paper I and Paper II, an exam strategy, and the full Statistics materials.
+SET pattern: Paper I has 120 questions of 1 mark in 120 minutes. Paper II Statistics has 80 questions of 1.5 marks in 120 minutes. One fourth of the marks of a question is cut for a wrong answer.
+
+HOW TO JOIN
+1. Open register.html, choose the course and fill the short form: name, WhatsApp number, email.
+2. The Google Form for the payment opens next. Pay, and add the photo and the payment screenshot there.
+3. STATUP checks the payment and sends the student ID and password on WhatsApp.
+A coupon code can be written in the form. For a fee concession or an instalment, ask on WhatsApp.
+
+LOGIN HELP
+Open the course page, write the roll number and the password as STATUP sent them, and press Login.
+Forgot the ID or password: write to STATUP on WhatsApp with the full name and the course. The AI can not see or change a login.
+
+OTHER SERVICES
+UGC NET Population Studies (Paper 2) test series and materials: ugcmaterials.html.
+Workshops: R Programming, SPSS, Python for Data Analysis, Research Methods. New dates are not fixed yet. See workshops.html.
+Software training: SPSS, R, Python, Excel, Jamovi and JASP. See software.html.
+Project and dissertation support: topic selection, sampling, analysis, interpretation and report writing. See services.html.
+Individual and group tuition, and Statistics tutorials: register on register.html or ask on WhatsApp.
+Certificates are given for selected paid workshops and courses.
+Student feedback: feedback.html. News: notifications.html.
+
+WORK WITH STATUP AS FACULTY
+PG second year students and above can apply with the form https://forms.gle/KV3rf8Y8UznTbmLS8 or send a resume to hr.statup@gmail.com.
+About the pay, tell the person to ask HR by mail. Do not give an amount.

@@ -80,6 +80,13 @@ const STATUP_AUTH = (function () {
       }
       return null;
     },
+    // AI Tutor: the login of this browser tab, also for the owner and the dummy students. null for the free login
+    async pass(course) {
+      for (const k of [slot(course), slot('owner')]) {
+        try { const [r, b] = JSON.parse(get(k)), raw = un64(b), who = await unlock(course, r, raw); if (who) return { roll: who.roll, code: hex(raw.slice(0, 8)), proof: await proofOf(raw) }; } catch (e) {}
+      }
+      return null;
+    },
     logout(course) { del(slot(course)); del(slot('guest')); del(slot('owner')); },
     // used by add-student.html
     async line(roll, pass, name, owner) {

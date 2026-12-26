@@ -23,7 +23,7 @@ const STATUP_LOGINS = {
 
   // Owner login: opens every course page
   owner: {
-    'be3330365e180db4': 'bjiFy/509T+7hnDdcleSTk+JVYN+U3GnewNNxdAXu2dduVMTK2x6oeqTEhQH6I0=',
+    'be3330365e180db4': 'bjiFy/509T+7hnDdcleSTk+JVYN+U3GnewNNxdAXu2dduVMTK2x6oeqTEhQH6I0=.25d1ae69ff582bf48cce35abbb1ff2b775eead186582dfaa48ab340c4e691b81',
   },
 
   // ═════════ UGC NET STATISTICS ═════════

@@ -115,6 +115,7 @@ function statupKatexFallback(){
   <button class="tab-btn" onclick="switchTab(event,'tab-pyq')"><i class="ic ic-file-text"></i> Stat PYQ</button>
   <button class="tab-btn" onclick="switchTab(event,'tab-misc')"><i class="ic ic-package"></i> Miscellaneous</button>
   <button class="tab-btn" id="btn-tests" onclick="switchTab(event,'tab-mocktest')"><i class="ic ic-list-checks"></i> Test Series</button>
+  <button class="tab-btn" id="btn-ai" onclick="switchTab(event,'tab-ai')"><i class="ic ic-lightbulb"></i> AI Tutor</button>
   <button class="tab-btn" id="btn-perf" onclick="switchTab(event,'tab-perf')"><i class="ic ic-chart-column"></i> My Performance</button>
   <button class="tab-btn" id="btn-news" onclick="switchTab(event,'tab-news')"><i class="ic ic-bell"></i> Notifications</button>
 </div>
@@ -343,6 +344,7 @@ function statupKatexFallback(){
 
 <!-- TAB 9: MOCK TEST -->
 <div class="tab-pane" id="tab-mocktest"><div id="ts-root"></div></div>
+<div class="tab-pane" id="tab-ai"><div id="ai-root"></div></div>
 <div class="tab-pane" id="tab-perf"><div id="perf-root"></div></div>
 <div class="tab-pane" id="tab-news"><div id="news-root"></div></div>
 </div>
@@ -5685,6 +5687,7 @@ buildGrid(); buildImportant(); buildMisc(); buildNotes(); buildVideos(); buildBo
 <script src="tests.js"></script>
 <script src="progress.js"></script>
 <script src="notices.js"></script>
+<script src="ai.js"></script>
 <script>
 // ════════════════════════════════════════════════════════════════════
 //  LOGIN — students are listed in students.js. One login opens every tab.
@@ -5704,6 +5707,7 @@ function snOpen(who){
   TESTS.init(document.getElementById('ts-root'), {go:goTab, st:true, kset:true});
   PERF.open(COURSE_KEY, who, document.getElementById('perf-root'), {go:goTab, papers:['st','p1'], changed:()=>TESTS.refresh(true)});
   NOTICES.course(document.getElementById('news-root'), document.getElementById('btn-news'), COURSE_KEY, 'Kerala SET Statistics');
+  AI.open(document.getElementById('ai-root'), COURSE_KEY, 'Kerala SET Statistics', who);
 }
 function snLogin(){
   STATUP_AUTH.form({course:COURSE_KEY, button:document.getElementById('sn-login-btn'), error:document.getElementById('sn-login-error'),
@@ -5711,7 +5715,7 @@ function snLogin(){
     done:who=>{ snOpen(who); window.scrollTo({top:0}); } });
 }
 function doLogout(){
-  PERF.close(); TESTS.close(); currentStudent=null; STATUP_AUTH.logout(COURSE_KEY);
+  PERF.close(); TESTS.close(); AI.close(); currentStudent=null; STATUP_AUTH.logout(COURSE_KEY);
   document.body.classList.remove('sn-in');
   ['sn-login-roll','sn-login-pass'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('sn-login-error').style.display='none';

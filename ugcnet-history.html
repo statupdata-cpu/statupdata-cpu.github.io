@@ -102,6 +102,7 @@
       <button class="pc-tab-btn" data-tab="tab-notes" onclick="switchTab(this)"><i class="ic ic-notebook-pen"></i> Paper 1 Notes</button>
       <button class="pc-tab-btn" data-tab="tab-pyq" onclick="switchTab(this)"><i class="ic ic-calendar-days"></i> Paper 1 PYQ</button>
       <button class="pc-tab-btn" id="btn-tests" data-tab="tab-mock" onclick="switchTab(this)"><i class="ic ic-list-checks"></i> Test Series</button>
+      <button class="pc-tab-btn" id="btn-ai" data-tab="tab-ai" onclick="switchTab(this)"><i class="ic ic-lightbulb"></i> AI Tutor</button>
       <button class="pc-tab-btn" id="btn-perf" data-tab="tab-perf" onclick="switchTab(this)"><i class="ic ic-chart-column"></i> My Performance</button>
       <button class="pc-tab-btn" id="btn-news" data-tab="tab-news" onclick="switchTab(this)"><i class="ic ic-bell"></i> Notifications</button>
     </div>
@@ -198,6 +199,7 @@
 
     <!-- MOCK TESTS -->
     <div class="pc-pane" id="tab-mock"><div id="ts-root"></div></div>
+    <div class="pc-pane" id="tab-ai"><div id="ai-root"></div></div>
     <div class="pc-pane" id="tab-perf"><div id="perf-root"></div></div>
     <div class="pc-pane" id="tab-news"><div id="news-root"></div></div>
   </div>
@@ -357,6 +359,7 @@ const PAPER1_PYQS=[
 <script src="tests.js"></script>
 <script src="progress.js"></script>
 <script src="notices.js"></script>
+<script src="ai.js"></script>
 <script>
 function plural(n,w){ return n+' '+w+(n===1?'':'s'); }
 
@@ -372,7 +375,7 @@ function doLogin(){
     done:who=>{ currentStudent=who; openCourse(); window.scrollTo({top:0}); } });
 }
 function doLogout(){
-  PERF.close(); TESTS.close();
+  PERF.close(); TESTS.close(); AI.close();
   currentStudent=null;
   STATUP_AUTH.logout(COURSE_KEY);
   document.getElementById('course-screen').style.display='none'; document.body.classList.remove('in-course');
@@ -399,6 +402,7 @@ function openCourse(){
   TESTS.init(document.getElementById('ts-root'), {go:goTab, sub:'history'});
   PERF.open(COURSE_KEY, currentStudent, document.getElementById('perf-root'), {go:goTab, papers:['history','p1'], changed:()=>TESTS.refresh(true)});
   NOTICES.course(document.getElementById('news-root'), document.getElementById('btn-news'), COURSE_KEY, 'UGC NET History');
+  AI.open(document.getElementById('ai-root'), COURSE_KEY, 'UGC NET History', currentStudent);
 }
 document.addEventListener('keydown',e=>{
   if(e.key==='Enter' && document.getElementById('login-screen').style.display!=='none' && /^login-/.test(e.target.id||'')) doLogin();

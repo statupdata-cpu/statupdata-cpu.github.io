@@ -182,7 +182,7 @@ ${T.length > 1 ? `<section class="tr-box"><h3>Topic-wise result, weakest first</
     box.innerHTML = idx.length ? '' : '<p class="ts-note">Nothing here.</p>';
     const more = () => {
       const part = document.createElement('div');
-      part.innerHTML = idx.slice(at, at += 15).map(i => { const q = r.qs[i], a = r.ans[i], k = ok(i); return `<article class="tr-q"><header><b>${i + 1}</b><span class="${k}">${q.bonus ? 'Dropped by NTA, marks given' : k === 'c' ? 'Correct' : k === 'w' ? 'Wrong' : 'Not answered'}</span></header><div class="tx-q">${q.q}</div><ul>${q.opts.map((o, j) => `<li class="${good(q, j) ? 'right' : j === a ? 'wrong' : ''}"><b>${L[j]}</b><span>${opt(o)}</span>${good(q, j) ? '<em>Answer</em>' : j === a ? '<em>Your answer</em>' : ''}</li>`).join('')}</ul><div class="tx-exp"><b>Explanation</b><div>${q.exp}</div></div></article>`; }).join('');
+      part.innerHTML = idx.slice(at, at += 15).map(i => { const q = r.qs[i], a = r.ans[i], k = ok(i); return `<article class="tr-q"><header><b>${i + 1}</b><span class="${k}">${q.bonus ? 'Dropped by NTA, marks given' : k === 'c' ? 'Correct' : k === 'w' ? 'Wrong' : 'Not answered'}</span></header><div class="tx-q">${q.q}</div><ul>${q.opts.map((o, j) => `<li class="${good(q, j) ? 'right' : j === a ? 'wrong' : ''}"><b>${L[j]}</b><span>${opt(o)}</span>${good(q, j) ? '<em>Answer</em>' : j === a ? '<em>Your answer</em>' : ''}</li>`).join('')}</ul><div class="tx-exp"><b>Explanation</b><div>${q.exp}</div></div>${window.AI && AI.ready() ? `<button type="button" class="ts-btn light tr-ask" data-ask="${i}"><i class="ic ic-lightbulb"></i> Ask the AI Tutor</button>` : ''}</article>`; }).join('');
       box.appendChild(part); math(part);
       const old = box.querySelector('.tr-more'); if (old) old.remove();
       if (at < idx.length) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ts-btn light tr-more'; b.textContent = `Show more (${idx.length - at} left)`; b.onclick = more; box.appendChild(b); }
@@ -193,6 +193,7 @@ ${T.length > 1 ? `<section class="tr-box"><h3>Topic-wise result, weakest first</
   // ───── clicks ─────
   function click(e) {
     const b = e.target.closest('button'); if (!b || !root.contains(b) || b.closest('dialog')) return; const d = b.dataset;
+    if (d.ask !== undefined) { AI.about(run.qs[+d.ask], run.ans[+d.ask], j => good(run.qs[+d.ask], j)); return; }
     if (d.go === 'perf') { if (run && !run.done) return; cfg.go('perf'); return; }
     if (d.paper) { view.paper = d.paper; view.unit = null; return list(); }
     if (d.kind) { view.kind = d.kind; return list(); }

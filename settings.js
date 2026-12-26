@@ -16,6 +16,10 @@ const HR_MAIL = 'hr.statup@gmail.com';
 // the Feedback page, and notifications from your sheet. The steps are in the file "STATUP website script".
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxmPrhDibfyiX2Eki1yHomdEQPi73MciIvXW7xEEPaDG447lyy8z14VieqJzoVKDdLX8A/exec';
 
+// AI Tutor in the courses and the button "Ask STATUP" on the other pages. true: on. false: both are off.
+// The Gemini key and the daily limits are in the sheet script, not here. What the AI knows about STATUP is in ai-facts.txt.
+const AI_HELPER = true;
+
 // ───── COURSES, FEES AND PAYMENT FORMS ─────
 // Students first fill the short form on the Register page. Then the button "Open the payment form" opens the Google Form of that line.
 //   fee    write only the number, for example 2999. For no fee on the website write ''

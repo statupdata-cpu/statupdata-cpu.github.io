@@ -204,7 +204,9 @@ const PERF = window.PERF = (function () {
     if (!box || !box.contains(e.target)) return; const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.page) { page = b.dataset.page; render(); if (page === 'compare' && (!cmp || cmp.fail || Date.now() - (cmp.at || 0) > 120000)) rank(); } else if (b.dataset.rank) rank(); else if (b.dataset.kindf) { filter = b.dataset.kindf; render(); } else if (b.dataset.topic && opts.go) { TESTS.open('topic', b.dataset.topic); opts.go('tests'); } else if (b.dataset.tests && opts.go) { if (b.dataset.tests === 'topic') TESTS.open('topic'); opts.go('tests'); }
   });
-  return { open, close, test, best, render: () => { if (st) { count2(); } render(); } };
+  // names of the weakest topics, for the AI Tutor
+  const weak = () => { if (!st || !st.tests.length) return []; const a = areas(); return a.critical.concat(a.focus).slice(0, 4).map(x => x.name); };
+  return { open, close, test, best, weak, render: () => { if (st) { count2(); } render(); } };
   // the counts of the first drawing stay when a filter hides some materials
   function count2() { const old = totals; count(); Object.keys(old).forEach(k => { if (!totals[k] || totals[k].size < old[k].size) totals[k] = old[k]; }); }
 })();
