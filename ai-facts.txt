@@ -10,7 +10,10 @@ WhatsApp group for UGC NET and Kerala SET students: https://chat.whatsapp.com/GS
 UGC NET COURSES (exam June 2027)
 Courses: Statistics, Economics, Commerce, English, Mass Communication and Journalism, History, Management. Each of these includes Paper 1 and Paper 2.
 Paper 1 is also a course of its own.
-Class dates: 1 February to 1 June 2027, Monday to Friday. The website does not give the class time. Ask on WhatsApp for it.
+Class dates: 1 February to 1 June 2027, Monday to Friday.
+Class time: usually in the evening, after 6 PM. The exact time is not fixed yet. STATUP tells it to the students before the class.
+Language of the classes: mainly English, with Malayalam. The recordings of these classes are in the same language.
+The classes are live and online. Every class is recorded, and the student can watch it later inside the course.
 In every unit there are content classes first and then MCQ discussion classes.
 Access to a UGC NET course is open until the June 2027 UGC NET exam.
 After login a student finds videos, notes, question sets, previous year papers, Test Series (PYQ, mock, unit-wise, topic-wise and surprise tests), My Performance (scores, critical topics, position in the course), the AI Tutor and notifications.
@@ -19,7 +22,10 @@ Course pages: statnet.html (Statistics), ugcnet-economics.html, ugcnet-commerce.
 UGC NET exam pattern: Paper 1 has 50 questions (100 marks), Paper 2 has 100 questions (200 marks), 3 hours for both, computer test, no negative marking.
 
 KERALA SET STATISTICS
-Course page: kset-statistics.html. It has the SET syllabus of Paper I and Paper II, an exam strategy, and the full Statistics materials.
+Course page: kset-statistics.html. The course includes Paper I and Paper II Statistics.
+Live classes are only for Paper II Statistics, mainly in English, with Malayalam. The class dates are not on the website yet. Ask on WhatsApp for them.
+Paper II: syllabus, exam strategy, notes, question sets, videos, books, previous papers and tests.
+Paper I (General Knowledge and Teaching Aptitude): syllabus, exam strategy and practice tests. There are no live classes for Paper I.
 SET pattern: Paper I has 120 questions of 1 mark in 120 minutes. Paper II Statistics has 80 questions of 1.5 marks in 120 minutes. One fourth of the marks of a question is cut for a wrong answer.
 
 HOW TO JOIN
@@ -29,7 +35,8 @@ HOW TO JOIN
 A coupon code can be written in the form. For a fee concession or an instalment, ask on WhatsApp.
 
 SEE A COURSE BEFORE JOINING
-There is no free login on the website. A person who wants to see a course first can ask STATUP on WhatsApp for a demo login.
+There is no free login on the website now. Before, there was a free login that was planned until 10 January 2027. STATUP closed it early, because the materials of the new courses are still being completed.
+A person who wants to see a course first can ask STATUP on WhatsApp for a demo login.
 
 LOGIN HELP
 Open the course page, write the roll number and the password as STATUP sent them, and press Login.
