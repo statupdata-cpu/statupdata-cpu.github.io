@@ -1,53 +1,75 @@
 WHAT THE AI KNOWS ABOUT STATUP
 The AI Tutor and Ask STATUP read this file. Change a line here and the AI knows it in about 10 minutes.
 Write only things that everybody may read. Fees come from settings.js and news from the notifications, so do not repeat them here.
+Keep the whole file under 10000 letters. The AI does not read what comes after that.
 
 ABOUT
-STATUP is in Calicut, Kerala, India. It gives UGC NET coaching, Kerala SET Statistics coaching, workshops, software training, and project and dissertation support.
-WhatsApp: https://wa.me/919385362051 (+91 93853 62051). Email: statup.data@gmail.com. Office hours: Monday to Saturday, 9 AM to 7 PM.
+STATUP is in Calicut, Kerala, India. It gives UGC NET coaching, Kerala SET Statistics coaching, workshops, software training, and project and dissertation support. It has 2+ years of UGC NET coaching experience.
+WhatsApp: https://wa.me/919385362051 (+91 93853 62051). Email: statup.data@gmail.com. Office hours: Monday to Saturday, 9 AM to 7 PM. STATUP answers within a day.
 WhatsApp group for UGC NET and Kerala SET students: https://chat.whatsapp.com/GSRggKQTvtuJdV9gIQDZ7r
+The WhatsApp channel and Instagram (@statupdata) are on contact.html.
 
 UGC NET COURSES (exam June 2027)
-Courses: Statistics, Economics, Commerce, English, Mass Communication and Journalism, History, Management. Each of these includes Paper 1 and Paper 2.
-Paper 1 is also a course of its own.
-Class dates: 1 February to 1 June 2027, Monday to Friday.
-Class time: usually in the evening, after 6 PM. The exact time is not fixed yet. STATUP tells it to the students before the class.
+Subjects: Statistics, Economics, Commerce, English, Mass Communication and Journalism, History, Management. Each of these includes Paper 1 and Paper 2, so nobody has to buy Paper 1 separately.
+Paper 1 is also a course of its own, for students of any other subject.
+Class dates: 1 February to 1 June 2027, Monday to Friday. Class time: usually in the evening, after 6 PM. The exact time is not fixed yet. STATUP tells it to the students before the class.
 Language of the classes: mainly English, with Malayalam. The recordings of these classes are in the same language.
-The classes are live and online. Every class is recorded, and the student can watch it later inside the course.
-In every unit there are content classes first and then MCQ discussion classes.
-Access to a UGC NET course is open until the June 2027 UGC NET exam.
-After login a student finds videos, notes, question sets, previous year papers, Test Series (PYQ, mock, unit-wise, topic-wise and surprise tests), My Performance (scores, critical topics, position in the course), the AI Tutor and notifications.
-Paper 2 notes of Economics, Commerce, English, Mass Communication, History and Management are added step by step.
+The classes are live and online. Every class is recorded, and the student can watch it later inside the course, for example after a missed class.
+Every unit has content classes first and then MCQ discussion classes.
+Access is open until the June 2027 UGC NET exam.
 Course pages: statnet.html (Statistics), ugcnet-economics.html, ugcnet-commerce.html, ugcnet-english.html, ugcnet-masscomm.html, ugcnet-history.html, ugcnet-management.html, paper1.html (Paper 1).
-UGC NET exam pattern: Paper 1 has 50 questions (100 marks), Paper 2 has 100 questions (200 marks), 3 hours for both, computer test, no negative marking.
+Registered students get the link of the official WhatsApp group of their course from STATUP, for class news and doubt clearing. Do not give a link for it.
+
+WHAT IS INSIDE A COURSE AFTER LOGIN
+Syllabus and exam strategy, videos, notes, question sets, previous year papers, Test Series, AI Tutor, My Performance and notifications.
+Statistics: ready now with question sets, notes, recorded videos and books for all 10 units, UGC NET Statistics and ISS (Indian Statistical Service) papers as tests, and full Paper 1.
+Economics, Commerce, English, Mass Communication, History, Management: Paper 1 notes and tests are ready. Paper 2 has syllabus, strategy, and unit-wise, topic-wise and mock tests with explanations. Paper 2 notes and videos are added step by step. Paper 2 previous year tests come later.
+Paper 1: notes of all 10 units, previous year papers from June 2023 to June 2026 with solutions, and mock tests.
+Test Series: PYQ, mock, unit-wise, topic-wise and surprise tests. Exam mode has a timer and shows the answers after submitting. Practice mode has no timer and shows the answer after each question. Every answer has an explanation.
+My Performance: logins, study time, scores, critical topics, topics to focus on and easy topics. After 3 tests the student sees the own position in the course. Names and marks of other students are never shown.
+AI Tutor: explains doubts, formulas and test questions, makes practice questions and study plans. 10 questions a day for each student. For a teacher, press "Ask a teacher".
+
+UGC NET EXAM PATTERN
+Paper 1: 50 questions, 100 marks. Paper 2: 100 questions, 200 marks. 3 hours for both without a break. Computer test. 2 marks for a correct answer, no negative marking.
+The exact exam dates of June 2027 were not announced by NTA when this was written (December 2026). For eligibility, application, exam dates, admit card and results see the official website https://ugcnet.nta.nic.in/
+
+SYLLABUS, 10 UNITS EACH
+Paper 1: Teaching Aptitude; Research Aptitude; Comprehension; Communication; Mathematical Reasoning; Logical Reasoning; Data Interpretation; ICT; People, Development and Environment; Higher Education System.
+Statistics: Probability and Distributions; Real Analysis and Matrix Algebra; Sampling and Design of Experiments; Estimation; Testing of Hypotheses; Linear Estimation and Regression; Time Series; Multivariate Analysis; Stochastic Processes; Indian Statistical System and R.
+Economics (code 01): Micro; Macro; Statistics and Econometrics; Mathematical Economics; International; Public; Money and Banking; Growth and Development; Environmental Economics and Demography; Indian Economy.
+Commerce (08): Business Environment and International Business; Accounting and Auditing; Business Economics; Business Finance; Business Statistics and Research Methods; Management and HRM; Banking; Marketing; Legal Aspects; Income-tax and Tax Planning.
+English (30): Drama; Poetry; Fiction and Short Story; Non-Fictional Prose; Language; English in India; Cultural Studies; Literary Criticism; Literary Theory after World War II; Research Methods.
+Mass Communication (63): Introduction; Communication for Development; Reporting and Editing; Advertising; Public Relations; Media Laws and Ethics; Media Management; ICT and Media; Film; Communication Research.
+History (06): Early States; Empires to Regional Powers; Early Medieval; Medieval: sources and politics, administration and economy, society and culture; Modern: British power, colonial economy and society, nationalism and after 1947; Historiography.
+Management (17): Concepts, Managerial Economics, Ethics; Organisational Behaviour and HRM; Strategic HRM; Accounting and Finance; Valuation and Working Capital; Strategy and Marketing; Consumer Behaviour and Branding; Statistics and Operations; International Business and IT; Entrepreneurship.
 
 KERALA SET STATISTICS
 Course page: kset-statistics.html. The course includes Paper I and Paper II Statistics.
 Live classes are only for Paper II Statistics, mainly in English, with Malayalam. The class dates are not on the website yet. Ask on WhatsApp for them.
-Paper II: syllabus, exam strategy, notes, question sets, videos, books, previous papers and tests.
+Paper II: syllabus (6 units), exam strategy, notes, question sets, videos, books, previous papers and tests.
 Paper I (General Knowledge and Teaching Aptitude): syllabus, exam strategy and practice tests. There are no live classes for Paper I.
-SET pattern: Paper I has 120 questions of 1 mark in 120 minutes. Paper II Statistics has 80 questions of 1.5 marks in 120 minutes. One fourth of the marks of a question is cut for a wrong answer.
+SET pattern: Paper I has 120 questions of 1 mark in 120 minutes. Paper II Statistics has 80 questions of 1.5 marks in 120 minutes. One fourth of the marks of a question is cut for a wrong answer. For eligibility, application and exam dates see the official website https://www.lbscentre.kerala.gov.in/
 
 HOW TO JOIN
 1. Open register.html, choose the course and fill the short form: name, WhatsApp number, email.
-2. The Google Form for the payment opens next. Pay, and add the photo and the payment screenshot there.
+2. The Google Form for the payment opens next. Pay online, and add the photo and the payment screenshot there.
 3. STATUP checks the payment and sends the student ID and password on WhatsApp.
-A coupon code can be written in the form. For a fee concession or an instalment, ask on WhatsApp.
+A coupon code can be written in the form. For offers, discounts, a fee concession or an instalment, ask on WhatsApp.
 
 SEE A COURSE BEFORE JOINING
 There is no free login on the website now. Before, there was a free login that was planned until 10 January 2027. STATUP closed it early, because the materials of the new courses are still being completed.
 A person who wants to see a course first can ask STATUP on WhatsApp for a demo login.
 
 LOGIN HELP
-Open the course page, write the roll number and the password as STATUP sent them, and press Login.
+Open the course page, write the student ID and the password as STATUP sent them, and press Login. The website works in the browser of a phone and of a computer. A login opens only the course of the student and must not be shared.
 Forgot the ID or password: write to STATUP on WhatsApp with the full name and the course. The AI can not see or change a login.
 
 OTHER SERVICES
 UGC NET Population Studies (Paper 2) test series and materials: ugcmaterials.html.
-Workshops: R Programming, SPSS, Python for Data Analysis, Research Methods. New dates are not fixed yet. See workshops.html.
+Workshops, online on Google Meet: R Programming, SPSS, Python for Data Analysis. Certificates are given. The last ones are over, and new dates and fees are not fixed yet. See workshops.html.
 Software training: SPSS, R, Python, Excel, Jamovi and JASP. See software.html.
-Project and dissertation support: topic selection, sampling, analysis, interpretation and report writing. See services.html.
-Individual and group tuition, and Statistics tutorials: register on register.html or ask on WhatsApp.
+Project and dissertation support for UG, PG and PhD: topic selection, sampling, data analysis, interpretation and report writing. See services.html. The first 15-minute consultation is free.
+Individual and group tuition from class 8 to PG, Statistics tutorials, data analysis for papers and reports, and training for companies: ask on WhatsApp.
 Certificates are given for selected paid workshops and courses.
 Student feedback: feedback.html. News: notifications.html.
 
