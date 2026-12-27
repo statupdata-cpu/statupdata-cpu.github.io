@@ -31,5 +31,6 @@ The site is plain HTML, CSS and JavaScript. GitHub Pages publishes it from this 
 After the class, paste the recording link in `video`. The card then shows the video.
 
 Never put passwords or student names in any file of this repository. Everyone can read it.
+The ready IDs show the name Student. To show the real name, type it in your private Google Sheet, tab Student IDs. The website shows it after the next login.
 
 Icons: Lucide (ISC licence). Maths: KaTeX (MIT). Font: Archivo (OFL). 3D hero: three.js (MIT).

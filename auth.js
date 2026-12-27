@@ -14,6 +14,8 @@ const STATUP_AUTH = (function () {
   // proof that the login is right, for the feedback page (it cannot be turned back into the password)
   const sha = async b => hex(new Uint8Array(await crypto.subtle.digest('SHA-256', b)));
   async function proofOf(raw) { const b = new Uint8Array(47); b.set(te.encode('statup-feedback')); b.set(raw.slice(16), 15); return sha(b); }
+  // the ready logins have the name Student. The real name comes from your Google Sheet (tab Student IDs) and is kept on the student's phone
+  const nick = (id, name) => { const k = 'statup_name_' + id; try { if (name) localStorage.setItem(k, name); return localStorage.getItem(k) || ''; } catch (e) { return name || ''; } };
   async function unlock(course, roll, raw) {
     const id = hex(raw.slice(0, 8)), L = STATUP_LOGINS;
     const demo = !!(L.visitor && L.visitor[id]); let line = L.owner[id] || (demo && L.visitor[id]);
@@ -22,7 +24,7 @@ const STATUP_AUTH = (function () {
     const box = un64(line.split('.')[0]), key = await crypto.subtle.importKey('raw', raw.slice(16), 'AES-GCM', false, ['decrypt']);
     try {
       const d = JSON.parse(td.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: box.slice(0, 12) }, key, box.slice(12))));
-      return { roll: clean(roll), name: d.n, admin: !!d.a, demo: /^DEMO/.test(clean(roll)), guest: demo };   // guest: the demo login of STATUP
+      return { roll: clean(roll), name: d.n === 'Student' ? nick(id) || d.n : d.n, admin: !!d.a, demo: /^DEMO/.test(clean(roll)), guest: demo };   // guest: the demo login of STATUP
     } catch (e) { return null; }
   }
   // Paper 1 and the UGC NET courses close after NET_ACCESS_UNTIL (students.js). Kerala SET has no end date.
@@ -35,7 +37,7 @@ const STATUP_AUTH = (function () {
   const del = k => { try { sessionStorage.removeItem(k); } catch (e) {} };
 
   return {
-    lastDay,
+    lastDay, nick,
     // returns {roll,name,admin} or null
     async login(course, roll, pass) {
       const raw = await keyFor(roll, pass), who = await unlock(course, roll, raw);

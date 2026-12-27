@@ -139,7 +139,7 @@ const $=id=>document.getElementById(id);
 const PAGES={statistics:'statnet.html',economics:'ugcnet-economics.html',commerce:'ugcnet-commerce.html',english:'ugcnet-english.html',masscomm:'ugcnet-masscomm.html',history:'ugcnet-history.html',management:'ugcnet-management.html',paper1:'paper1.html',kset:'kset-statistics.html',owner:''};
 $('mk').onclick=()=>{ const A='abcdefghjkmnpqrstuvwxyz23456789', b=crypto.getRandomValues(new Uint32Array(8)); $('pass').value=[...b].map(x=>A[x%A.length]).join('').replace(/(.{4})/,'$1-'); };
 const PRE={statistics:'STAT27',economics:'ECO27',commerce:'COM27',english:'ENG27',masscomm:'MCJ27',history:'HIS27',management:'MGT27',paper1:'PAP27',kset:'SET27',owner:''};
-function hint(){ const c=$('course').value, own=c==='owner'; $('bRow').hidden=own; $('roll').placeholder=own?'Your new owner ID':PRE[c]+(c==='statistics'||c==='paper1'?'101':'041'); }
+function hint(){ const c=$('course').value, own=c==='owner'; $('bRow').hidden=own; $('roll').placeholder=own?'Your new owner ID':PRE[c]+(c==='kset'?'041':'101'); }
 $('course').onchange=hint; hint();
 $('f').onsubmit=async e=>{
   e.preventDefault(); const go=$('go'), c=$('course').value, roll=$('roll').value.trim().toUpperCase(), name=$('name').value.trim(), pass=$('pass').value.trim(), title=$('course').selectedOptions[0].text;

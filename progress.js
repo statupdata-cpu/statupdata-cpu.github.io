@@ -70,6 +70,7 @@ const PERF = window.PERF = (function () {
       const r = await (await fetch(URLX, { method: 'POST', body: JSON.stringify(body(true)) })).json();
       if (st !== mystate) return;
       if (r.ok) {
+        if (r.name && r.name !== who.name) { STATUP_AUTH.nick(me.code, r.name); who.name = me.name = r.name; const h = document.querySelector('#sn-user-name, #welcome-name'); if (h) h.textContent = 'Welcome, ' + r.name + '!'; }
         Object.entries(r.devs || {}).forEach(([k, v]) => { if (k !== st.dev) st.devs[k] = v; });
         const have = new Set(st.tests.map(t => t.x)); (r.tests || []).forEach(t => { st.sent[t.x] = 1; if (!have.has(t.x)) st.tests.push(t); });
         st.tests.sort((a, b) => a.at - b.at); st.at = Date.now(); note = 'saved'; save(); render(); if (opts.changed) opts.changed(); send();
