@@ -529,3 +529,42 @@ button,input,select,textarea{font:inherit}
 @media print{.ai-fab{display:none}}
 /* room for the round button beside the caption of the home picture */
 @media (min-width:981px){.field-note{margin-right:190px}}
+
+/* ---------- course pages before login: picture, class details, features, how to join ---------- */
+body.course .mock-login-screen{max-width:none;padding:8px 0 0}
+.gate{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px 56px;align-items:start}
+.gate-side img{width:100%;border-radius:20px;border:1px solid var(--line)}
+.gate-side dl{margin:22px 0 24px;border-top:1px solid var(--line)}
+.gate-side dl>div{display:grid;grid-template-columns:130px 1fr;gap:4px 18px;padding:11px 0;border-bottom:1px solid var(--line)}
+.gate-side dt{color:var(--muted);font-size:15.5px}
+.gate-side dd{margin:0;font-weight:600}
+.hero-cta{margin-top:24px}
+.sn-in .hero-cta,.in-course .hero-cta{display:none}
+.gx{padding-top:clamp(56px,7vw,92px);scroll-margin-top:-90px}
+.course .gx h2,.course .gx-join h2{font-size:clamp(27px,2.9vw,40px);margin-bottom:.4em}
+.gx-list{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:44px;border-top:1px solid var(--line)}
+.gx-list li{display:flex;gap:16px;margin:0;padding:24px 0;border-bottom:1px solid var(--line)}
+.gx-list .ic{width:28px;height:28px;color:var(--green);margin-top:1px}
+.course .gx-list h3{font-size:19px;margin:0 0 6px}
+.gx-list p{margin:0;color:var(--muted);font-size:16px;line-height:1.5}
+.gx-join{margin:clamp(48px,6vw,80px) 0 8px;background:var(--pine);color:#CFE2D2;border-radius:26px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:.8fr 1.2fr;gap:28px 56px;align-items:center}
+.course .gx-join h2{color:#fff}
+.gx-join ol{counter-reset:s;list-style:none;margin:0;padding:0}
+.gx-join li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;margin:0;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.gx-join li:last-child{border-bottom:0}
+.gx-join li::before{content:counter(s);grid-row:span 2;font-size:26px;font-weight:700;color:var(--leaf);line-height:1.15}
+.gx-join b{color:#fff;font-weight:650;font-size:18px}
+.gx-join span{font-size:16px}
+/* ---------- home: course cards ---------- */
+.courses .section-head .lead{max-width:52ch}
+.ccards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px}
+.ccard{display:block;color:var(--ink);text-decoration:none}
+.ccard img{width:100%;border-radius:16px;border:1px solid var(--line);transition:border-color .2s,transform .25s}
+.ccard:hover img{border-color:var(--green);transform:translateY(-3px)}
+.ccard span{display:block;padding:12px 4px 0}
+.ccard b{display:block;font-weight:650;font-size:18px;line-height:1.3}
+.ccard:hover b{color:var(--green);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.ccard small{color:var(--muted);font-size:15px}
+@media(max-width:980px){.gate{grid-template-columns:1fr;gap:40px}.gate .mock-login-card{max-width:560px;width:100%;margin-inline:auto}.gx-list,.ccards{grid-template-columns:repeat(2,minmax(0,1fr))}.gx-join{grid-template-columns:1fr}}
+@media(max-width:620px){.gx-list{grid-template-columns:1fr}.gx-list li{padding:20px 0}.ccards{gap:20px 14px}.ccard span{padding-top:8px}.ccard b{font-size:15.5px}.ccard small{font-size:13.5px}.gate-side dl>div{grid-template-columns:108px 1fr}.gx-join{border-radius:22px}}
+@media(prefers-reduced-motion:reduce){.ccard:hover img{transform:none}}
