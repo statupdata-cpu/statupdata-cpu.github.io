@@ -9,20 +9,25 @@ const FEEDBACK = (function () {
   const initials = n => String(n).trim().split(/\s+/).slice(0, 2).map(w => [...w][0] || '').join('').toUpperCase();
   const card = f => `<figure class="fb-card">
       ${photo(f.photo) ? `<img src="${photo(f.photo)}" width="96" height="96" alt="${E(f.name)}">` : `<span class="fb-none" aria-hidden="true">${E(initials(f.name))}</span>`}
-      <div><blockquote>${E(f.text).replace(/\n+/g, '<br>')}</blockquote>
+      <div><blockquote${/[\u0D00-\u0D7F]/.test(f.text) ? ' lang="ml"' : ''}>${E(f.text).replace(/\n+/g, '<br>')}</blockquote>
       <figcaption><b>${E(f.name)}</b><span>${[f.course, day(f.date)].filter(Boolean).map(E).join(', ')}</span>${f.student ? '<span class="fb-real"><i class="ic ic-circle-check"></i>Student login</span>' : ''}</figcaption></div></figure>`;
   let ready = null;
-  const load = again => (!again && ready) || (ready = fetch(url, { redirect: 'follow' }).then(r => r.json()).then(d => { if (!d.ok) throw 0; return d.items || []; }));
+  // the last feedback stays in this browser, so the Home page shows it at once on the next visit
+  const KEY = 'statup-feedback';
+  const keep = L => { try { const s = JSON.stringify(L.slice(0, 6)); if (s.length < 400000) localStorage.setItem(KEY, s); } catch (e) { } };
+  const kept = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+  const load = again => (!again && ready) || (ready = fetch(url, { redirect: 'follow' }).then(r => r.json()).then(d => { if (!d.ok) throw 0; keep(d.items || []); return d.items || []; }));
   // fills every <div data-feedback="3"> with the newest feedback
   function show(again) {
     document.querySelectorAll('[data-feedback]').forEach(async el => {
       const all = el.dataset.feedback === 'all', note = t => { el.innerHTML = `<p class="fb-note">${t}</p>`; };
       if (!on) return note('Student feedback will appear here.');
-      if (!again) note('Loading feedback…');
+      const wall = L => { el.innerHTML = `<div class="fb-wall">${L.map(card).join('')}</div>`; }, n = +el.dataset.feedback || 3, old = all || again ? [] : kept().slice(0, n);
+      if (old.length) wall(old); else if (!again && !el.querySelector('.fb-wait')) note('Loading feedback…');
       try {
-        const L = await load(again), use = all ? L : L.slice(0, +el.dataset.feedback || 3);
-        if (use.length) el.innerHTML = `<div class="fb-wall">${use.map(card).join('')}</div>`; else note('No feedback yet. Be the first to write one.');
-      } catch (e) { note('The feedback did not load. Refresh the page to try again.'); }
+        const L = await load(again), use = all ? L : L.slice(0, n);
+        if (use.length) wall(use); else note('No feedback yet. Be the first to write one.');
+      } catch (e) { if (!old.length) note('The feedback did not load. Refresh the page to try again.'); }
     });
   }
   // makes a small square JPEG (also removes location data from the photo)
